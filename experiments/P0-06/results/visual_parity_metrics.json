@@ -1,0 +1,33 @@
+{
+  "exact_crop_physical_px": [
+    450,
+    138
+  ],
+  "logical_capsule_px": [
+    360,
+    110
+  ],
+  "wpf_vs_tauri_rest_pixel_metrics": {
+    "mae_rgb_0_255": 6.506,
+    "rmse_rgb_0_255": 14.879,
+    "pct_pixels_within_8_rgb": 85.48
+  },
+  "wpf_vs_reference_rest_pixel_metrics": {
+    "mae_rgb_0_255": 15.575,
+    "rmse_rgb_0_255": 21.556,
+    "pct_pixels_within_8_rgb": 27.87
+  },
+  "tauri_vs_reference_rest_pixel_metrics": {
+    "mae_rgb_0_255": 18.527,
+    "rmse_rgb_0_255": 25.347,
+    "pct_pixels_within_8_rgb": 26.2
+  },
+  "motion_engine_numerical_parity": {
+    "snapshots_compared": 8,
+    "max_bar_height_diff_logical_px": 0.0,
+    "tolerance_logical_px": 0.5,
+    "max_orb_scale_diff": 0.0,
+    "max_wave_anchor_diff": 0.0,
+    "passed": true
+  }
+}

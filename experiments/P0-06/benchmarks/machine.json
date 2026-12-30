@@ -1,0 +1,45 @@
+{
+  "captured_at_utc": "2026-12-30T11:50:09.9271759Z",
+  "os": {
+    "product_name": "Windows 11 Pro",
+    "edition_id": "Professional",
+    "display_version": "26H2",
+    "build": "26300.10253"
+  },
+  "cpu": {
+    "name": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "physical_cores": 8,
+    "logical_processors": 12
+  },
+  "memory_total_bytes": 34046554112,
+  "memory_total_gb": 31.71,
+  "gpus": [
+    {
+      "driver_version": "31.0.101.5592",
+      "name": "Intel(R) UHD Graphics"
+    },
+    {
+      "driver_version": "32.0.16.2147",
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    }
+  ],
+  "display": {
+    "primary_bounds_px": "1920x1080",
+    "system_dpi": 120,
+    "scale_percent": 125.0
+  },
+  "power": {
+    "active_scheme": "GUID des Energieschemas: 381b4222-f694-41f0-9685-ff5bb260df2e (Ausbalanciert)",
+    "battery_status_code": 2
+  },
+  "toolchains": {
+    "dotnet_sdk": "10.0.405",
+    "node": "v24.18.0",
+    "npm": "11.6.2",
+    "webview2_runtime": "159.0.4402.78",
+    "msvc_build_tools": "Visual Studio Build Tools 2026 (MSVC 14.51.36231)",
+    "windows_sdk": "10.0.26100.0",
+    "python": "Python 3.13.15",
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22) / cargo 1.101.0 (stable-x86_64-pc-windows-msvc)"
+  }
+}
