@@ -1,0 +1,201 @@
+{
+  "executed_at_utc": "2026-12-28T15:10:32.2873883\u002B00:00",
+  "suite": "P0-05 Lifecycle Integrity Remediation",
+  "total": 32,
+  "passed": 32,
+  "failed": 0,
+  "results": [
+    {
+      "Category": "StudioPendingTake",
+      "Name": "BlockSwitchesAndAcceptOriginalTicket",
+      "Status": "PASS",
+      "Detail": "speakerBlocked=True, otherPromptBlocked=True, otherSpkBlocked=True, idleBlocked=True, staleIgnored=True, crossSpkRefused=True, unlocked=True, ownerAttributed=True"
+    },
+    {
+      "Category": "StudioPendingTake",
+      "Name": "RetryArchivesUnderOriginalTicket",
+      "Status": "PASS",
+      "Detail": "switchBlocked=True, archivedUnderOwner=True, stagingCleared=True"
+    },
+    {
+      "Category": "StudioPendingTake",
+      "Name": "SkipArchivesUnderOriginalTicket",
+      "Status": "PASS",
+      "Detail": "archivedUnderOwner=True, stagingCleared=True"
+    },
+    {
+      "Category": "StudioPendingTake",
+      "Name": "PauseExitQuarantinesUnderOriginalTicket",
+      "Status": "PASS",
+      "Detail": "archivedUnderOwner=True, stagingCleared=True"
+    },
+    {
+      "Category": "StoreValidation",
+      "Name": "WrongSpeaker",
+      "Status": "PASS",
+      "Detail": "rejected=True"
+    },
+    {
+      "Category": "StoreValidation",
+      "Name": "WrongPrompt",
+      "Status": "PASS",
+      "Detail": "rejected=True"
+    },
+    {
+      "Category": "StoreValidation",
+      "Name": "WrongAttemptId",
+      "Status": "PASS",
+      "Detail": "rejected=True"
+    },
+    {
+      "Category": "StoreValidation",
+      "Name": "WrongStagedPath",
+      "Status": "PASS",
+      "Detail": "rejected=True"
+    },
+    {
+      "Category": "StoreValidation",
+      "Name": "PathTraversal",
+      "Status": "PASS",
+      "Detail": "rejected=True"
+    },
+    {
+      "Category": "StoreValidation",
+      "Name": "OutsideStagingDir",
+      "Status": "PASS",
+      "Detail": "rejected=True"
+    },
+    {
+      "Category": "StoreValidation",
+      "Name": "CanonicalSuppliedAsStaging",
+      "Status": "PASS",
+      "Detail": "rejected=True"
+    },
+    {
+      "Category": "StoreValidation",
+      "Name": "AcceptedWavBytePreservation",
+      "Status": "PASS",
+      "Detail": "shaMatch=True, validStagedPreserved=True"
+    },
+    {
+      "Category": "TxRecovery_Initial",
+      "Name": "BeforeStagingValidation",
+      "Status": "PASS",
+      "Detail": "rolledBack=True, quarantined=True, reports=1"
+    },
+    {
+      "Category": "TxRecovery_Initial",
+      "Name": "AfterValidationBeforePromotion",
+      "Status": "PASS",
+      "Detail": "rolledBack=True, quarantined=True, reports=1"
+    },
+    {
+      "Category": "TxRecovery_Initial",
+      "Name": "AfterCanonicalPromotionBeforeManifest",
+      "Status": "PASS",
+      "Detail": "accepted=True, shaOk=True, manifestLines=1, attemptLines=1"
+    },
+    {
+      "Category": "TxRecovery_Initial",
+      "Name": "DuringManifestAppend",
+      "Status": "PASS",
+      "Detail": "accepted=True, shaOk=True, manifestLines=1, attemptLines=1"
+    },
+    {
+      "Category": "TxRecovery_Initial",
+      "Name": "AfterManifestAppendBeforeAttemptHistory",
+      "Status": "PASS",
+      "Detail": "accepted=True, shaOk=True, manifestLines=1, attemptLines=1"
+    },
+    {
+      "Category": "TxRecovery_Initial",
+      "Name": "AfterAttemptHistory",
+      "Status": "PASS",
+      "Detail": "accepted=True, shaOk=True, manifestLines=1, attemptLines=1"
+    },
+    {
+      "Category": "TxRecovery_Initial",
+      "Name": "DuringManifestAppend_CorruptTailFailsClosed",
+      "Status": "PASS",
+      "Detail": "trailing=True, backup=True, tail=True, manualReview=True, stagedPreserved=True, canonPreserved=True"
+    },
+    {
+      "Category": "TxRecovery_Replacement",
+      "Name": "BeforeStagingValidation",
+      "Status": "PASS",
+      "Detail": "expectOld=True, canonMatches=True, manualReview=False"
+    },
+    {
+      "Category": "TxRecovery_Replacement",
+      "Name": "AfterValidationBeforePromotion",
+      "Status": "PASS",
+      "Detail": "expectOld=True, canonMatches=True, manualReview=False"
+    },
+    {
+      "Category": "TxRecovery_Replacement",
+      "Name": "AfterPreviousArchived",
+      "Status": "PASS",
+      "Detail": "expectOld=True, canonMatches=True, manualReview=False"
+    },
+    {
+      "Category": "TxRecovery_Replacement",
+      "Name": "AfterCanonicalPromotionBeforeManifest",
+      "Status": "PASS",
+      "Detail": "expectOld=False, canonMatches=True, manualReview=False"
+    },
+    {
+      "Category": "TxRecovery_Replacement",
+      "Name": "AfterManifestAppendBeforeAttemptHistory",
+      "Status": "PASS",
+      "Detail": "expectOld=False, canonMatches=True, manualReview=False"
+    },
+    {
+      "Category": "TxRecovery_Safety",
+      "Name": "CorruptCanonicalAtPromotedFailsClosed",
+      "Status": "PASS",
+      "Detail": "accepted=False, manualReview=True"
+    },
+    {
+      "Category": "TxRecovery_Safety",
+      "Name": "IdempotentReAccept",
+      "Status": "PASS",
+      "Detail": "sameSha=True, manifestLines=1"
+    },
+    {
+      "Category": "ManifestRecovery",
+      "Name": "TruncatedTrailingLine",
+      "Status": "PASS",
+      "Detail": "recovered=1, origPreserved=True, backupExact=True, tailExact=True, acceptBlocked=True"
+    },
+    {
+      "Category": "ManifestRecovery",
+      "Name": "MidFileCorruptionFailsClosed",
+      "Status": "PASS",
+      "Detail": "threw=True, backupOk=True, quarantineOk=True"
+    },
+    {
+      "Category": "ManifestRecovery",
+      "Name": "DuplicatesMissingWavAndHashMismatch",
+      "Status": "PASS",
+      "Detail": "dup=1, missing=True, mismatch=True"
+    },
+    {
+      "Category": "Concurrency",
+      "Name": "TwoConcurrentAcceptsSameKey",
+      "Status": "PASS",
+      "Detail": "succeeded=1, refused=1, manifestLines=1, healthy=True"
+    },
+    {
+      "Category": "Concurrency",
+      "Name": "TwoConcurrentAcceptsDifferentSpeakers",
+      "Status": "PASS",
+      "Detail": "total=2, healthy=True"
+    },
+    {
+      "Category": "Concurrency",
+      "Name": "CrossProcessStoreLockContentionAndRetry",
+      "Status": "PASS",
+      "Detail": "contentionDetected=True, childExit=0, retryAccepted=True"
+    }
+  ]
+}

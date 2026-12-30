@@ -1,0 +1,3 @@
+﻿{"ts_utc":"2026-12-26T19:13:52.1285518\u002B00:00","qpc":934532184337,"event_type":"PreflightChecks","data":{"selfPid":21524,"selfNonElevated":true,"jobObjectNonInheritableVerified":true,"protectedProcessFailClosedVerified":true,"sampleProtectedDetail":"PID 188 (Secure System): OpenProcess failed/denied (5)"}}
+{"ts_utc":"2026-12-26T19:14:12.9369879\u002B00:00","qpc":934740268529,"event_type":"DummyProcessesSuspended","data":{"dummyCorePid":5992,"dummyShellPid":31068}}
+{"ts_utc":"2026-12-26T19:14:14.0394758\u002B00:00","qpc":934751293330,"event_type":"DummyProcessesResumed","data":{"dummyCorePid":5992,"dummyShellPid":31068}}

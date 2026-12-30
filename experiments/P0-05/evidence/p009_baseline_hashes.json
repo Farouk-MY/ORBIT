@@ -1,0 +1,412 @@
+[
+  {
+    "path": "global.json",
+    "size": 79,
+    "sha256": "24BA095042D358A2281380C4191DB731EE2DD8BAA1E65830893FA1E72D2486E1"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\bin\\Release\\net10.0-windows\\Orbit.P009.Contracts.deps.json",
+    "size": 454,
+    "sha256": "0A746EC3A35E16D7AA574D65C13A808E498D58AD7701342C0244FA9494E3CD29"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\bin\\Release\\net10.0-windows\\Orbit.P009.Contracts.dll",
+    "size": 80896,
+    "sha256": "C8F158EF8147B4436939E253BAD3349368B020CEDEC491012795C03F2706678D"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\bin\\Release\\net10.0-windows\\Orbit.P009.Contracts.pdb",
+    "size": 22592,
+    "sha256": "BAF68AA0255F2E407F9BF8AAC504CE7283D58674EE74D6AE5972E5D842B5A2B5"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\IpcContracts.cs",
+    "size": 19249,
+    "sha256": "791A3C22022923FA42FF36E02FA62064A441FC114AC1C1EAB675F15CFE58BBC5"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Orbit.P009.Contracts.csproj.nuget.dgspec.json",
+    "size": 21859,
+    "sha256": "ECD7C7F9AB401904DB639DB286516A345FAF068915EF11A703C9DD8B42B9F89B"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Orbit.P009.Contracts.csproj.nuget.g.props",
+    "size": 1131,
+    "sha256": "16128D3FA271E8924863513446B66FE1870C981FB30E1A23A4AC5011A17DFE50"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Orbit.P009.Contracts.csproj.nuget.g.targets",
+    "size": 150,
+    "sha256": "971CC9B535384849B5C661D776CD7A80833A416265E32E8968E06C367368B8B5"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\project.assets.json",
+    "size": 21132,
+    "sha256": "B2C4FAF070DCC4725D8D956314BD4B0E436FF5AED5E53448937B212B65E4A361"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\project.nuget.cache",
+    "size": 252,
+    "sha256": "E569D78B6E2429ADF02CBC78618E9BBA6F4EA1C8569FC77EF184A61F16EF147B"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+    "size": 200,
+    "sha256": "93D67476196EBFC80D1D7D8844B91146CFD678D105F5CE635EB900CA40610C9B"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\Orbit.P009.Contracts.AssemblyInfo.cs",
+    "size": 1195,
+    "sha256": "FD345C70AA4768BE6CAF286CAD89441932A0B64933F995CB2DD3F7B8BF470DE5"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\Orbit.P009.Contracts.AssemblyInfoInputs.cache",
+    "size": 66,
+    "sha256": "2EE3FE40C21814158A1F285EA218263E39E1A101E83E87A4B00BAA3009831F72"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\Orbit.P009.Contracts.assets.cache",
+    "size": 150,
+    "sha256": "65080AAB3A6E3A4768D1831DF0A3B4A1ED683B62FC33BC35FDD742F2ABECB276"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\Orbit.P009.Contracts.csproj.CoreCompileInputs.cache",
+    "size": 66,
+    "sha256": "67B2D6F8303DADB6906BEDB3959B9B73E6E010A6622ED81520299B7142362D1D"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\Orbit.P009.Contracts.csproj.FileListAbsolute.txt",
+    "size": 1490,
+    "sha256": "C7EFA4BC46AEDFE4999003C0416CE9B1DF4EBB64B4EC39767184F707F1AFD136"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\Orbit.P009.Contracts.dll",
+    "size": 80896,
+    "sha256": "C8F158EF8147B4436939E253BAD3349368B020CEDEC491012795C03F2706678D"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\Orbit.P009.Contracts.GeneratedMSBuildEditorConfig.editorconfig",
+    "size": 935,
+    "sha256": "990056DDB7222C01AE1515021C892F2DD63EAED071519A8DC07CDF6C04386B5A"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\Orbit.P009.Contracts.GlobalUsings.g.cs",
+    "size": 239,
+    "sha256": "A3C6048BB4D922B1799A9977F84362A3787B68810CAC67AA86AC3AA23295F227"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\Orbit.P009.Contracts.pdb",
+    "size": 22592,
+    "sha256": "BAF68AA0255F2E407F9BF8AAC504CE7283D58674EE74D6AE5972E5D842B5A2B5"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\ref\\Orbit.P009.Contracts.dll",
+    "size": 36352,
+    "sha256": "DB82B3B4702D7C0481AE2892904A55DF1703D0496A32303C8490FB3B70EA6287"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\obj\\Release\\net10.0-windows\\refint\\Orbit.P009.Contracts.dll",
+    "size": 36352,
+    "sha256": "DB82B3B4702D7C0481AE2892904A55DF1703D0496A32303C8490FB3B70EA6287"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\Orbit.P009.Contracts.csproj",
+    "size": 449,
+    "sha256": "9B271622205B4035A09C12949AA831FF3D29E41BCC4D474AE0FB63F62DEBB52C"
+  },
+  {
+    "path": "Orbit.P009.Contracts\\packages.lock.json",
+    "size": 77,
+    "sha256": "531D4CF71E5420C1C03DA4C06778BA2A212C7058A3882E7A3A873AE2F811511E"
+  },
+  {
+    "path": "Orbit.P009.Harness\\bin\\Release\\net10.0-windows\\Orbit.P009.Contracts.dll",
+    "size": 80896,
+    "sha256": "C8F158EF8147B4436939E253BAD3349368B020CEDEC491012795C03F2706678D"
+  },
+  {
+    "path": "Orbit.P009.Harness\\bin\\Release\\net10.0-windows\\Orbit.P009.Contracts.pdb",
+    "size": 22592,
+    "sha256": "BAF68AA0255F2E407F9BF8AAC504CE7283D58674EE74D6AE5972E5D842B5A2B5"
+  },
+  {
+    "path": "Orbit.P009.Harness\\bin\\Release\\net10.0-windows\\Orbit.P009.Harness.deps.json",
+    "size": 867,
+    "sha256": "4D9C8E7F77555D69514640C02FA095BC42B9B64747101C4C1AB35DC6A7618FA2"
+  },
+  {
+    "path": "Orbit.P009.Harness\\bin\\Release\\net10.0-windows\\Orbit.P009.Harness.dll",
+    "size": 428032,
+    "sha256": "35DD6EAAD8458624B7AF4333D513637322C0395A6717839E9C6C323A8FA3A925"
+  },
+  {
+    "path": "Orbit.P009.Harness\\bin\\Release\\net10.0-windows\\Orbit.P009.Harness.exe",
+    "size": 162816,
+    "sha256": "6BED03D28B0BE77B467881E81B570FB3D9F62D39AF3BDEA6021D66174DDC9B5B"
+  },
+  {
+    "path": "Orbit.P009.Harness\\bin\\Release\\net10.0-windows\\Orbit.P009.Harness.pdb",
+    "size": 296352,
+    "sha256": "5A1EB7A04615942EEFDAFA8D4F63F950F0CC38F088B67BEE37250D3E361250A7"
+  },
+  {
+    "path": "Orbit.P009.Harness\\bin\\Release\\net10.0-windows\\Orbit.P009.Harness.runtimeconfig.json",
+    "size": 399,
+    "sha256": "3E965CD7CFD553C2FF4E842D8D8019AAAE2DA0A21D92FF85A87573DD8D1B95C6"
+  },
+  {
+    "path": "Orbit.P009.Harness\\bin\\Release\\net10.0-windows\\results-manual\\manual_all_attempts.csv",
+    "size": 6373,
+    "sha256": "02526E2E4F7AE1A29F537A183484539A831D8990AAB3E20E1C72F54B741B96AA"
+  },
+  {
+    "path": "Orbit.P009.Harness\\bin\\Release\\net10.0-windows\\results-manual\\manual_hid_summary.json",
+    "size": 4059,
+    "sha256": "1EF3B1F8DB9BCDA627AF2CE7F6003D7DB3517FE76B86C873B13F1B4D8D12113C"
+  },
+  {
+    "path": "Orbit.P009.Harness\\bin\\Release\\net10.0-windows\\results-manual\\manual_hid_trials.csv",
+    "size": 5810,
+    "sha256": "EC08054CFC2540A03B91354526B06A34662AA194353BF8D8430FC930BAA4AEF6"
+  },
+  {
+    "path": "Orbit.P009.Harness\\bin\\Release\\net10.0-windows\\results-manual\\manual_safety_events.jsonl",
+    "size": 346,
+    "sha256": "56AB9161E4875E4EBB35F2A5A4A1C3E9D06F2BA303ED4D5C34930C877CAEB01A"
+  },
+  {
+    "path": "Orbit.P009.Harness\\BrokerRole.cs",
+    "size": 48686,
+    "sha256": "EEFB9AD63E9A37385F8A58DA0EBC7EF7136A99107D24E785131E654D52EDA1F3"
+  },
+  {
+    "path": "Orbit.P009.Harness\\CoordinatorRunner.cs",
+    "size": 106112,
+    "sha256": "166E359959CA2AD5109D02D59ED213E8CB923FA155C84D84AA773E34D2A63F8B"
+  },
+  {
+    "path": "Orbit.P009.Harness\\ExternalFocusWindowRole.cs",
+    "size": 17215,
+    "sha256": "669B47637BE239AF1AB9D39F27E034D2F4B69956CF26C203CA4C6C8ED1D0583D"
+  },
+  {
+    "path": "Orbit.P009.Harness\\InputWorkerAndDummies.cs",
+    "size": 17899,
+    "sha256": "E40C4251A5777FF58C93A379E9D519AC8DD0EAB74C7164B08BE74D904A90AD81"
+  },
+  {
+    "path": "Orbit.P009.Harness\\ManualPhysicalCheckRunner.cs",
+    "size": 78630,
+    "sha256": "84C1B83020A6FE855DEEE52ADB45198BADA1854E94707F39D2F5239AF20525E9"
+  },
+  {
+    "path": "Orbit.P009.Harness\\NativeMethods.txt",
+    "size": 2021,
+    "sha256": "6BE7D23CEF91F6AFE40976DBE2182CAB4AAFAE7C911EED91ACA6BA851641801D"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Orbit.P009.Harness.csproj.nuget.dgspec.json",
+    "size": 44129,
+    "sha256": "B63B01E9ED8A43CE64A56F450F5D02CCE9BB7C012A41F64239EF1DDBB85BF048"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Orbit.P009.Harness.csproj.nuget.g.props",
+    "size": 2760,
+    "sha256": "2DCFEB62EE4BC174F676FFF9BA74A2C84F4FF169878918B77D69756CD4605531"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Orbit.P009.Harness.csproj.nuget.g.targets",
+    "size": 857,
+    "sha256": "BE0963D8BCC4F148907288728A6247E6D33C06907F3305BE06B4B3BB2F2905B8"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\project.assets.json",
+    "size": 33098,
+    "sha256": "FFCD5D16683E638E06BFE97B81B943E0A96B8287ADF4060C5E8F47C0C936C9C3"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\project.nuget.cache",
+    "size": 855,
+    "sha256": "C0CD38EBD875B6C4FC3F784162DA3141ACA0C92421F51E7DBD5E2367CFEA54F9"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
+    "size": 200,
+    "sha256": "93D67476196EBFC80D1D7D8844B91146CFD678D105F5CE635EB900CA40610C9B"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\apphost.exe",
+    "size": 162816,
+    "sha256": "6BED03D28B0BE77B467881E81B570FB3D9F62D39AF3BDEA6021D66174DDC9B5B"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P0.8ED78066.Up2Date",
+    "size": 0,
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P009.Harness.AssemblyInfo.cs",
+    "size": 1189,
+    "sha256": "B41B64C5DF0B1F4DDB112E52C7F31F4E3D5C53C2A518E3B5BBE5EA6F56A79C53"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P009.Harness.AssemblyInfoInputs.cache",
+    "size": 66,
+    "sha256": "424019074417C836CC14E71C8ED533B86DA435CF317B309E01317AA4FD1B292D"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P009.Harness.assets.cache",
+    "size": 1551,
+    "sha256": "2E13C5959D5ECD4A8D4ACEF746C71996EAE357CCFD3DD0EF85E4ACD14DE0737F"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P009.Harness.csproj.AssemblyReference.cache",
+    "size": 755,
+    "sha256": "8C8053273DC443749DB13F16E90EF22E28EF05E1547B8DCAF9E2212179677534"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P009.Harness.csproj.CoreCompileInputs.cache",
+    "size": 66,
+    "sha256": "DC3E9A0789F11154819C75195EFD939C46577807FA733D4DFBF3A13215287432"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P009.Harness.csproj.FileListAbsolute.txt",
+    "size": 2361,
+    "sha256": "089FBFE34F3784DBA4476AF06B15136EE9773C30F11AFFF4D93F3EADE4E6117A"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P009.Harness.dll",
+    "size": 428032,
+    "sha256": "35DD6EAAD8458624B7AF4333D513637322C0395A6717839E9C6C323A8FA3A925"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P009.Harness.GeneratedMSBuildEditorConfig.editorconfig",
+    "size": 1559,
+    "sha256": "C7E43EE9A850F6FA1AF36F721DA212ECEA1C78D669FB4E9351CBE81EE0F52CB3"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P009.Harness.genruntimeconfig.cache",
+    "size": 66,
+    "sha256": "367C0DBB0C2B4A967898E40332BA7826919BB79859F9DC25C68BA65198D427DB"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P009.Harness.GlobalUsings.g.cs",
+    "size": 239,
+    "sha256": "A3C6048BB4D922B1799A9977F84362A3787B68810CAC67AA86AC3AA23295F227"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\Orbit.P009.Harness.pdb",
+    "size": 296352,
+    "sha256": "5A1EB7A04615942EEFDAFA8D4F63F950F0CC38F088B67BEE37250D3E361250A7"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\ref\\Orbit.P009.Harness.dll",
+    "size": 119808,
+    "sha256": "666DD9DD9B0EE71A67556DCB22E7EAAA184E60572630F69B42247AF563A595C0"
+  },
+  {
+    "path": "Orbit.P009.Harness\\obj\\Release\\net10.0-windows\\refint\\Orbit.P009.Harness.dll",
+    "size": 119808,
+    "sha256": "666DD9DD9B0EE71A67556DCB22E7EAAA184E60572630F69B42247AF563A595C0"
+  },
+  {
+    "path": "Orbit.P009.Harness\\Orbit.P009.Harness.csproj",
+    "size": 887,
+    "sha256": "87DA9209D6A32118C5301FE2B720F749D9911F7C495423B8AED4C238C9B578FA"
+  },
+  {
+    "path": "Orbit.P009.Harness\\packages.lock.json",
+    "size": 1491,
+    "sha256": "D1C05375428FC629FE1ECF50572F69C4BE989AF8C2A039823B1266CD9F819968"
+  },
+  {
+    "path": "Orbit.P009.Harness\\ProcessSafetyGuards.cs",
+    "size": 10241,
+    "sha256": "B4520E3210F883A550554D14D1E18A84A320ADE49C63D215E8FD846DF1493C08"
+  },
+  {
+    "path": "Orbit.P009.Harness\\Program.cs",
+    "size": 3373,
+    "sha256": "D93D9B7B0053D4AB20E5167208DEEFB29667BD84435E4F02745213DBD9D2287B"
+  },
+  {
+    "path": "Orbit.P009.Harness\\ScratchWindowRole.cs",
+    "size": 25176,
+    "sha256": "35FE530D9FB812040E6A83D22C54D123A102E33D8765000D0F63B4DECF8D57E5"
+  },
+  {
+    "path": "Orbit.P009.Harness\\TargetBoundAutomation.cs",
+    "size": 45199,
+    "sha256": "68C3797F99955E9486947D26EDBC7D6F87C61C07F09B36D9121039FE3CB8945B"
+  },
+  {
+    "path": "RESULT.md",
+    "size": 14161,
+    "sha256": "D9BAE214A5F6D1996AC98B3FDA9D2343F2D9D325D235E8C9A8C2E3672F913324"
+  },
+  {
+    "path": "results-v2.1\\all_attempts.csv",
+    "size": 96349,
+    "sha256": "CB29E236770B4FB0662CEA35A90CFE4482D4B539710BA54EB8FFC629C33AB9C0"
+  },
+  {
+    "path": "results-v2.1\\diagnostic_class_b_race.csv",
+    "size": 4855,
+    "sha256": "7CBABCEDB2AE9C1F5E6BC357B73C525FDA9D89F128E459C8C0AA43B1EA749CC3"
+  },
+  {
+    "path": "results-v2.1\\isolation_and_policy_trials.csv",
+    "size": 19833,
+    "sha256": "D4CBA44B8157A2CC3105C2F40A5F7F66882CCE2EB653A79F796AD215EDDC54C1"
+  },
+  {
+    "path": "results-v2.1\\run_summary.json",
+    "size": 8209,
+    "sha256": "7D950ABB92BBEAE5BF078B9EF873938D21692BE50DBEC938AF37FA669C20DADD"
+  },
+  {
+    "path": "results-v2.1\\safety_events.jsonl",
+    "size": 948,
+    "sha256": "0FCFD3E8C23D1727C3B9B8B49D4B586E201C36017DA4A0C9FBCE66444F508065"
+  },
+  {
+    "path": "results-v2.1\\trials_200.csv",
+    "size": 73211,
+    "sha256": "EA5D37C36461F8C14706607D4F5AEDE4012E252BA219D45690BA792454CDA629"
+  },
+  {
+    "path": "results-v2.1\\v2_historical_baseline_hashes.json",
+    "size": 1390,
+    "sha256": "B1C2253171EA73D6A9354F03DADBE506BF570BDC0C0DEC586BB3BCD358E82ABD"
+  },
+  {
+    "path": "results\\all_attempts.csv",
+    "size": 81801,
+    "sha256": "33DA150ABCAE2183C92CB4B99CBCA677F69CEF745DEEB37AD7516DB4F45C9A83"
+  },
+  {
+    "path": "results\\diagnostic_class_b_race.csv",
+    "size": 4147,
+    "sha256": "F5849E67D056C3AB9315D39E4A049AC79C445A4CE092C87C1B24DB6F50491046"
+  },
+  {
+    "path": "results\\isolation_and_policy_trials.csv",
+    "size": 15085,
+    "sha256": "E74DA5661F70FCCF35C077D0500F08AACB91A3CD028B7E9024AA91BAD9A64735"
+  },
+  {
+    "path": "results\\run_summary.json",
+    "size": 6422,
+    "sha256": "A8C5FBEC7081A10C3337D5ACC435B0A022EFC3ABC0CBC1AE2AADF6132E9FB6BC"
+  },
+  {
+    "path": "results\\safety_events.jsonl",
+    "size": 638,
+    "sha256": "3DF9E9639B05D8FB8F91CD014F37F8E19912A3C5DA67A36D78F4D7CE9838624B"
+  },
+  {
+    "path": "results\\trials_200.csv",
+    "size": 63617,
+    "sha256": "7C019A0D65DCBBF91AB9FD14F2884C5CE3FE77EE594A8149FDD5F5D118ACAA00"
+  }
+]

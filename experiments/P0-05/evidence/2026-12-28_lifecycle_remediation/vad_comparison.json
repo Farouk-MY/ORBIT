@@ -1,0 +1,403 @@
+[
+  {
+    "fixture": "pure_silence_3s",
+    "expected_speech_synthetic": false,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 3000,
+      "ProcessingTimeMs": 0.872,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 3000,
+      "ProcessingTimeMs": 41.629,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    }
+  },
+  {
+    "fixture": "continuous_speechlike_3s",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 3000,
+      "ProcessingTimeMs": 0.434,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 3000,
+      "ProcessingTimeMs": 20.129,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    }
+  },
+  {
+    "fixture": "speech_then_silence_5s",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 5000,
+      "ProcessingTimeMs": 0.964,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 590,
+      "LastSpeechEndMs": 2500,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 0.59,
+          "EndSeconds": 2.5
+        }
+      ]
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 5000,
+      "ProcessingTimeMs": 27.076,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    }
+  },
+  {
+    "fixture": "short_utterance_2s",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 2000,
+      "ProcessingTimeMs": 0.318,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 2000,
+      "ProcessingTimeMs": 13.134,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    }
+  },
+  {
+    "fixture": "quiet_voice_4s",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 4000,
+      "ProcessingTimeMs": 0.478,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 4000,
+      "ProcessingTimeMs": 22.707,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    }
+  },
+  {
+    "fixture": "loud_voice_4s",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 4000,
+      "ProcessingTimeMs": 0.524,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 500,
+      "LastSpeechEndMs": 3000,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 0.5,
+          "EndSeconds": 3
+        }
+      ]
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 4000,
+      "ProcessingTimeMs": 21.736,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    }
+  },
+  {
+    "fixture": "background_noise_3s",
+    "expected_speech_synthetic": false,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 3000,
+      "ProcessingTimeMs": 0.337,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 3000,
+      "ProcessingTimeMs": 16.945,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    }
+  },
+  {
+    "fixture": "speech_plus_noise_5s",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 5000,
+      "ProcessingTimeMs": 0.735,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 1490,
+      "LastSpeechEndMs": 3500,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 1.49,
+          "EndSeconds": 3.5
+        }
+      ]
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 5000,
+      "ProcessingTimeMs": 29.431,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 650,
+      "LastSpeechEndMs": 2610,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 0.65,
+          "EndSeconds": 2.61
+        }
+      ]
+    }
+  },
+  {
+    "fixture": "intermittent_speech_6s",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 6000,
+      "ProcessingTimeMs": 0.686,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 500,
+      "LastSpeechEndMs": 5500,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 0.5,
+          "EndSeconds": 5.5
+        }
+      ]
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 6000,
+      "ProcessingTimeMs": 30.144,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    }
+  },
+  {
+    "fixture": "long_lead_silence_6s",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 6000,
+      "ProcessingTimeMs": 0.673,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 3060,
+      "LastSpeechEndMs": 5000,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 3.06,
+          "EndSeconds": 5
+        }
+      ]
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 6000,
+      "ProcessingTimeMs": 31.456,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    }
+  },
+  {
+    "fixture": "long_trail_silence_6s",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 6000,
+      "ProcessingTimeMs": 0.649,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 590,
+      "LastSpeechEndMs": 2500,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 0.59,
+          "EndSeconds": 2.5
+        }
+      ]
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 6000,
+      "ProcessingTimeMs": 29.608,
+      "SpeechDetected": false,
+      "FirstSpeechStartMs": null,
+      "LastSpeechEndMs": null,
+      "SegmentCount": 0,
+      "Segments": []
+    }
+  },
+  {
+    "fixture": "real_human_U001_quiet.wav",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 6400,
+      "ProcessingTimeMs": 0.693,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 1520,
+      "LastSpeechEndMs": 5420,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 1.52,
+          "EndSeconds": 5.42
+        }
+      ]
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 6400,
+      "ProcessingTimeMs": 34.572,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 1130,
+      "LastSpeechEndMs": 5810,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 1.13,
+          "EndSeconds": 5.81
+        }
+      ]
+    }
+  },
+  {
+    "fixture": "real_human_U022_quiet.wav",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 3120,
+      "ProcessingTimeMs": 0.416,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 1030,
+      "LastSpeechEndMs": 2560,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 1.03,
+          "EndSeconds": 2.56
+        }
+      ]
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 3120,
+      "ProcessingTimeMs": 16.166,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 780,
+      "LastSpeechEndMs": 3140,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 0.78,
+          "EndSeconds": 3.14
+        }
+      ]
+    }
+  },
+  {
+    "fixture": "real_human_U031_noisy.wav",
+    "expected_speech_synthetic": true,
+    "energy": {
+      "EngineName": "EnergyVAD-Adaptive",
+      "AudioDurationMs": 5570,
+      "ProcessingTimeMs": 0.588,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 1210,
+      "LastSpeechEndMs": 5030,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 1.21,
+          "EndSeconds": 5.03
+        }
+      ]
+    },
+    "silero": {
+      "EngineName": "SileroVAD-v6.2.0-CPU",
+      "AudioDurationMs": 5570,
+      "ProcessingTimeMs": 33.217,
+      "SpeechDetected": true,
+      "FirstSpeechStartMs": 970,
+      "LastSpeechEndMs": 5600,
+      "SegmentCount": 1,
+      "Segments": [
+        {
+          "StartSeconds": 0.97,
+          "EndSeconds": 5.6
+        }
+      ]
+    }
+  }
+]

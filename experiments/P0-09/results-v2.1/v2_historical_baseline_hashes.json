@@ -1,0 +1,42 @@
+{
+  "preserved_directory": "experiments/P0-09/results",
+  "captured_at_utc": "2026-12-26T21:00:00Z",
+  "files": [
+    {
+      "file": "all_attempts.csv",
+      "bytes": 81801,
+      "last_write_utc": "2026-12-26T19:14:22.3972120Z",
+      "sha256": "33da150abcae2183c92cb4b99cbca677f69cef745deeb37ad7516db4f45c9a83"
+    },
+    {
+      "file": "diagnostic_class_b_race.csv",
+      "bytes": 4147,
+      "last_write_utc": "2026-12-26T19:14:22.3989903Z",
+      "sha256": "f5849e67d056c3ab9315d39e4a049ac79c445a4ce092c87c1b24db6f50491046"
+    },
+    {
+      "file": "isolation_and_policy_trials.csv",
+      "bytes": 15085,
+      "last_write_utc": "2026-12-26T19:14:22.3983963Z",
+      "sha256": "e74da5661f70fccf35c077d0500f08aacb91a3cd028b7e9024aa91bad9a64735"
+    },
+    {
+      "file": "run_summary.json",
+      "bytes": 6422,
+      "last_write_utc": "2026-12-26T19:14:22.4135165Z",
+      "sha256": "a8c5fbec7081a10c3337d5acc435b0a022efc3abc0cbc1ae2aadf6132e9fb6bc"
+    },
+    {
+      "file": "safety_events.jsonl",
+      "bytes": 638,
+      "last_write_utc": "2026-12-26T19:14:14.1037555Z",
+      "sha256": "3df9e9639b05d8fb8f91cd014f37f8e19912a3c5da67a36d78f4d7ce9838624b"
+    },
+    {
+      "file": "trials_200.csv",
+      "bytes": 63617,
+      "last_write_utc": "2026-12-26T19:14:22.3943860Z",
+      "sha256": "7c019a0d65dcbbf91ab9fd14f2884c5ce3fe77ee594a8149fdd5f5d118acaa00"
+    }
+  ]
+}

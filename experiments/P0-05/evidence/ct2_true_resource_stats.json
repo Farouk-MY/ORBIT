@@ -1,0 +1,8 @@
+{
+  "pid": 13236,
+  "load_ms": 380.8,
+  "ws_after_load_mb": 359.8,
+  "ws_after_infer_mb": 384.9,
+  "peak_ws_mb": 533.5,
+  "avg_cpu_pct_of_machine": 49.7
+}

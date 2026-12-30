@@ -1,0 +1,592 @@
+{
+  "generated_at_utc": "2026-12-27T23:07:56.8775235Z",
+  "git_branch": "master",
+  "git_head": "837a99de4f0a3755548b5b2587239435ba976e2f",
+  "vc_redist_x64": "v14.52.37025.00",
+  "dotnet_sdk": "10.0.405",
+  "python_313": "3.13.15",
+  "uv_available": true,
+  "model_staging_root": "%LOCALAPPDATA%\\ORBIT\\ModelStaging",
+  "model_files": [
+    {
+      "relative_path": "ggml-silero-v6.2.0.bin",
+      "size_bytes": 885098,
+      "sha256": "2AA269B785EEB53A82983A20501DDF7C1D9C48E33AB63A41391AC6C9F7FB6987"
+    },
+    {
+      "relative_path": "whisper-large-v3-turbo-q5_0\\ggml-large-v3-turbo-q5_0.bin",
+      "size_bytes": 574041195,
+      "sha256": "394221709CD5AD1F40C46E6031CA61BCE88931E6E088C188294C6D5A55FFA7E2"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja-ct2\\.gitattributes",
+      "size_bytes": 1519,
+      "sha256": "11AD7EFA24975EE4B0C3C3A38ED18737F0658A5F75A0A96787B576A78A023361"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja-ct2\\config.json",
+      "size_bytes": 2348,
+      "sha256": "707BCFEA9F540464F702957E4C974A262CD378DF563F25C96DA0778E3B9F7B84"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja-ct2\\live_asr.py",
+      "size_bytes": 15560,
+      "sha256": "BB5358B2148460E33244C86BA58C64ECA9480DB8BE2E580D75E7FC5E4F38EB98"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja-ct2\\model.bin",
+      "size_bytes": 244612629,
+      "sha256": "4DBABFAD81D98D0200FF51D660F9C9A5F5505C5E465019938AAE2E89E88433AA"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja-ct2\\preprocessor_config.json",
+      "size_bytes": 356,
+      "sha256": "994838F1FA6462C8B9B3C90EDADA831F11F3DD8B4664634E18F4694D005C9DBF"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja-ct2\\README.md",
+      "size_bytes": 8831,
+      "sha256": "DFC0D6989739452ADA7BA7F4748B75C92F6D85280B4533A107684215C7BE8702"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja-ct2\\tokenizer.json",
+      "size_bytes": 3931230,
+      "sha256": "DAF5676F2D06C39FAB5E2C1FB4D15D086E271D7AF3212BA8FFB496C4BE013B74"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja-ct2\\vocabulary.json",
+      "size_bytes": 1068103,
+      "sha256": "5AD28279DB5E546349708B9A74736E2C018737AC5A600F1048F1F26C99B85B47"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\.gitattributes",
+      "size_bytes": 1519,
+      "sha256": "11AD7EFA24975EE4B0C3C3A38ED18737F0658A5F75A0A96787B576A78A023361"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\added_tokens.json",
+      "size_bytes": 34604,
+      "sha256": "9715FD2243B6F06A5858B5E32950D2853F73DD5BC201AAFCF76F5082A2D8ACD1"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\config.json",
+      "size_bytes": 1223,
+      "sha256": "EABE85E9E94FF7FB268C11BEFEE71ECE20A22AEB7D7E751F49BDF8983759796C"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\generation_config.json",
+      "size_bytes": 3822,
+      "sha256": "FC8AAC222200BB171705CFD918DF146CE5D29B446956A6EB33A26B7DE8681E84"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\merges.txt",
+      "size_bytes": 493869,
+      "sha256": "2DF2990A395E35E8DFBC7511E08C12D56018D8D04691E0133E5D63B21E154DC6"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\model.safetensors",
+      "size_bytes": 966995080,
+      "sha256": "DA0D043D70520F82543E3377DC5DCC22F5FBFED65A76D1111F89249058184C93"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\normalizer.json",
+      "size_bytes": 52666,
+      "sha256": "BF1C507DC8724CA9CF9903640DACFB69DAE2F00EDEE4F21CEBA106A7392F26DD"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\preprocessor_config.json",
+      "size_bytes": 356,
+      "sha256": "994838F1FA6462C8B9B3C90EDADA831F11F3DD8B4664634E18F4694D005C9DBF"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\README.md",
+      "size_bytes": 9525,
+      "sha256": "0DE815E18D474678CB9D8C73107D17A0FC3709DE1EAFA530D4453353DF88BC05"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\run_plan.json",
+      "size_bytes": 357,
+      "sha256": "CA8ECC69BD7685039A1DC1CE2D3A804DC5D454E4CD1C7C5BD724454A174FBD33"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\special_tokens_map.json",
+      "size_bytes": 2194,
+      "sha256": "E67AE3A0AAA99ABCD9F187138E12DB1F65C16A14761C50EF10EEF2C174A7A691"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\tokenizer_config.json",
+      "size_bytes": 282713,
+      "sha256": "21A4FC0483C14B87F4E0BBC177A9A357479BFA7C95AAF21AD53D71E9C5AFAFB9"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\tokenizer.json",
+      "size_bytes": 3931230,
+      "sha256": "DAF5676F2D06C39FAB5E2C1FB4D15D086E271D7AF3212BA8FFB496C4BE013B74"
+    },
+    {
+      "relative_path": "whisper-small-tunisian-derja\\vocab.json",
+      "size_bytes": 835550,
+      "sha256": "8F680BBA319E01A653D2E8A5DBC17A9157179E0576E6CE74CE0C06356C6E24F9"
+    }
+  ],
+  "recording_root": "%LOCALAPPDATA%\\OrbitPhase0Audio",
+  "backup_folder": "_backups\\20261228_000600_pre_remediation",
+  "accepted_count": 35,
+  "accepted_by_speaker": {
+    "owner": 35
+  },
+  "accepted_by_language": {
+    "ar-MSA": 0,
+    "en-US": 0,
+    "ar-TN": 35,
+    "fr-FR": 0,
+    "mix-TN-FR-EN": 0
+  },
+  "accepted_by_environment": {
+    "noisy": 5,
+    "quiet": 30
+  },
+  "rejected_attempts_count": 2,
+  "skipped_attempts_count": 0,
+  "staging_unaccepted_count": 1,
+  "canonical_orphan_wav_count": 0,
+  "missing_wav_count": 0,
+  "hash_mismatch_count": 0,
+  "duplicate_manifest_entries": 0,
+  "subset_40_verified_in_corpus": 40,
+  "subset_40_with_human_recordings": [
+    "U001",
+    "U004",
+    "U008",
+    "U014",
+    "U015",
+    "U018",
+    "U019",
+    "U022",
+    "U031",
+    "U033",
+    "U035"
+  ],
+  "accepted_recordings": [
+    {
+      "utterance_id": "U001",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U001_quiet.wav",
+      "size_bytes": 204844,
+      "duration_ms": 6400,
+      "manifest_sha256": "de9f2c32eae58b183a597f884822aaaaf8a96a58d52f6e56a82dd4cc8f4062b9",
+      "actual_sha256": "de9f2c32eae58b183a597f884822aaaaf8a96a58d52f6e56a82dd4cc8f4062b9",
+      "in_40_subset": true
+    },
+    {
+      "utterance_id": "U002",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U002_quiet.wav",
+      "size_bytes": 188204,
+      "duration_ms": 5880,
+      "manifest_sha256": "f16791a4856ceded71ab0c7093a25b5f62e0fd410e1ea2242105d2d12dade3ac",
+      "actual_sha256": "f16791a4856ceded71ab0c7093a25b5f62e0fd410e1ea2242105d2d12dade3ac",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U003",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U003_quiet.wav",
+      "size_bytes": 200364,
+      "duration_ms": 6260,
+      "manifest_sha256": "7936dbb4ec1295cc9f70dee8e06290b7ab8a47ce287672878df711a8260f2c14",
+      "actual_sha256": "7936dbb4ec1295cc9f70dee8e06290b7ab8a47ce287672878df711a8260f2c14",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U004",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U004_quiet.wav",
+      "size_bytes": 229804,
+      "duration_ms": 7180,
+      "manifest_sha256": "5f3e5a08e052d6d623608520cea50f404dedd2cc9377f8493ce02881da5c433a",
+      "actual_sha256": "5f3e5a08e052d6d623608520cea50f404dedd2cc9377f8493ce02881da5c433a",
+      "in_40_subset": true
+    },
+    {
+      "utterance_id": "U005",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U005_quiet.wav",
+      "size_bytes": 246444,
+      "duration_ms": 7700,
+      "manifest_sha256": "5d66cbac775edf1bea89c7350803c4f09b66da8903289f18df12d539179dea25",
+      "actual_sha256": "5d66cbac775edf1bea89c7350803c4f09b66da8903289f18df12d539179dea25",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U006",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U006_quiet.wav",
+      "size_bytes": 185644,
+      "duration_ms": 5800,
+      "manifest_sha256": "edb54010e5e46e203f917137a3da29f6d345899acd8c7312a84fd48abb1974b0",
+      "actual_sha256": "edb54010e5e46e203f917137a3da29f6d345899acd8c7312a84fd48abb1974b0",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U007",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U007_quiet.wav",
+      "size_bytes": 171884,
+      "duration_ms": 5370,
+      "manifest_sha256": "c75632f4927a7fffa0b3e2f05b71c566f4e7d9cfde11c9f3aab7bbc5333b01bb",
+      "actual_sha256": "c75632f4927a7fffa0b3e2f05b71c566f4e7d9cfde11c9f3aab7bbc5333b01bb",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U008",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U008_quiet.wav",
+      "size_bytes": 261484,
+      "duration_ms": 8170,
+      "manifest_sha256": "c9ad2c7b5e5ffdbcd8b79833179d9c8aad2511130012c56af524afb6e5f50699",
+      "actual_sha256": "c9ad2c7b5e5ffdbcd8b79833179d9c8aad2511130012c56af524afb6e5f50699",
+      "in_40_subset": true
+    },
+    {
+      "utterance_id": "U009",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U009_quiet.wav",
+      "size_bytes": 173804,
+      "duration_ms": 5430,
+      "manifest_sha256": "e3acda9fcf14f5cad3c603cb5b9f18594b953b86dc24f05d85caab0918ff08d4",
+      "actual_sha256": "e3acda9fcf14f5cad3c603cb5b9f18594b953b86dc24f05d85caab0918ff08d4",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U010",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U010_quiet.wav",
+      "size_bytes": 210604,
+      "duration_ms": 6580,
+      "manifest_sha256": "e665c4a57cfff54c0fe9c15bfcbc6a49cd9bb3bfeb4e1a96a078f340477e973c",
+      "actual_sha256": "e665c4a57cfff54c0fe9c15bfcbc6a49cd9bb3bfeb4e1a96a078f340477e973c",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U011",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U011_quiet.wav",
+      "size_bytes": 330284,
+      "duration_ms": 10320,
+      "manifest_sha256": "4c562bb819880d0dc22421e312e22fd1947786d8b1d4409d63489ef7534cfc19",
+      "actual_sha256": "4c562bb819880d0dc22421e312e22fd1947786d8b1d4409d63489ef7534cfc19",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U012",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U012_quiet.wav",
+      "size_bytes": 269484,
+      "duration_ms": 8420,
+      "manifest_sha256": "767cbad2eb9ddc74d27b2b5d04503a803f896d33d6e7475ef95a5d551cc46e62",
+      "actual_sha256": "767cbad2eb9ddc74d27b2b5d04503a803f896d33d6e7475ef95a5d551cc46e62",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U013",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U013_quiet.wav",
+      "size_bytes": 209964,
+      "duration_ms": 6560,
+      "manifest_sha256": "45a13a3646cd886714cf05f092ddc5c31e804592347cd29c476574c6a505ca7c",
+      "actual_sha256": "45a13a3646cd886714cf05f092ddc5c31e804592347cd29c476574c6a505ca7c",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U014",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U014_quiet.wav",
+      "size_bytes": 201964,
+      "duration_ms": 6310,
+      "manifest_sha256": "07f21891d080f8fd5ce50d49eae4ae955ae5750b240073b85d7e5930aeac406a",
+      "actual_sha256": "07f21891d080f8fd5ce50d49eae4ae955ae5750b240073b85d7e5930aeac406a",
+      "in_40_subset": true
+    },
+    {
+      "utterance_id": "U015",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U015_quiet.wav",
+      "size_bytes": 197484,
+      "duration_ms": 6170,
+      "manifest_sha256": "4b33e0c02b569f4e0d387b0f4efad932423eeb93f11f11ff7c3ce3fe935967f7",
+      "actual_sha256": "4b33e0c02b569f4e0d387b0f4efad932423eeb93f11f11ff7c3ce3fe935967f7",
+      "in_40_subset": true
+    },
+    {
+      "utterance_id": "U016",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U016_quiet.wav",
+      "size_bytes": 196524,
+      "duration_ms": 6140,
+      "manifest_sha256": "bdfa91e9aba7c57a8b14a9c2ab8ef5e5a6eca48572a9937614c9446b3b41fbee",
+      "actual_sha256": "bdfa91e9aba7c57a8b14a9c2ab8ef5e5a6eca48572a9937614c9446b3b41fbee",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U017",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U017_quiet.wav",
+      "size_bytes": 395564,
+      "duration_ms": 12360,
+      "manifest_sha256": "58751ad15c6133b2ee07c3166e330c15ab7d97ce7b8d80f7cc7b7806f28e7e41",
+      "actual_sha256": "58751ad15c6133b2ee07c3166e330c15ab7d97ce7b8d80f7cc7b7806f28e7e41",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U018",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U018_quiet.wav",
+      "size_bytes": 205804,
+      "duration_ms": 6430,
+      "manifest_sha256": "98523dc717b66fd3f50f98f065f9671499f0b1b39ce2e34b8c8c9b95d52ddc7e",
+      "actual_sha256": "98523dc717b66fd3f50f98f065f9671499f0b1b39ce2e34b8c8c9b95d52ddc7e",
+      "in_40_subset": true
+    },
+    {
+      "utterance_id": "U019",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U019_quiet.wav",
+      "size_bytes": 181484,
+      "duration_ms": 5670,
+      "manifest_sha256": "18ab553b72185239c41dbdafa9aa0a82652ae1687044ea55c8d09458f229623e",
+      "actual_sha256": "18ab553b72185239c41dbdafa9aa0a82652ae1687044ea55c8d09458f229623e",
+      "in_40_subset": true
+    },
+    {
+      "utterance_id": "U020",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U020_quiet.wav",
+      "size_bytes": 210284,
+      "duration_ms": 6570,
+      "manifest_sha256": "36569ef58fe9d6201d5e736ba8fbf8085ef5244f6bf7aa9c66ec17af00da8d7f",
+      "actual_sha256": "36569ef58fe9d6201d5e736ba8fbf8085ef5244f6bf7aa9c66ec17af00da8d7f",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U021",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U021_quiet.wav",
+      "size_bytes": 144684,
+      "duration_ms": 4520,
+      "manifest_sha256": "5fafad463c36d719e30485cd4ef61d7f56673ac5e30b38b9de6ee6547b46bb1b",
+      "actual_sha256": "5fafad463c36d719e30485cd4ef61d7f56673ac5e30b38b9de6ee6547b46bb1b",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U022",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U022_quiet.wav",
+      "size_bytes": 99884,
+      "duration_ms": 3120,
+      "manifest_sha256": "755d9c4c1dc4c46dcd9d26662cde5980dbd0f768ecb4d8d347b0ac45786bc994",
+      "actual_sha256": "755d9c4c1dc4c46dcd9d26662cde5980dbd0f768ecb4d8d347b0ac45786bc994",
+      "in_40_subset": true
+    },
+    {
+      "utterance_id": "U023",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U023_quiet.wav",
+      "size_bytes": 129964,
+      "duration_ms": 4060,
+      "manifest_sha256": "6aaaab7017189e42fd39e1f4aa44f248ee4a74f1aceb29ccea3b01d1718bf1e6",
+      "actual_sha256": "6aaaab7017189e42fd39e1f4aa44f248ee4a74f1aceb29ccea3b01d1718bf1e6",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U024",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U024_quiet.wav",
+      "size_bytes": 198444,
+      "duration_ms": 6200,
+      "manifest_sha256": "cf161ffdeac52a68074bf39cf8538d0d81f8f11b736474ddb0e31be1a9aa559b",
+      "actual_sha256": "cf161ffdeac52a68074bf39cf8538d0d81f8f11b736474ddb0e31be1a9aa559b",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U025",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U025_quiet.wav",
+      "size_bytes": 141484,
+      "duration_ms": 4420,
+      "manifest_sha256": "7c5064bb6a5114c56ba55671b4008724674f3f4734c451c7db9a6388fe52c096",
+      "actual_sha256": "7c5064bb6a5114c56ba55671b4008724674f3f4734c451c7db9a6388fe52c096",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U026",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U026_quiet.wav",
+      "size_bytes": 114284,
+      "duration_ms": 3570,
+      "manifest_sha256": "d929310f50bf4074311498fc2446a75f056132606d7b6328282eca3abcbf5e46",
+      "actual_sha256": "d929310f50bf4074311498fc2446a75f056132606d7b6328282eca3abcbf5e46",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U027",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U027_quiet.wav",
+      "size_bytes": 187884,
+      "duration_ms": 5870,
+      "manifest_sha256": "21594fab3cd3f871310f21e817bfaa790107c8b37255fdb3710a915d387af8f4",
+      "actual_sha256": "21594fab3cd3f871310f21e817bfaa790107c8b37255fdb3710a915d387af8f4",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U028",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U028_quiet.wav",
+      "size_bytes": 188844,
+      "duration_ms": 5900,
+      "manifest_sha256": "1ad6501e4d39758d7acbcb0462c70834269ae32b8af5fa8deecdc8a6e6095e16",
+      "actual_sha256": "1ad6501e4d39758d7acbcb0462c70834269ae32b8af5fa8deecdc8a6e6095e16",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U029",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U029_quiet.wav",
+      "size_bytes": 197484,
+      "duration_ms": 6170,
+      "manifest_sha256": "89a7612320178f16eba27a9d1bfda7031ae12e02243bf287ce786475051dad8b",
+      "actual_sha256": "89a7612320178f16eba27a9d1bfda7031ae12e02243bf287ce786475051dad8b",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U030",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "quiet",
+      "wav_relative_path": "owner/ar-TN/U030_quiet.wav",
+      "size_bytes": 213484,
+      "duration_ms": 6670,
+      "manifest_sha256": "ed894a340847f78ca03807710cad8a63189039eac1d4d8ce74c6db75a714b3fd",
+      "actual_sha256": "ed894a340847f78ca03807710cad8a63189039eac1d4d8ce74c6db75a714b3fd",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U031",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "noisy",
+      "wav_relative_path": "owner/ar-TN/U031_noisy.wav",
+      "size_bytes": 178284,
+      "duration_ms": 5570,
+      "manifest_sha256": "0eaa909fb8e99079e0efe941e546dae67d08c3a6bb2cc59f039a4b27f386b012",
+      "actual_sha256": "0eaa909fb8e99079e0efe941e546dae67d08c3a6bb2cc59f039a4b27f386b012",
+      "in_40_subset": true
+    },
+    {
+      "utterance_id": "U032",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "noisy",
+      "wav_relative_path": "owner/ar-TN/U032_noisy.wav",
+      "size_bytes": 172204,
+      "duration_ms": 5380,
+      "manifest_sha256": "4e0d3673c86eba8ae11566d74831edbc2e47cfa871d21f4e8d5784c966365c1b",
+      "actual_sha256": "4e0d3673c86eba8ae11566d74831edbc2e47cfa871d21f4e8d5784c966365c1b",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U033",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "noisy",
+      "wav_relative_path": "owner/ar-TN/U033_noisy.wav",
+      "size_bytes": 183084,
+      "duration_ms": 5720,
+      "manifest_sha256": "c8fffe50e73c4ed9111c6570eef92bf584feab2f0f241347a2bc5ecda0ebd67f",
+      "actual_sha256": "c8fffe50e73c4ed9111c6570eef92bf584feab2f0f241347a2bc5ecda0ebd67f",
+      "in_40_subset": true
+    },
+    {
+      "utterance_id": "U034",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "noisy",
+      "wav_relative_path": "owner/ar-TN/U034_noisy.wav",
+      "size_bytes": 206444,
+      "duration_ms": 6450,
+      "manifest_sha256": "2b3ef952254a5e1c1a10abed36d974ef124e9cd9a082c36bf27cc6b344a76697",
+      "actual_sha256": "2b3ef952254a5e1c1a10abed36d974ef124e9cd9a082c36bf27cc6b344a76697",
+      "in_40_subset": false
+    },
+    {
+      "utterance_id": "U035",
+      "speaker_id": "owner",
+      "language": "ar-TN",
+      "environment": "noisy",
+      "wav_relative_path": "owner/ar-TN/U035_noisy.wav",
+      "size_bytes": 178924,
+      "duration_ms": 5590,
+      "manifest_sha256": "5b63d49d863104a0e6e2c1a0f14a9d350907dfbd13fd7a966c31a5ac544535c3",
+      "actual_sha256": "5b63d49d863104a0e6e2c1a0f14a9d350907dfbd13fd7a966c31a5ac544535c3",
+      "in_40_subset": true
+    }
+  ]
+}

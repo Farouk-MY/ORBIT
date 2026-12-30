@@ -1,0 +1,4 @@
+﻿{"ts_utc":"2026-12-26T21:08:36.2092400\u002B00:00","qpc":1003372992173,"event_type":"RemediationUnitSelfTests","data":{"passed":true,"details":["T_COM_01=PASS","T_COM_02=PASS","T_SUITED_ALLOC_01=PASS"],"historicalPreHashOk":true,"historicalHashDetail":"Verified 6/6 historical v2 files byte-identical"}}
+{"ts_utc":"2026-12-26T21:08:36.2825980\u002B00:00","qpc":1003373724612,"event_type":"PreflightChecks","data":{"selfPid":18992,"selfNonElevated":true,"jobObjectNonInheritableVerified":true,"protectedProcessFailClosedVerified":true,"sampleProtectedDetail":"PID 188 (Secure System): OpenProcess failed/denied (5)"}}
+{"ts_utc":"2026-12-26T21:08:55.8642902\u002B00:00","qpc":1003569541492,"event_type":"DummyProcessesSuspended","data":{"dummyCorePid":24040,"dummyShellPid":10544}}
+{"ts_utc":"2026-12-26T21:08:56.8927041\u002B00:00","qpc":1003579825618,"event_type":"DummyProcessesResumed","data":{"dummyCorePid":24040,"dummyShellPid":10544}}

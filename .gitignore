@@ -1,0 +1,161 @@
+# ============================================================
+# ORBIT — Git ignore rules
+# Keep source, documentation, experiment results, and safe fixtures.
+# Never commit secrets, raw recordings, build output, or local state.
+# ============================================================
+
+# --- Secrets and local configuration ---
+.env
+.env.*
+!.env.example
+!.env.template
+*.secret
+*.secrets
+secrets/
+.local-secrets/
+
+# Private keys, certificates, and credential exports
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*credentials*.json
+*service-account*.json
+
+# --- Audio/video recordings and generated media ---
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+*.wma
+*.mp4
+*.mov
+*.mkv
+*.webm
+recordings/
+recording/
+.audio-recordings/
+OrbitPhase0Audio/
+
+# --- .NET / Visual Studio ---
+[Bb]in/
+[Oo]bj/
+.vs/
+TestResults/
+/artifacts/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+
+# NuGet local package output
+*.nupkg
+*.snupkg
+
+# --- Rust / Cargo / Tauri ---
+/target/
+**/target/
+**/src-tauri/target/
+
+# Tauri generated/build output (keep tauri.conf.json and source files)
+**/src-tauri/gen/
+
+# --- Node.js / React / TypeScript ---
+node_modules/
+.pnpm-store/
+.npm/
+.npmrc.local
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Build and framework output
+/dist/
+/build/
+/out/
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+.vite/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# --- Browser automation / local browser profiles ---
+playwright-report/
+test-results/
+blob-report/
+ms-playwright/
+playwright/.cache/
+browser-profiles/
+
+# --- Logs, temporary files, and crash dumps ---
+*.log
+/logs/
+/tmp/
+/temp/
+*.tmp
+*.temp
+*.dmp
+*.stackdump
+
+# --- Local databases and runtime state ---
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.pid
+*.lock.local
+.store.lock
+_tx/
+_recovery/
+_backups/
+
+# --- Model weights, staging directories, and Python tool venvs ---
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.gguf
+*.ggml
+*.ckpt
+ModelStaging/
+venv_*/
+.venv_*/
+
+# --- OS and editor noise ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*.local.json
+.vscode/settings.local.json

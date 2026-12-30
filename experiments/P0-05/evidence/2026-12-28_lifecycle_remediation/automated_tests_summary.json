@@ -1,0 +1,114 @@
+{
+  "executed_at_utc": "2026-12-28T15:10:44.2648974\u002B00:00",
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "Name": "ModelCatalog_silero-vad-v6.2.0",
+      "Status": "PASS",
+      "Detail": "VERIFIED (885.098 bytes, SHA-256=2AA269B785EE...)"
+    },
+    {
+      "Name": "ModelCatalog_whisper-small-tunisian-derja-fp32-source",
+      "Status": "PASS",
+      "Detail": "VERIFIED (966.995.080 bytes, SHA-256=DA0D043D7052...)"
+    },
+    {
+      "Name": "ModelCatalog_whisper-small-tunisian-derja-ggml-f16",
+      "Status": "PASS",
+      "Detail": "VERIFIED (487.601.984 bytes, SHA-256=97B0860854B0...)"
+    },
+    {
+      "Name": "ModelCatalog_whisper-small-tunisian-derja-ct2-int8",
+      "Status": "PASS",
+      "Detail": "VERIFIED (244.612.629 bytes, SHA-256=4DBABFAD81D9...)"
+    },
+    {
+      "Name": "ModelCatalog_whisper-large-v3-turbo-q5_0",
+      "Status": "PASS",
+      "Detail": "VERIFIED (574.041.195 bytes, SHA-256=394221709CD5...)"
+    },
+    {
+      "Name": "ModelCatalog_MissingModelFailsClosed",
+      "Status": "PASS",
+      "Detail": "Model \u0027nonexistent-test\u0027 unavailable: MISSING local model file: \u0027%LOCALAPPDATA%\\ORBIT\\ModelStaging\\does_not_exist.bin\u0027. Runtime downloads are disabled."
+    },
+    {
+      "Name": "Speaker_CanonicalizationAndTraversalGuard",
+      "Status": "PASS",
+      "Detail": "canonOk=True, travBlocked=True"
+    },
+    {
+      "Name": "Speaker_ThreeSpeakerCompositeKeyIsolation",
+      "Status": "PASS",
+      "Detail": "s2Pending=True, s3Pending=True, ownerIntact=True, s2Intact=True, allSpeakers=2"
+    },
+    {
+      "Name": "Speaker_LegacyReloadAndDuplicateHandling",
+      "Status": "PASS",
+      "Detail": "duplicates=1, owner=1, total=2"
+    },
+    {
+      "Name": "Integrity_UniqueAttemptIds",
+      "Status": "PASS",
+      "Detail": "20261228_151038_191_67ad2527 vs 20261228_151038_194_6da95a49"
+    },
+    {
+      "Name": "Integrity_OverwriteCliIdRejectSkipQuitInvalidHeaderShaAndReplaceBackup",
+      "Status": "PASS",
+      "Detail": "overwriteRefused=True, cliBlocked=True, cliAllowed=True, hashPreserved=True, badHdr=True, badSha=True, oldArchived=True"
+    },
+    {
+      "Name": "Resampler_WdlSinc64_AliasRejectionAndCount",
+      "Status": "PASS",
+      "Detail": "12kHz reject: WDL=116,9dB vs Legacy=11,4dB; 10kHz: WDL=-65,4dBFS vs Legacy=-20,4dBFS; samples=15989/16000; boundaryStep=0,1913; steadyAlloc=0B (ok=True)"
+    },
+    {
+      "Name": "Resampler_ResetClearsState",
+      "Status": "PASS",
+      "Detail": "maxAfterReset=0,00E\u002B000"
+    },
+    {
+      "Name": "VAD_Silero_LocalLoad",
+      "Status": "PASS",
+      "Detail": "Loaded in 65,2 ms (VERIFIED (885.098 bytes, SHA-256=2AA269B785EE...))"
+    },
+    {
+      "Name": "VAD_Silero_Cancellation",
+      "Status": "PASS",
+      "Detail": "cancelOk=True"
+    },
+    {
+      "Name": "VAD_SilenceFalsePositiveCheck",
+      "Status": "PASS",
+      "Detail": "energy=False, silero=False"
+    },
+    {
+      "Name": "Playback_PreCancelledSafe",
+      "Status": "PASS",
+      "Detail": "canceledOk=True"
+    },
+    {
+      "Name": "Playback_InvalidWavThrowsHandled",
+      "Status": "PASS",
+      "Detail": "badRejected=True"
+    },
+    {
+      "Name": "Playback_MissingWavThrowsHandled",
+      "Status": "PASS",
+      "Detail": "missingRejected=True"
+    },
+    {
+      "Name": "ASR_Turbo_LoadAndRejectInvalidWav",
+      "Status": "PASS",
+      "Detail": "loaded=True, loadMs=284,7, invalidRejected=True"
+    },
+    {
+      "Name": "ASR_CT2_LoadAndRejectInvalidWav",
+      "Status": "PASS",
+      "Detail": "ct2=4.9.5, fw=1.2.1, loadMs=646,9, invalidRejected=True"
+    }
+  ]
+}

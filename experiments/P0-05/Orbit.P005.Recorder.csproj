@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <AssemblyName>Orbit.P005.Recorder</AssemblyName>
+    <RootNamespace>Orbit.P005.Recorder</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Orbit.P005.Studio\**" />
+    <None Remove="Orbit.P005.Studio\**" />
+    <Page Remove="Orbit.P005.Studio\**" />
+    <ApplicationDefinition Remove="Orbit.P005.Studio\**" />
+    <Compile Remove="Orbit.P005.Suite\**" />
+    <None Remove="Orbit.P005.Suite\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Orbit.P005.Suite" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="3.4.0" />
+    <PackageReference Include="Whisper.net" Version="1.9.6" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.6" />
+  </ItemGroup>
+
+</Project>
