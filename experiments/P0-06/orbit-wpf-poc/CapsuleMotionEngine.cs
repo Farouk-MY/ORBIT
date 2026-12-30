@@ -18,8 +18,8 @@ public readonly record struct RippleRingState(double AgeSec, bool Inward);
 /// </summary>
 public sealed class CapsuleMotionEngine
 {
-    public static readonly double[] RestBarHeights = [5.3, 13.1, 26.1, 36.3, 14.5, 29.2, 14.5];
-    public static readonly double[] BarCentersX = [186.1, 194.1, 202.3, 210.4, 218.4, 226.6, 234.5];
+    public static readonly double[] RestBarHeights = [3.9, 9.5, 19.0, 26.4, 10.5, 21.2, 10.5];
+    public static readonly double[] BarCentersX = [134.4, 140.2, 146.1, 152.0, 157.7, 163.7, 169.4];
 
     public static readonly (double U, double V)[] RestWaveAnchors =
     [
@@ -375,7 +375,7 @@ public sealed class CapsuleMotionEngine
         {
             _errorShakeElapsed += dt;
             double p = Math.Clamp(_errorShakeElapsed / 0.300, 0.0, 1.0);
-            ShakeOffsetX = ReducedMotion ? 0.0 : 3.0 * Math.Sin(2.0 * Math.PI * 3.0 * p) * (1.0 - p);
+            ShakeOffsetX = ReducedMotion ? 0.0 : 2.2 * Math.Sin(2.0 * Math.PI * 3.0 * p) * (1.0 - p);
         }
         else
         {
@@ -426,7 +426,7 @@ public sealed class CapsuleMotionEngine
         else VisibilityProgress = _visTarget;
 
         ShowOpacity = Math.Clamp(VisibilityProgress, 0.0, 1.0);
-        ShowOffsetY = ReducedMotion ? 0.0 : -12.0 * (1.0 - VisibilityProgress);
+        ShowOffsetY = ReducedMotion ? 0.0 : -8.5 * (1.0 - VisibilityProgress);
         ShowScale = ReducedMotion ? 1.0 : (0.92 + 0.08 * VisibilityProgress);
 
         // Secondary bar 150 ms & House 120 ms
@@ -440,7 +440,7 @@ public sealed class CapsuleMotionEngine
             if (ReducedMotion)
             {
                 BarHeights[i] = CurrentState is CapsuleVisualState.Error or CapsuleVisualState.Paused
-                    ? 3.0
+                    ? 2.2
                     : RestBarHeights[i];
                 continue;
             }
@@ -459,7 +459,7 @@ public sealed class CapsuleMotionEngine
                 h = Lerp(RestBarHeights[i], h, barWakeP);
             }
 
-            BarHeights[i] = Math.Clamp(h, 3.0, 52.0);
+            BarHeights[i] = Math.Clamp(h, 2.2, 37.8);
         }
 
         // 4. Living orb wave & glow (Section 9.4)
@@ -582,13 +582,13 @@ public sealed class CapsuleMotionEngine
             CapsuleVisualState.Idle =>
                 hi * (1.0 + 0.08 * idleQuiesceFactor * Math.Sin(2.0 * Math.PI * t / 4.0 - 0.6 * i)),
             CapsuleVisualState.Listening =>
-                0.35 * hi + 44.0 * level * bandI * (0.75 + 0.25 * Math.Sin(2.0 * Math.PI * 2.2 * t + 0.9 * i)),
+                0.35 * hi + 32.0 * level * bandI * (0.75 + 0.25 * Math.Sin(2.0 * Math.PI * 2.2 * t + 0.9 * i)),
             CapsuleVisualState.Thinking =>
-                5.0 + 18.0 * Math.Max(0.0, Math.Sin(2.0 * Math.PI * t / 1.2 - 0.7 * i)),
+                3.6 + 13.1 * Math.Max(0.0, Math.Sin(2.0 * Math.PI * t / 1.2 - 0.7 * i)),
             CapsuleVisualState.Speaking =>
-                0.35 * hi + 44.0 * level * (0.5 + 0.5 * Math.Sin(2.0 * Math.PI * 1.6 * t - 0.9 * i)),
+                0.35 * hi + 32.0 * level * (0.5 + 0.5 * Math.Sin(2.0 * Math.PI * 1.6 * t - 0.9 * i)),
             CapsuleVisualState.Error or CapsuleVisualState.Paused =>
-                3.0,
+                2.2,
             _ => hi
         };
     }

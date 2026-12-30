@@ -153,3 +153,24 @@ $$v'_k(t) = v_k + A \cdot \sin(2\pi f t + 4 u_k)\cdot(1 - u_k^2)$$
    5. Secondary toolbar controls (`Settings`, `Collapse capsule`, `Hide capsule`) — focusing any secondary control automatically reveals the secondary bar so focus is **never obscured** (WCAG 2.2 Focus Not Obscured).
 2. **Drag alternative (WCAG 2.2 Dragging Movements):** In addition to pointer drag on the capsule background, `Alt + Arrow` keys nudge window position by `16 logical px` (`Alt + Home` resets to top-center).
 3. **Reduced motion (`prefers-reduced-motion: reduce` / `!SystemParameters.ClientAreaAnimation`):** Disables continuous wave, shake, and pop motion; renders static `UI.webp` rest geometry and communicates state via subtle border/ring tint and accessible status label. Flash rate is `0 Hz` (strictly `< 3 Hz` everywhere).
+
+---
+
+## 6. Owner-Requested Compact Runtime Dimensions (`260 × 80` Logical px)
+
+> **Preservation Note:** Sections 1–5 above retain the **original measured `assets/UI.webp` reference dimensions (`360 × 110` inside `420 × 170`)** that governed the completed P0-06 `ABAB` benchmark campaign (`benchmarks/raw-results.json`). After inspecting the rendered desktop size, the owner requested a proportional ~28% linear reduction (`~47.5%` smaller area) in both prototypes. Full report: [../OWNER_COMPACT_REFINEMENT.md](../OWNER_COMPACT_REFINEMENT.md).
+
+| Element | Original Ref (`360 × 110`) | Compact Runtime (`260 × 80`) | Scale / Notes |
+|---|---:|---:|---|
+| **Host Window** | `420.0 × 170.0` | **`300.0 × 120.0`** | Verified live `375 × 150` phys px @ `120 DPI` (`125%`) |
+| **Capsule Origin in Window** | `(30.0, 30.0)` | **`(20.0, 24.0)`** | Extra `24 px` top margin keeps secondary micro-pill inside window |
+| **Outer Capsule** | `360.0 × 110.0`, `R = 55.0` | **`260.0 × 80.0`, `R = 40.0`** | Aspect `3.25 : 1` (vs `3.267 : 1` ref); `325 × 100` phys px @ `125%` |
+| **Dark Plum Core** | `(96.3, 14.1)`, `167.5 × 82.2` | **`(69.5, 10.2)`, `121.0 × 59.8`** | `R = 29.9` full pill |
+| **Orb Chrome Ring / Sphere** | `(136.9, 55.3)`, `r = 31.0 / 28.45` | **`(98.9, 40.2)`, `r = 22.55 / 20.70`** | Fixed glass gloss `(cx, cy-9.9)`, `rx=14.25, ry=7.7` |
+| **Waveform (7 Bars)** | `w = 2.5`, `y = 55.2`, `[3.0, 52.0]` | **`w = 2.0`, `y = 40.15`, `[2.2, 37.8]`** | Rest heights `[3.9, 9.5, 19.0, 26.4, 10.5, 21.2, 10.5]`; centers `[134.4, 140.2, 146.1, 152.0, 157.7, 163.7, 169.4]` |
+| **House Icon (Left)** | `(31.6, 37.6)`, `39.4 × 37.5` | Centered `(37.05, 40.98)`, `× (80/110)` | Hit area `38 × 38` at window `(38.0, 46.0)` |
+| **Upper Switch (Mic/Wake)** | `(288.4, 35.9)`, `36.5 × 16.9` | **`(208.2, 26.1)`, `26.6 × 12.3`** | `1.25 px` stroke; knob `r = 3.75`; hit `34 × 16` at `(224.5, 48.2)` |
+| **Lower Switch (Gaming)** | `(288.8, 58.2)`, `35.7 × 16.1` | **`(208.5, 42.3)`, `26.0 × 11.7`** | Cut-out knob `r = 3.65`; hit `34 × 16` at `(224.5, 64.5)` |
+| **Hover/Focus Secondary Bar** | `(254.0, -14.0)`, `78 × 22` | Window `(196.0, 3.0)`, **`66 × 18`** | `R = 9.0`; 3 buttons `22 × 18` each; zero top clipping |
+| **Collapsed Orb Pod** | `76 × 76` (`R = 38`) | **`56 × 56` (`R = 28`)** | Dark core `50 × 50` (`R = 25`) around `(98.9, 40.2)` |
+| **Motion Amplitudes** | `44 * level`, `5 + 18 * sin`, shake `±3`, show `-12` | **`32 * level`, `3.6 + 13.1 * sin`, shake `±2.2`, show `-8.5`** | Same tracks, smoothing `τ = 40/180 ms`, ripples `16 px` |

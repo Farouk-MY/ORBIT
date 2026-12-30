@@ -252,10 +252,10 @@ public partial class MainWindow : Window
         MicSwitchBtn.Visibility = nonOrbVis;
         GamingSwitchBtn.Visibility = nonOrbVis;
 
-        double secLeftBase = collapsed ? (CapsuleCanvasElement.MarginX + CapsuleCanvasElement.OrbCenterX - 39.0) : 284.0;
+        double secLeftBase = collapsed ? (CapsuleCanvasElement.MarginX + CapsuleCanvasElement.OrbCenterX - 33.0) : 196.0;
         Canvas.SetLeft(SettingsBtn, secLeftBase);
-        Canvas.SetLeft(CollapseBtn, secLeftBase + 26.0);
-        Canvas.SetLeft(HideBtn, secLeftBase + 52.0);
+        Canvas.SetLeft(CollapseBtn, secLeftBase + 22.0);
+        Canvas.SetLeft(HideBtn, secLeftBase + 44.0);
     }
 
     private void ApplyBenchState(string stateName)
@@ -723,12 +723,12 @@ public partial class MainWindow : Window
 
     private void SaveCompositedCapsuleCropToPng(string outPath, BackdropKind backdropKind, bool drawFocusRing)
     {
-        // Render tightly cropped capsule area (380 x 146 logical px centered on 360 x 110 capsule, or exact 360 x 110 for rest overlay)
+        // Render full 300 x 120 compact window frame (verifies zero clipping of shadow, border, and hover controls)
         DpiScale dpi = VisualTreeHelper.GetDpi(this);
-        const double cropX = 20.0; // 10 px breathing room around capsule (30,30,360,110) -> (20, 12, 380, 138)
-        const double cropY = 12.0;
-        const double cropW = 380.0;
-        const double cropH = 138.0;
+        const double cropX = 0.0;
+        const double cropY = 0.0;
+        const double cropW = CapsuleCanvasElement.WindowW;
+        const double cropH = CapsuleCanvasElement.WindowH;
 
         int pxW = (int)Math.Round(cropW * dpi.DpiScaleX);
         int pxH = (int)Math.Round(cropH * dpi.DpiScaleY);
@@ -753,7 +753,6 @@ public partial class MainWindow : Window
                 };
                 dc.DrawRectangle(bgBrush, null, new Rect(-20, -20, bgW, bgH));
             }
-            // Explicit absolute Viewbox prevents VisualBrush from auto-cropping to non-transparent bounds!
             var capBrush = new VisualBrush(CapsuleSurface)
             {
                 Viewbox = new Rect(0, 0, Width, Height),
@@ -765,7 +764,7 @@ public partial class MainWindow : Window
             if (drawFocusRing)
             {
                 var focusPen = new Pen(new SolidColorBrush(Color.FromRgb(0x7D, 0xD3, 0xFC)), 2.0);
-                dc.DrawRoundedRectangle(null, focusPen, new Rect(55.3, 60.35, 52.0, 52.0), 12, 12);
+                dc.DrawRoundedRectangle(null, focusPen, new Rect(37.0, 45.0, 40.0, 40.0), 10.0, 10.0);
             }
             dc.Pop();
         }
@@ -776,16 +775,16 @@ public partial class MainWindow : Window
         using FileStream fs = File.Create(outPath);
         enc.Save(fs);
 
-        // Also save exact 360x110 capsule-only crop for 01_idle_rest.png to build pixel-exact 50% overlay vs UI.webp!
+        // Also save exact 260x80 capsule-only crop for 01_idle_rest.png
         if (Path.GetFileName(outPath) == "01_idle_rest.png" && backdropKind == BackdropKind.Aurora)
         {
-            int exactW = (int)Math.Round(360.0 * dpi.DpiScaleX);
-            int exactH = (int)Math.Round(110.0 * dpi.DpiScaleY);
+            int exactW = (int)Math.Round(CapsuleCanvasElement.CapsuleW * dpi.DpiScaleX);
+            int exactH = (int)Math.Round(CapsuleCanvasElement.CapsuleH * dpi.DpiScaleY);
             var rtbExact = new RenderTargetBitmap(exactW, exactH, dpi.PixelsPerInchX, dpi.PixelsPerInchY, PixelFormats.Pbgra32);
             var dvExact = new DrawingVisual();
             using (DrawingContext dc = dvExact.RenderOpen())
             {
-                dc.PushTransform(new TranslateTransform(-30.0, -30.0));
+                dc.PushTransform(new TranslateTransform(-CapsuleCanvasElement.MarginX, -CapsuleCanvasElement.MarginY));
                 if (_backdropWindow?.Content is UIElement bgEl)
                 {
                     var bgBrush = new VisualBrush(bgEl)
@@ -808,7 +807,7 @@ public partial class MainWindow : Window
             rtbExact.Render(dvExact);
             var encExact = new PngBitmapEncoder();
             encExact.Frames.Add(BitmapFrame.Create(rtbExact));
-            using FileStream fsExact = File.Create(Path.Combine(Path.GetDirectoryName(outPath)!, "01_idle_rest_exact360x110.png"));
+            using FileStream fsExact = File.Create(Path.Combine(Path.GetDirectoryName(outPath)!, "01_idle_rest_exact260x80.png"));
             encExact.Save(fsExact);
         }
     }
@@ -816,10 +815,10 @@ public partial class MainWindow : Window
     private void SaveScreenCropToPng(string outPath)
     {
         DpiScale dpi = VisualTreeHelper.GetDpi(this);
-        int sx = (int)Math.Round((Left + 10) * dpi.DpiScaleX);
-        int sy = (int)Math.Round((Top + 10) * dpi.DpiScaleY);
-        int sw = (int)Math.Round(400 * dpi.DpiScaleX);
-        int sh = (int)Math.Round(150 * dpi.DpiScaleY);
+        int sx = (int)Math.Round(Left * dpi.DpiScaleX);
+        int sy = (int)Math.Round(Top * dpi.DpiScaleY);
+        int sw = (int)Math.Round(CapsuleCanvasElement.WindowW * dpi.DpiScaleX);
+        int sh = (int)Math.Round(CapsuleCanvasElement.WindowH * dpi.DpiScaleY);
 
         IntPtr screenDc = GetDC(IntPtr.Zero);
         IntPtr memDc = CreateCompatibleDC(screenDc);
@@ -973,7 +972,7 @@ public partial class MainWindow : Window
 
     private void SettingsBtn_Click(object sender, RoutedEventArgs e)
     {
-        MockPopoverText.Text = $"State: {_engine.CurrentState} · Mic={(_engine.MicSwitchOn ? "ON" : "OFF")} · Gaming={(_engine.GamingSwitchOn ? "ON" : "OFF")}";
+        MockPopoverText.Text = $"{_engine.CurrentState} · Mic={(_engine.MicSwitchOn ? "ON" : "OFF")} · Game={(_engine.GamingSwitchOn ? "ON" : "OFF")}";
         MockPopover.Visibility = MockPopover.Visibility == Visibility.Visible
             ? Visibility.Collapsed
             : Visibility.Visible;

@@ -29,10 +29,10 @@ export interface WavePoint {
  */
 export class CapsuleMotionEngine {
   public static readonly REST_BAR_HEIGHTS: readonly number[] = [
-    5.3, 13.1, 26.1, 36.3, 14.5, 29.2, 14.5,
+    3.9, 9.5, 19.0, 26.4, 10.5, 21.2, 10.5,
   ];
   public static readonly BAR_CENTERS_X: readonly number[] = [
-    186.1, 194.1, 202.3, 210.4, 218.4, 226.6, 234.5,
+    134.4, 140.2, 146.1, 152.0, 157.7, 163.7, 169.4,
   ];
   public static readonly REST_WAVE_ANCHORS: readonly WavePoint[] = [
     { u: -0.96, v: -0.08 },
@@ -96,7 +96,7 @@ export class CapsuleMotionEngine {
   private visShowing = true;
   private houseTargetScale = 1.0;
 
-  public readonly barHeights: number[] = [5.3, 13.1, 26.1, 36.3, 14.5, 29.2, 14.5];
+  public readonly barHeights: number[] = [3.9, 9.5, 19.0, 26.4, 10.5, 21.2, 10.5];
   public readonly wavePoints: WavePoint[] = CapsuleMotionEngine.REST_WAVE_ANCHORS.map((p) => ({
     u: p.u,
     v: p.v,
@@ -336,7 +336,7 @@ export class CapsuleMotionEngine {
       const p = clamp(this.errorShakeElapsed / 0.3, 0.0, 1.0);
       this.shakeOffsetX = this.reducedMotion
         ? 0.0
-        : 3.0 * Math.sin(2.0 * Math.PI * 3.0 * p) * (1.0 - p);
+        : 2.2 * Math.sin(2.0 * Math.PI * 3.0 * p) * (1.0 - p);
     } else {
       this.shakeOffsetX = 0.0;
     }
@@ -389,7 +389,7 @@ export class CapsuleMotionEngine {
     }
 
     this.showOpacity = clamp(this.visibilityProgress, 0.0, 1.0);
-    this.showOffsetY = this.reducedMotion ? 0.0 : -12.0 * (1.0 - this.visibilityProgress);
+    this.showOffsetY = this.reducedMotion ? 0.0 : -8.5 * (1.0 - this.visibilityProgress);
     this.showScale = this.reducedMotion ? 1.0 : 0.92 + 0.08 * this.visibilityProgress;
 
     const secTarget = this.isSecondaryRevealed ? 1.0 : 0.0;
@@ -400,7 +400,7 @@ export class CapsuleMotionEngine {
       if (this.reducedMotion) {
         this.barHeights[i] =
           this.currentState === "Error" || this.currentState === "Paused"
-            ? 3.0
+            ? 2.2
             : CapsuleMotionEngine.REST_BAR_HEIGHTS[i];
         continue;
       }
@@ -432,7 +432,7 @@ export class CapsuleMotionEngine {
         h = lerp(CapsuleMotionEngine.REST_BAR_HEIGHTS[i], h, barWakeP);
       }
 
-      this.barHeights[i] = clamp(h, 3.0, 52.0);
+      this.barHeights[i] = clamp(h, 2.2, 37.8);
     }
 
     const curOrb = CapsuleMotionEngine.computeOrbParams(
@@ -561,17 +561,17 @@ export class CapsuleMotionEngine {
       case "Listening":
         return (
           0.35 * hi +
-          44.0 * level * bandI * (0.75 + 0.25 * Math.sin(2.0 * Math.PI * 2.2 * t + 0.9 * i))
+          32.0 * level * bandI * (0.75 + 0.25 * Math.sin(2.0 * Math.PI * 2.2 * t + 0.9 * i))
         );
       case "Thinking":
-        return 5.0 + 18.0 * Math.max(0.0, Math.sin((2.0 * Math.PI * t) / 1.2 - 0.7 * i));
+        return 3.6 + 13.1 * Math.max(0.0, Math.sin((2.0 * Math.PI * t) / 1.2 - 0.7 * i));
       case "Speaking":
         return (
-          0.35 * hi + 44.0 * level * (0.5 + 0.5 * Math.sin(2.0 * Math.PI * 1.6 * t - 0.9 * i))
+          0.35 * hi + 32.0 * level * (0.5 + 0.5 * Math.sin(2.0 * Math.PI * 1.6 * t - 0.9 * i))
         );
       case "Error":
       case "Paused":
-        return 3.0;
+        return 2.2;
       default:
         return hi;
     }

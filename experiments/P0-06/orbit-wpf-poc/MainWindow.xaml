@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Orbit.P006.Wpf"
         Title="ORBIT Capsule (WPF P0-06)"
-        Width="420" Height="170"
+        Width="300" Height="120"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
@@ -18,15 +18,15 @@
         PreviewKeyUp="Window_PreviewKeyUp"
         Closed="Window_Closed">
 
-    <Canvas Width="420" Height="170" Background="Transparent">
-        <!-- Custom DrawingContext Capsule Renderer (capsule top-left is at 30, 30) -->
-        <local:CapsuleCanvasElement x:Name="CapsuleSurface" Width="420" Height="170" />
+    <Canvas Width="300" Height="120" Background="Transparent">
+        <!-- Custom DrawingContext Capsule Renderer (capsule top-left is at 20, 24; size 260 x 80) -->
+        <local:CapsuleCanvasElement x:Name="CapsuleSurface" Width="300" Height="120" />
 
-        <!-- Semantic accessible hit controls aligned to UI_DESIGN_SPEC.md coordinates -->
+        <!-- Semantic accessible hit controls aligned to compact 260x80 UI_DESIGN_SPEC.md coordinates -->
         <Button x:Name="HouseBtn"
                 Style="{StaticResource OrbitHitButtonStyle}"
-                Canvas.Left="57.3" Canvas.Top="62.35"
-                Width="48" Height="48"
+                Canvas.Left="38.0" Canvas.Top="46.0"
+                Width="38" Height="38"
                 TabIndex="0"
                 AutomationProperties.Name="Open Mission Control (mock)"
                 AutomationProperties.HelpText="Toggles optional mock Mission Control badge"
@@ -39,8 +39,8 @@
 
         <Button x:Name="OrbBtn"
                 Style="{StaticResource OrbitHitButtonStyle}"
-                Canvas.Left="135.9" Canvas.Top="54.3"
-                Width="62" Height="62"
+                Canvas.Left="95.9" Canvas.Top="41.2"
+                Width="46" Height="46"
                 TabIndex="1"
                 AutomationProperties.Name="ORBIT voice orb (mock)"
                 AutomationProperties.HelpText="Hold Space to talk, press D for demo, or click when collapsed to expand"
@@ -49,8 +49,8 @@
 
         <ToggleButton x:Name="MicSwitchBtn"
                       Style="{StaticResource OrbitHitButtonStyle}"
-                      Canvas.Left="315.6" Canvas.Top="63.6"
-                      Width="42" Height="21.5"
+                      Canvas.Left="224.5" Canvas.Top="48.2"
+                      Width="34" Height="16"
                       TabIndex="2"
                       IsChecked="True"
                       AutomationProperties.Name="Microphone and wake word (mock)"
@@ -61,8 +61,8 @@
 
         <ToggleButton x:Name="GamingSwitchBtn"
                       Style="{StaticResource OrbitHitButtonStyle}"
-                      Canvas.Left="315.6" Canvas.Top="85.6"
-                      Width="42" Height="21.5"
+                      Canvas.Left="224.5" Canvas.Top="64.5"
+                      Width="34" Height="16"
                       TabIndex="3"
                       IsChecked="False"
                       AutomationProperties.Name="Gaming Mode (mock)"
@@ -74,8 +74,8 @@
         <!-- Secondary Hover / Keyboard-Focus Controls (Settings, Collapse/Expand, Hide) -->
         <Button x:Name="SettingsBtn"
                 Style="{StaticResource OrbitHitButtonStyle}"
-                Canvas.Left="284" Canvas.Top="16"
-                Width="26" Height="22"
+                Canvas.Left="196" Canvas.Top="3"
+                Width="22" Height="18"
                 TabIndex="4"
                 AutomationProperties.Name="Settings (mock)"
                 ToolTip="Mock status popover"
@@ -85,8 +85,8 @@
 
         <Button x:Name="CollapseBtn"
                 Style="{StaticResource OrbitHitButtonStyle}"
-                Canvas.Left="310" Canvas.Top="16"
-                Width="26" Height="22"
+                Canvas.Left="218" Canvas.Top="3"
+                Width="22" Height="18"
                 TabIndex="5"
                 AutomationProperties.Name="Collapse or expand capsule"
                 ToolTip="Collapse / Expand capsule"
@@ -96,8 +96,8 @@
 
         <Button x:Name="HideBtn"
                 Style="{StaticResource OrbitHitButtonStyle}"
-                Canvas.Left="336" Canvas.Top="16"
-                Width="26" Height="22"
+                Canvas.Left="240" Canvas.Top="3"
+                Width="22" Height="18"
                 TabIndex="6"
                 AutomationProperties.Name="Hide capsule (restores after 2 seconds)"
                 ToolTip="Hide capsule (auto-restores in 2s)"
@@ -105,19 +105,19 @@
                 LostKeyboardFocus="SecondaryControl_LostKeyboardFocus"
                 Click="HideBtn_Click" />
 
-        <!-- Optional minimal mock popover (closed by default and during benchmarks) -->
+        <!-- Optional minimal mock popover inside top margin (never clipped inside 300x120) -->
         <Border x:Name="MockPopover"
                 Visibility="Collapsed"
-                Canvas.Left="115" Canvas.Top="143"
-                Width="190" Height="24"
-                Background="#E624121D"
+                Canvas.Left="20" Canvas.Top="3"
+                Width="170" Height="18"
+                Background="#EB24121D"
                 BorderBrush="#59FFFFFF"
                 BorderThickness="1"
-                CornerRadius="12">
+                CornerRadius="9">
             <TextBlock x:Name="MockPopoverText"
                        Text="Mock Mission Control · Local only"
                        Foreground="#F8FAFC"
-                       FontSize="11"
+                       FontSize="9.5"
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center" />
         </Border>

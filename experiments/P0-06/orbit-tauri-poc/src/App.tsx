@@ -3,7 +3,14 @@ import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow, PhysicalPosition } from "@tauri-apps/api/window";
 import { RecordedEnvelopeVoiceSignal } from "./voiceSignal";
 import { CapsuleMotionEngine, CapsuleVisualState } from "./capsuleMotionEngine";
-import { BackdropKind, CapsuleCanvasRenderer } from "./capsuleCanvasRenderer";
+import {
+  BackdropKind,
+  CapsuleCanvasRenderer,
+  MARGIN_X,
+  ORB_CENTER_X,
+  WINDOW_H,
+  WINDOW_W,
+} from "./capsuleCanvasRenderer";
 import "./App.css";
 
 interface LaunchContextDto {
@@ -88,8 +95,8 @@ export function App() {
     if (!canvas || !eng || !renderer) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const targetW = Math.round(420 * dpr);
-    const targetH = Math.round(170 * dpr);
+    const targetW = Math.round(WINDOW_W * dpr);
+    const targetH = Math.round(WINDOW_H * dpr);
     if (canvas.width !== targetW || canvas.height !== targetH) {
       canvas.width = targetW;
       canvas.height = targetH;
@@ -588,7 +595,7 @@ export function App() {
       if (alsoExact) {
         const exactBytes = await renderer.exportCroppedPngBytes(eng, dpr, backdrop, true, false);
         await invoke("save_screenshot_png", {
-          fileName: "01_idle_rest_exact360x110.png",
+          fileName: "01_idle_rest_exact260x80.png",
           pngBytes: Array.from(exactBytes),
         });
       }
@@ -762,7 +769,7 @@ export function App() {
     }
   };
 
-  const secLeftBase = isCollapsedUi ? 30.0 + 136.9 - 39.0 : 284.0;
+  const secLeftBase = isCollapsedUi ? MARGIN_X + ORB_CENTER_X - 33.0 : 196.0;
 
   return (
     <div
@@ -789,7 +796,7 @@ export function App() {
         <button
           type="button"
           className="orbit-hit-btn"
-          style={{ left: 57.3, top: 62.35, width: 48, height: 48 }}
+          style={{ left: 38.0, top: 46.0, width: 38, height: 38 }}
           aria-label="Open Mission Control (mock)"
           title="Mission Control (mock)"
           onMouseEnter={() => {
@@ -817,7 +824,7 @@ export function App() {
       <button
         type="button"
         className="orbit-hit-btn"
-        style={{ left: 135.9, top: 54.3, width: 62, height: 62, borderRadius: 31 }}
+        style={{ left: 95.9, top: 41.2, width: 46, height: 46, borderRadius: 23 }}
         aria-label="ORBIT voice orb — press Space to talk or D for demo (mock)"
         title="ORBIT Voice Orb (Hold Space to talk · D = Demo · 1-5 = States)"
         onClick={() => {
@@ -838,7 +845,7 @@ export function App() {
           aria-label="Microphone and wake word (mock)"
           title="Microphone / Wake Word (mock)"
           className="orbit-hit-btn"
-          style={{ left: 315.6, top: 63.6, width: 42, height: 21.5 }}
+          style={{ left: 224.5, top: 48.2, width: 34, height: 16 }}
           onMouseDown={() => {
             engineRef.current?.setSwitchPressed(true, true);
             ensureRenderLoopState();
@@ -865,7 +872,7 @@ export function App() {
           aria-label="Gaming Mode (mock)"
           title="Gaming Mode (mock)"
           className="orbit-hit-btn"
-          style={{ left: 315.6, top: 85.6, width: 42, height: 21.5 }}
+          style={{ left: 224.5, top: 64.5, width: 34, height: 16 }}
           onMouseDown={() => {
             engineRef.current?.setSwitchPressed(false, true);
             ensureRenderLoopState();
@@ -888,7 +895,7 @@ export function App() {
         id="sec-settings"
         type="button"
         className="orbit-hit-btn"
-        style={{ left: secLeftBase, top: 16, width: 26, height: 22 }}
+        style={{ left: secLeftBase, top: 3, width: 22, height: 18 }}
         aria-label="Settings (mock)"
         title="Mock status popover"
         onFocus={() => {
@@ -907,7 +914,7 @@ export function App() {
           setPopoverText((p) =>
             p
               ? null
-              : `State: ${eng.currentState} · Mic=${eng.micSwitchOn ? "ON" : "OFF"} · Gaming=${eng.gamingSwitchOn ? "ON" : "OFF"}`,
+              : `${eng.currentState} · Mic=${eng.micSwitchOn ? "ON" : "OFF"} · Game=${eng.gamingSwitchOn ? "ON" : "OFF"}`,
           );
         }}
       />
@@ -916,7 +923,7 @@ export function App() {
         id="sec-collapse"
         type="button"
         className="orbit-hit-btn"
-        style={{ left: secLeftBase + 26, top: 16, width: 26, height: 22 }}
+        style={{ left: secLeftBase + 22, top: 3, width: 22, height: 18 }}
         aria-label={isCollapsedUi ? "Expand capsule" : "Collapse capsule"}
         title="Collapse / Expand capsule"
         onFocus={() => {
@@ -943,7 +950,7 @@ export function App() {
         id="sec-hide"
         type="button"
         className="orbit-hit-btn"
-        style={{ left: secLeftBase + 52, top: 16, width: 26, height: 22 }}
+        style={{ left: secLeftBase + 44, top: 3, width: 22, height: 18 }}
         aria-label="Hide capsule (restores after 2 seconds)"
         title="Hide capsule (auto-restores in 2s)"
         onFocus={() => {

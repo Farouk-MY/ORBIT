@@ -2,14 +2,17 @@ import { CapsuleMotionEngine, WavePoint } from "./capsuleMotionEngine";
 
 export type BackdropKind = "aurora" | "checker";
 
-const MARGIN_X = 30.0;
-const MARGIN_Y = 30.0;
-const CAPSULE_W = 360.0;
-const CAPSULE_H = 110.0;
-const ORB_CENTER_X = 136.9;
-const ORB_CENTER_Y = 55.3;
-const ORB_RING_RADIUS = 31.0;
-const ORB_SPHERE_RADIUS = 28.45;
+export const WINDOW_W = 300.0;
+export const WINDOW_H = 120.0;
+export const MARGIN_X = 20.0;
+export const MARGIN_Y = 24.0;
+export const CAPSULE_W = 260.0;
+export const CAPSULE_H = 80.0;
+export const ORB_CENTER_X = 98.9;
+export const ORB_CENTER_Y = 40.2;
+export const ORB_RING_RADIUS = 22.55;
+export const ORB_SPHERE_RADIUS = 20.7;
+const HOUSE_SCALE_REF = 80.0 / 110.0;
 
 const ORB_TEX_SIZE = 128;
 const RING_TEX_SIZE = 256;
@@ -56,10 +59,17 @@ export class CapsuleCanvasRenderer {
   ): void {
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, 420, 170);
+    ctx.clearRect(0, 0, WINDOW_W, WINDOW_H);
 
     if (backdrop) {
-      CapsuleCanvasRenderer.drawControlledBackdrop(ctx, backdrop, -20, -20, 460, 210);
+      CapsuleCanvasRenderer.drawControlledBackdrop(
+        ctx,
+        backdrop,
+        -20,
+        -20,
+        WINDOW_W + 40,
+        WINDOW_H + 40,
+      );
     }
 
     if (eng.showOpacity <= 0.002) {
@@ -83,16 +93,16 @@ export class CapsuleCanvasRenderer {
     const m = clamp(eng.collapseMorph, 0.0, 1.0);
     const contentAlpha = clamp(1.0 - m * 1.45, 0.0, 1.0);
 
-    const capX = MARGIN_X + lerp(0.0, ORB_CENTER_X - 38.0, m);
-    const capY = MARGIN_Y + lerp(0.0, ORB_CENTER_Y - 38.0, m);
-    const capW = lerp(CAPSULE_W, 76.0, m);
-    const capH = lerp(CAPSULE_H, 76.0, m);
+    const capX = MARGIN_X + lerp(0.0, ORB_CENTER_X - 28.0, m);
+    const capY = MARGIN_Y + lerp(0.0, ORB_CENTER_Y - 28.0, m);
+    const capW = lerp(CAPSULE_W, 56.0, m);
+    const capH = lerp(CAPSULE_H, 56.0, m);
     const capR = capH * 0.5;
 
     // 1. Multi-layer soft ambient shadow (no CSS/Canvas shadowBlur)
     for (let s = 0; s < SHADOW_ALPHAS.length; s++) {
-      const pad = (s + 1) * 2.4;
-      const yOff = (s + 1) * 1.15;
+      const pad = (s + 1) * 1.75;
+      const yOff = (s + 1) * 0.85;
       ctx.fillStyle = `rgba(8, 8, 20, ${SHADOW_ALPHAS[s]})`;
       roundRectPath(
         ctx,
@@ -146,7 +156,7 @@ export class CapsuleCanvasRenderer {
     borderGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.518)");
     borderGrad.addColorStop(1.0, "rgba(255, 255, 255, 0.690)");
     ctx.strokeStyle = borderGrad;
-    ctx.lineWidth = 1.05;
+    ctx.lineWidth = 1.0;
     roundRectPath(ctx, bx, by, bw, bh, br);
     ctx.stroke();
 
@@ -157,16 +167,16 @@ export class CapsuleCanvasRenderer {
       sweepGrad.addColorStop(0.0, `rgba(255, 255, 255, ${sweepAlpha})`);
       sweepGrad.addColorStop(1.0, "rgba(255, 255, 255, 0)");
       ctx.strokeStyle = sweepGrad;
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 1.5;
       roundRectPath(ctx, bx, by, bw, bh, br);
       ctx.stroke();
     }
 
     // 3. Dark plum core
-    const coreX = MARGIN_X + lerp(96.3, ORB_CENTER_X - 34.0, m);
-    const coreY = MARGIN_Y + lerp(14.1, ORB_CENTER_Y - 34.0, m);
-    const coreW = lerp(167.5, 68.0, m);
-    const coreH = lerp(82.2, 68.0, m);
+    const coreX = MARGIN_X + lerp(69.5, ORB_CENTER_X - 25.0, m);
+    const coreY = MARGIN_Y + lerp(10.2, ORB_CENTER_Y - 25.0, m);
+    const coreW = lerp(121.0, 50.0, m);
+    const coreH = lerp(59.8, 50.0, m);
     const coreR = coreH * 0.5;
 
     ctx.save();
@@ -209,39 +219,39 @@ export class CapsuleCanvasRenderer {
             ? "232, 74, 166"
             : "226, 195, 106";
       const ga = clamp((eng.glowOpacity * 135.0) / 255.0, 0, 0.86);
-      const glow = ctx.createRadialGradient(orbWinX, orbWinY, 18, orbWinX, orbWinY, 56);
+      const glow = ctx.createRadialGradient(orbWinX, orbWinY, 13, orbWinX, orbWinY, 40.7);
       glow.addColorStop(0.0, `rgba(${rgb}, ${ga})`);
       glow.addColorStop(1.0, `rgba(${rgb}, 0)`);
       ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.ellipse(orbWinX, orbWinY, 56, 50, 0, 0, Math.PI * 2);
+      ctx.ellipse(orbWinX, orbWinY, 40.7, 36.4, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
     for (const rip of eng.ripples) {
       const p = clamp(rip.ageSec / 0.6, 0.0, 1.0);
-      const travel = rip.inward ? 22.0 * (1.0 - p) : 22.0 * p;
+      const travel = rip.inward ? 16.0 * (1.0 - p) : 16.0 * p;
       const rad = ORB_RING_RADIUS + travel;
       const alpha = clamp((1.0 - p) * 0.35, 0, 1);
       ctx.strokeStyle = rip.inward
         ? `rgba(86, 212, 248, ${alpha})`
         : `rgba(236, 105, 185, ${alpha})`;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(orbWinX, orbWinY, rad, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    // 7 round-capped waveform bars
+    // 7 round-capped waveform bars (crisp 2.0 px width at compact scale)
     if (contentAlpha > 0.01) {
       ctx.save();
       ctx.globalAlpha *= contentAlpha;
       ctx.fillStyle = "#f7f7f9";
       for (let i = 0; i < 7; i++) {
-        const barH = clamp(eng.barHeights[i], 3.0, 52.0);
-        const barX = MARGIN_X + CapsuleMotionEngine.BAR_CENTERS_X[i] - 1.25;
-        const barY = MARGIN_Y + 55.2 - barH * 0.5;
-        roundRectPath(ctx, barX, barY, 2.5, barH, 1.25);
+        const barH = clamp(eng.barHeights[i], 2.2, 37.8);
+        const barX = MARGIN_X + CapsuleMotionEngine.BAR_CENTERS_X[i] - 1.0;
+        const barY = MARGIN_Y + 40.15 - barH * 0.5;
+        roundRectPath(ctx, barX, barY, 2.0, barH, 1.0);
         ctx.fill();
       }
       ctx.restore();
@@ -274,8 +284,8 @@ export class CapsuleCanvasRenderer {
 
     if (eng.ringHighlightOpacity > 0.01) {
       const angle = eng.ringHighlightTurns * 2.0 * Math.PI;
-      const hx = orbWinX + Math.cos(angle) * (ORB_RING_RADIUS - 1.3);
-      const hy = orbWinY + Math.sin(angle) * (ORB_RING_RADIUS - 1.3);
+      const hx = orbWinX + Math.cos(angle) * (ORB_RING_RADIUS - 0.95);
+      const hy = orbWinY + Math.sin(angle) * (ORB_RING_RADIUS - 0.95);
       const ha = clamp(eng.ringHighlightOpacity * 0.88, 0, 1);
 
       ctx.save();
@@ -284,21 +294,21 @@ export class CapsuleCanvasRenderer {
       ctx.arc(orbWinX, orbWinY, ORB_SPHERE_RADIUS, 0, Math.PI * 2, true);
       ctx.clip("evenodd");
 
-      const hi = ctx.createRadialGradient(hx, hy, 0.5, hx, hy, 11.0);
+      const hi = ctx.createRadialGradient(hx, hy, 0.4, hx, hy, 8.0);
       hi.addColorStop(0.0, `rgba(255, 250, 255, ${ha})`);
       hi.addColorStop(1.0, "rgba(255, 250, 255, 0)");
       ctx.fillStyle = hi;
       ctx.beginPath();
-      ctx.arc(hx, hy, 11.0, 0, Math.PI * 2);
+      ctx.arc(hx, hy, 8.0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
     if (eng.glowKind === 3) {
       ctx.strokeStyle = "rgba(226, 195, 106, 0.686)";
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.arc(orbWinX, orbWinY, ORB_RING_RADIUS + 0.8, 0, Math.PI * 2);
+      ctx.arc(orbWinX, orbWinY, ORB_RING_RADIUS + 0.6, 0, Math.PI * 2);
       ctx.stroke();
     }
 
@@ -315,20 +325,20 @@ export class CapsuleCanvasRenderer {
       ORB_SPHERE_RADIUS * 2.0,
     );
 
-    const glossTop = orbWinY - 13.6 - 10.6;
-    const glossBot = orbWinY - 13.6 + 10.6;
+    const glossTop = orbWinY - 9.9 - 7.7;
+    const glossBot = orbWinY - 9.9 + 7.7;
     const glossGrad = ctx.createLinearGradient(orbWinX, glossTop, orbWinX, glossBot);
     glossGrad.addColorStop(0.0, "rgba(255, 255, 255, 0.220)");
     glossGrad.addColorStop(0.55, "rgba(255, 255, 255, 0.059)");
     glossGrad.addColorStop(1.0, "rgba(255, 255, 255, 0)");
     ctx.fillStyle = glossGrad;
     ctx.beginPath();
-    ctx.ellipse(orbWinX, orbWinY - 13.6, 19.6, 10.6, 0, 0, Math.PI * 2);
+    ctx.ellipse(orbWinX, orbWinY - 9.9, 14.25, 7.7, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
     ctx.strokeStyle = "rgba(8, 18, 32, 0.216)";
-    ctx.lineWidth = 1.1;
+    ctx.lineWidth = 1.0;
     ctx.beginPath();
     ctx.arc(orbWinX, orbWinY, ORB_SPHERE_RADIUS, 0, Math.PI * 2);
     ctx.stroke();
@@ -358,7 +368,7 @@ export class CapsuleCanvasRenderer {
     if (drawHouseFocusRing) {
       ctx.strokeStyle = "#7dd3fc";
       ctx.lineWidth = 2.0;
-      roundRectPath(ctx, 55.3, 60.35, 52.0, 52.0, 12.0);
+      roundRectPath(ctx, 37.0, 45.0, 40.0, 40.0, 10.0);
       ctx.stroke();
     }
 
@@ -369,19 +379,19 @@ export class CapsuleCanvasRenderer {
     eng: CapsuleMotionEngine,
     dpr: number,
     backdrop: BackdropKind,
-    exact360x110 = false,
+    exactCapsuleOnly = false,
     drawHouseFocusRing = false,
   ): Promise<Uint8Array> {
     const fullCanvas = document.createElement("canvas");
-    fullCanvas.width = Math.round(420 * dpr);
-    fullCanvas.height = Math.round(170 * dpr);
+    fullCanvas.width = Math.round(WINDOW_W * dpr);
+    fullCanvas.height = Math.round(WINDOW_H * dpr);
     const fCtx = fullCanvas.getContext("2d")!;
     this.render(fCtx, eng, dpr, backdrop, drawHouseFocusRing);
 
-    const cropX = exact360x110 ? 30.0 : 20.0;
-    const cropY = exact360x110 ? 30.0 : 12.0;
-    const cropW = exact360x110 ? 360.0 : 380.0;
-    const cropH = exact360x110 ? 110.0 : 138.0;
+    const cropX = exactCapsuleOnly ? MARGIN_X : 0.0;
+    const cropY = exactCapsuleOnly ? MARGIN_Y : 0.0;
+    const cropW = exactCapsuleOnly ? CAPSULE_W : WINDOW_W;
+    const cropH = exactCapsuleOnly ? CAPSULE_H : WINDOW_H;
 
     const outCanvas = document.createElement("canvas");
     outCanvas.width = Math.round(cropW * dpr);
@@ -412,8 +422,11 @@ export class CapsuleCanvasRenderer {
   }
 
   private static drawHouseIcon(ctx: CanvasRenderingContext2D, scale: number): void {
-    const cx = MARGIN_X + 51.3;
-    const cy = MARGIN_Y + 56.35;
+    const cx = MARGIN_X + 37.05;
+    const cy = MARGIN_Y + 40.98;
+    const hx = (refX: number) => cx + (refX - 51.3) * HOUSE_SCALE_REF;
+    const hy = (refY: number) => cy + (refY - 56.35) * HOUSE_SCALE_REF;
+
     ctx.save();
     if (Math.abs(scale - 1.0) > 0.001) {
       ctx.translate(cx, cy);
@@ -422,55 +435,27 @@ export class CapsuleCanvasRenderer {
     }
 
     ctx.beginPath();
-    ctx.moveTo(MARGIN_X + 46.8, MARGIN_Y + 39.3);
-    ctx.bezierCurveTo(
-      MARGIN_X + 49.6,
-      MARGIN_Y + 37.0,
-      MARGIN_X + 53.0,
-      MARGIN_Y + 37.0,
-      MARGIN_X + 55.8,
-      MARGIN_Y + 39.3,
-    );
-    ctx.lineTo(MARGIN_X + 68.4, MARGIN_Y + 49.4);
-    ctx.bezierCurveTo(
-      MARGIN_X + 70.3,
-      MARGIN_Y + 50.9,
-      MARGIN_X + 71.0,
-      MARGIN_Y + 52.6,
-      MARGIN_X + 71.0,
-      MARGIN_Y + 55.0,
-    );
-    ctx.lineTo(MARGIN_X + 71.0, MARGIN_Y + 68.1);
-    ctx.bezierCurveTo(
-      MARGIN_X + 71.0,
-      MARGIN_Y + 72.1,
-      MARGIN_X + 67.9,
-      MARGIN_Y + 75.1,
-      MARGIN_X + 64.0,
-      MARGIN_Y + 75.1,
-    );
-    ctx.lineTo(MARGIN_X + 38.6, MARGIN_Y + 75.1);
-    ctx.bezierCurveTo(
-      MARGIN_X + 34.7,
-      MARGIN_Y + 75.1,
-      MARGIN_X + 31.6,
-      MARGIN_Y + 72.1,
-      MARGIN_X + 31.6,
-      MARGIN_Y + 68.1,
-    );
-    ctx.lineTo(MARGIN_X + 31.6, MARGIN_Y + 55.0);
-    ctx.bezierCurveTo(
-      MARGIN_X + 31.6,
-      MARGIN_Y + 52.6,
-      MARGIN_X + 32.3,
-      MARGIN_Y + 50.9,
-      MARGIN_X + 34.2,
-      MARGIN_Y + 49.4,
-    );
+    ctx.moveTo(hx(46.8), hy(39.3));
+    ctx.bezierCurveTo(hx(49.6), hy(37.0), hx(53.0), hy(37.0), hx(55.8), hy(39.3));
+    ctx.lineTo(hx(68.4), hy(49.4));
+    ctx.bezierCurveTo(hx(70.3), hy(50.9), hx(71.0), hy(52.6), hx(71.0), hy(55.0));
+    ctx.lineTo(hx(71.0), hy(68.1));
+    ctx.bezierCurveTo(hx(71.0), hy(72.1), hx(67.9), hy(75.1), hx(64.0), hy(75.1));
+    ctx.lineTo(hx(38.6), hy(75.1));
+    ctx.bezierCurveTo(hx(34.7), hy(75.1), hx(31.6), hy(72.1), hx(31.6), hy(68.1));
+    ctx.lineTo(hx(31.6), hy(55.0));
+    ctx.bezierCurveTo(hx(31.6), hy(52.6), hx(32.3), hy(50.9), hx(34.2), hy(49.4));
     ctx.closePath();
 
-    // Horizontal cut-out pill slot (40.8, 60.8, 20.8 x 6.9, r=3.45) via evenodd rule
-    appendRoundRectSubpath(ctx, MARGIN_X + 40.8, MARGIN_Y + 60.8, 20.8, 6.9, 3.45);
+    // Horizontal cut-out pill slot scaled isotropically via evenodd rule
+    appendRoundRectSubpath(
+      ctx,
+      hx(40.8),
+      hy(60.8),
+      20.8 * HOUSE_SCALE_REF,
+      6.9 * HOUSE_SCALE_REF,
+      3.45 * HOUSE_SCALE_REF,
+    );
     ctx.fillStyle = "#f7f7f9";
     ctx.fill("evenodd");
     ctx.restore();
@@ -482,10 +467,10 @@ export class CapsuleCanvasRenderer {
     isOn: boolean,
     pressScale: number,
   ): void {
-    const sx = MARGIN_X + 288.4;
-    const sy = MARGIN_Y + 35.9;
-    const sw = 36.5;
-    const sh = 16.9;
+    const sx = MARGIN_X + 208.2;
+    const sy = MARGIN_Y + 26.1;
+    const sw = 26.6;
+    const sh = 12.3;
     const cx = sx + sw * 0.5;
     const cy = sy + sh * 0.5;
 
@@ -496,20 +481,20 @@ export class CapsuleCanvasRenderer {
       ctx.translate(-cx, -cy);
     }
 
-    const strokeX = sx + 0.675;
-    const strokeY = sy + 0.675;
-    const strokeW = sw - 1.35;
-    const strokeH = sh - 1.35;
+    const strokeX = sx + 0.625;
+    const strokeY = sy + 0.625;
+    const strokeW = sw - 1.25;
+    const strokeH = sh - 1.25;
     ctx.strokeStyle = isOn ? "#f7f7f9" : "rgba(247, 247, 249, 0.62)";
-    ctx.lineWidth = 1.35;
+    ctx.lineWidth = 1.25;
     roundRectPath(ctx, strokeX, strokeY, strokeW, strokeH, strokeH * 0.5);
     ctx.stroke();
 
-    const kx = MARGIN_X + lerp(296.85, 316.5, knobPos);
-    const ky = MARGIN_Y + 44.35;
+    const kx = MARGIN_X + lerp(214.35, 228.65, knobPos);
+    const ky = MARGIN_Y + 32.25;
     ctx.fillStyle = isOn ? "#f7f7f9" : "rgba(247, 247, 249, 0.65)";
     ctx.beginPath();
-    ctx.arc(kx, ky, 5.1, 0, Math.PI * 2);
+    ctx.arc(kx, ky, 3.75, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -521,10 +506,10 @@ export class CapsuleCanvasRenderer {
     isOn: boolean,
     pressScale: number,
   ): void {
-    const sx = MARGIN_X + 288.8;
-    const sy = MARGIN_Y + 58.2;
-    const sw = 35.7;
-    const sh = 16.1;
+    const sx = MARGIN_X + 208.5;
+    const sy = MARGIN_Y + 42.3;
+    const sw = 26.0;
+    const sh = 11.7;
     const cx = sx + sw * 0.5;
     const cy = sy + sh * 0.5;
 
@@ -537,17 +522,17 @@ export class CapsuleCanvasRenderer {
 
     if (isOn) {
       ctx.strokeStyle = "rgba(56, 189, 248, 0.47)";
-      ctx.lineWidth = 1.5;
-      roundRectPath(ctx, sx - 1.0, sy - 1.0, sw + 2.0, sh + 2.0, 9.0);
+      ctx.lineWidth = 1.3;
+      roundRectPath(ctx, sx - 0.8, sy - 0.8, sw + 1.6, sh + 1.6, 6.7);
       ctx.stroke();
     }
 
-    const kx = MARGIN_X + lerp(296.9, 316.4, knobPos);
-    const ky = MARGIN_Y + 66.25;
+    const kx = MARGIN_X + lerp(214.4, 228.6, knobPos);
+    const ky = MARGIN_Y + 48.15;
     ctx.beginPath();
     appendRoundRectSubpath(ctx, sx, sy, sw, sh, sh * 0.5);
-    ctx.moveTo(kx + 5.0, ky);
-    ctx.arc(kx, ky, 5.0, 0, Math.PI * 2, true);
+    ctx.moveTo(kx + 3.65, ky);
+    ctx.arc(kx, ky, 3.65, 0, Math.PI * 2, true);
     ctx.fillStyle = "#f7f7f9";
     ctx.fill("evenodd");
 
@@ -559,54 +544,54 @@ export class CapsuleCanvasRenderer {
     reveal: number,
     isCollapsed: boolean,
   ): void {
-    const barW = 78.0;
-    const barH = 22.0;
-    const bx = MARGIN_X + (isCollapsed ? ORB_CENTER_X - barW * 0.5 : 254.0);
-    const by = MARGIN_Y - 14.0 + (1.0 - reveal) * 4.0;
+    const barW = 66.0;
+    const barH = 18.0;
+    const bx = MARGIN_X + (isCollapsed ? ORB_CENTER_X - barW * 0.5 : 176.0);
+    const by = 3.0 + (1.0 - reveal) * 3.0;
 
     ctx.save();
     ctx.globalAlpha *= clamp(reveal, 0.0, 1.0);
-    ctx.fillStyle = "rgba(36, 18, 29, 0.769)";
+    ctx.fillStyle = "rgba(36, 18, 29, 0.82)";
     ctx.strokeStyle = "rgba(255, 255, 255, 0.451)";
     ctx.lineWidth = 1.0;
-    roundRectPath(ctx, bx, by, barW, barH, 11.0);
+    roundRectPath(ctx, bx, by, barW, barH, 9.0);
     ctx.fill();
     ctx.stroke();
 
     ctx.strokeStyle = "rgba(247, 247, 249, 0.92)";
     ctx.fillStyle = "#f7f7f9";
-    ctx.lineWidth = 1.35;
+    ctx.lineWidth = 1.25;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
-    const cy = by + 11.0;
-    const c1x = bx + 15.0;
+    const cy = by + 9.0;
+    const c1x = bx + 11.0;
     ctx.beginPath();
-    ctx.arc(c1x, cy, 4.0, 0, Math.PI * 2);
+    ctx.arc(c1x, cy, 3.2, 0, Math.PI * 2);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(c1x, cy, 1.3, 0, Math.PI * 2);
+    ctx.arc(c1x, cy, 1.1, 0, Math.PI * 2);
     ctx.fill();
 
-    const c2x = bx + 39.0;
+    const c2x = bx + 33.0;
     ctx.beginPath();
     if (isCollapsed) {
-      ctx.moveTo(c2x - 3.5, cy + 2.0);
-      ctx.lineTo(c2x, cy - 2.0);
-      ctx.lineTo(c2x + 3.5, cy + 2.0);
+      ctx.moveTo(c2x - 2.9, cy + 1.6);
+      ctx.lineTo(c2x, cy - 1.6);
+      ctx.lineTo(c2x + 2.9, cy + 1.6);
     } else {
-      ctx.moveTo(c2x - 3.5, cy - 2.0);
-      ctx.lineTo(c2x, cy + 2.0);
-      ctx.lineTo(c2x + 3.5, cy - 2.0);
+      ctx.moveTo(c2x - 2.9, cy - 1.6);
+      ctx.lineTo(c2x, cy + 1.6);
+      ctx.lineTo(c2x + 2.9, cy - 1.6);
     }
     ctx.stroke();
 
-    const c3x = bx + 63.0;
+    const c3x = bx + 55.0;
     ctx.beginPath();
-    ctx.moveTo(c3x - 3.2, cy - 3.2);
-    ctx.lineTo(c3x + 3.2, cy + 3.2);
-    ctx.moveTo(c3x + 3.2, cy - 3.2);
-    ctx.lineTo(c3x - 3.2, cy + 3.2);
+    ctx.moveTo(c3x - 2.6, cy - 2.6);
+    ctx.lineTo(c3x + 2.6, cy + 2.6);
+    ctx.moveTo(c3x + 2.6, cy - 2.6);
+    ctx.lineTo(c3x - 2.6, cy + 2.6);
     ctx.stroke();
 
     ctx.restore();

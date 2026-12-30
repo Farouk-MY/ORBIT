@@ -1,0 +1,32 @@
+{
+  "compact_window_physical_px": [
+    375,
+    150
+  ],
+  "compact_capsule_physical_px": [
+    325,
+    100
+  ],
+  "before_capsule_physical_px": [
+    450,
+    138
+  ],
+  "linear_width_reduction_pct": 27.78,
+  "linear_height_reduction_pct": 27.27,
+  "area_reduction_pct": 47.47,
+  "wpf_vs_tauri_compact_mae_rgb_0_255": 3.612,
+  "wpf_vs_tauri_compact_pct_within_8_rgb": 93.45,
+  "motion_max_bar_diff_logical_px": 0.0,
+  "wpf_zero_tick": {
+    "ticks_while_hidden_120ms": 0,
+    "ticks_during_static_rest_250ms": 0,
+    "render_loop_attached_at_static_rest": false
+  },
+  "tauri_zero_tick": {
+    "ticks_while_hidden_120ms": 0,
+    "ticks_during_static_rest_250ms": 0,
+    "render_loop_attached_at_static_rest": false
+  },
+  "wpf_60fps_dt_p50_ms": 16.899,
+  "tauri_60fps_dt_p50_ms": 13.9
+}
