@@ -160,13 +160,21 @@ export function App() {
   };
 
   const advanceDemoClock = (eng: CapsuleMotionEngine, dtSec: number) => {
-    demoClockSecRef.current = (demoClockSecRef.current + dtSec) % 19.0;
+    demoClockSecRef.current = (demoClockSecRef.current + dtSec) % 18.5;
     const c = demoClockSecRef.current;
-    const stage = c < 3.0 ? 0 : c < 9.0 ? 1 : c < 11.0 ? 2 : 3;
+    const stage = c < 2.5 ? 0 : c < 7.0 ? 1 : c < 10.0 ? 2 : c < 13.5 ? 3 : 4;
     if (stage !== demoStageRef.current) {
       demoStageRef.current = stage;
       const nextState: CapsuleVisualState =
-        stage === 0 ? "Idle" : stage === 1 ? "Listening" : stage === 2 ? "Thinking" : "Speaking";
+        stage === 0
+          ? "Idle"
+          : stage === 1
+            ? "Listening"
+            : stage === 2
+              ? "Thinking"
+              : stage === 3
+                ? "Executing"
+                : "Speaking";
       eng.setState(nextState);
     }
   };
@@ -306,6 +314,9 @@ export function App() {
       case "speaking":
         eng.setState("Speaking", true);
         break;
+      case "executing":
+        eng.setState("Executing", true);
+        break;
       case "gaming":
         if (!eng.gamingSwitchOn) {
           eng.toggleGamingSwitch();
@@ -336,6 +347,7 @@ export function App() {
       ["Thinking", 0.6],
       ["Speaking", 1.5],
       ["Speaking", 4.0],
+      ["Executing", 1.0],
       ["Error", 0.4],
     ];
 
@@ -595,7 +607,7 @@ export function App() {
       if (alsoExact) {
         const exactBytes = await renderer.exportCroppedPngBytes(eng, dpr, backdrop, true, false);
         await invoke("save_screenshot_png", {
-          fileName: "01_idle_rest_exact260x80.png",
+          fileName: "01_idle_rest_exact220x68.png",
           pngBytes: Array.from(exactBytes),
         });
       }
@@ -623,21 +635,26 @@ export function App() {
     });
     await captureOne("06_thinking.png", "aurora", () => {
       eng.setState("Thinking", true);
-      for (let i = 0; i < 36; i++) eng.step(1.0 / 60.0);
+      for (let i = 0; i < 42; i++) eng.step(1.0 / 60.0);
     });
     await captureOne("07_speaking.png", "aurora", () => {
       eng.setState("Speaking", true);
       for (let i = 0; i < 90; i++) eng.step(1.0 / 60.0);
     });
-    await captureOne("08_error_paused.png", "aurora", () => {
+    await captureOne("08_executing.png", "aurora", () => {
+      eng.setState("Executing", true);
+      for (let i = 0; i < 60; i++) eng.step(1.0 / 60.0);
+    });
+    await captureOne("09_error_paused.png", "aurora", () => {
       eng.setState("Paused", true);
       eng.step(0.05);
     });
-    await captureOne("09_transparency_checker.png", "checker", () => {});
+    await captureOne("10_transparency_checker.png", "checker", () => {});
 
     const strips: Array<[string, CapsuleVisualState, number[]]> = [
       ["strip_listening", "Listening", [30, 54, 75, 102]],
-      ["strip_thinking", "Thinking", [12, 24, 36, 48]],
+      ["strip_thinking", "Thinking", [18, 36, 54, 72]],
+      ["strip_executing", "Executing", [20, 45, 70, 95]],
       ["strip_speaking", "Speaking", [36, 66, 90, 120]],
     ];
 
@@ -705,6 +722,10 @@ export function App() {
         stopDemoAndReply();
         eng.setState(e.shiftKey ? "Paused" : "Error");
         ensureRenderLoopState();
+      } else if (e.key === "6" || e.code === "Digit6" || e.key === "e" || e.key === "E") {
+        stopDemoAndReply();
+        eng.setState("Executing");
+        ensureRenderLoopState();
       } else if (e.key === "s" || e.key === "S") {
         stopDemoAndReply();
         eng.setState("Speaking");
@@ -769,7 +790,7 @@ export function App() {
     }
   };
 
-  const secLeftBase = isCollapsedUi ? MARGIN_X + ORB_CENTER_X - 33.0 : 196.0;
+  const secLeftBase = isCollapsedUi ? MARGIN_X + ORB_CENTER_X - 30.0 : 168.0;
 
   return (
     <div
@@ -796,7 +817,7 @@ export function App() {
         <button
           type="button"
           className="orbit-hit-btn"
-          style={{ left: 38.0, top: 46.0, width: 38, height: 38 }}
+          style={{ left: 35.3, top: 38.8, width: 32, height: 32 }}
           aria-label="Open Mission Control (mock)"
           title="Mission Control (mock)"
           onMouseEnter={() => {
@@ -824,9 +845,9 @@ export function App() {
       <button
         type="button"
         className="orbit-hit-btn"
-        style={{ left: 95.9, top: 41.2, width: 46, height: 46, borderRadius: 23 }}
+        style={{ left: 84.5, top: 35.0, width: 38.5, height: 38.5, borderRadius: 20 }}
         aria-label="ORBIT voice orb — press Space to talk or D for demo (mock)"
-        title="ORBIT Voice Orb (Hold Space to talk · D = Demo · 1-5 = States)"
+        title="ORBIT Orb (1=Idle · 2=Listen · 3=Think · 4=Speak · 5=Error · 6/E=Exec · D=Demo)"
         onClick={() => {
           const eng = engineRef.current;
           if (eng?.isCollapsed) {
@@ -845,7 +866,7 @@ export function App() {
           aria-label="Microphone and wake word (mock)"
           title="Microphone / Wake Word (mock)"
           className="orbit-hit-btn"
-          style={{ left: 224.5, top: 48.2, width: 34, height: 16 }}
+          style={{ left: 192.3, top: 40.3, width: 30, height: 14 }}
           onMouseDown={() => {
             engineRef.current?.setSwitchPressed(true, true);
             ensureRenderLoopState();
@@ -872,7 +893,7 @@ export function App() {
           aria-label="Gaming Mode (mock)"
           title="Gaming Mode (mock)"
           className="orbit-hit-btn"
-          style={{ left: 224.5, top: 64.5, width: 34, height: 16 }}
+          style={{ left: 192.3, top: 54.4, width: 30, height: 14 }}
           onMouseDown={() => {
             engineRef.current?.setSwitchPressed(false, true);
             ensureRenderLoopState();
@@ -895,7 +916,7 @@ export function App() {
         id="sec-settings"
         type="button"
         className="orbit-hit-btn"
-        style={{ left: secLeftBase, top: 3, width: 22, height: 18 }}
+        style={{ left: secLeftBase, top: 2, width: 20, height: 16 }}
         aria-label="Settings (mock)"
         title="Mock status popover"
         onFocus={() => {
@@ -923,7 +944,7 @@ export function App() {
         id="sec-collapse"
         type="button"
         className="orbit-hit-btn"
-        style={{ left: secLeftBase + 22, top: 3, width: 22, height: 18 }}
+        style={{ left: secLeftBase + 20, top: 2, width: 20, height: 16 }}
         aria-label={isCollapsedUi ? "Expand capsule" : "Collapse capsule"}
         title="Collapse / Expand capsule"
         onFocus={() => {
@@ -950,7 +971,7 @@ export function App() {
         id="sec-hide"
         type="button"
         className="orbit-hit-btn"
-        style={{ left: secLeftBase + 44, top: 3, width: 22, height: 18 }}
+        style={{ left: secLeftBase + 40, top: 2, width: 20, height: 16 }}
         aria-label="Hide capsule (restores after 2 seconds)"
         title="Hide capsule (auto-restores in 2s)"
         onFocus={() => {

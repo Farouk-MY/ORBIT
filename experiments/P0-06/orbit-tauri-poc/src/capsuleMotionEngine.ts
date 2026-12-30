@@ -10,6 +10,7 @@ export type CapsuleVisualState =
   | "Listening"
   | "Thinking"
   | "Speaking"
+  | "Executing"
   | "Error"
   | "Paused";
 
@@ -29,10 +30,10 @@ export interface WavePoint {
  */
 export class CapsuleMotionEngine {
   public static readonly REST_BAR_HEIGHTS: readonly number[] = [
-    3.9, 9.5, 19.0, 26.4, 10.5, 21.2, 10.5,
+    3.3, 8.1, 16.1, 22.4, 9.0, 18.0, 9.0,
   ];
   public static readonly BAR_CENTERS_X: readonly number[] = [
-    134.4, 140.2, 146.1, 152.0, 157.7, 163.7, 169.4,
+    113.7, 118.6, 123.6, 128.6, 133.5, 138.5, 143.3,
   ];
   public static readonly REST_WAVE_ANCHORS: readonly WavePoint[] = [
     { u: -0.96, v: -0.08 },
@@ -96,7 +97,7 @@ export class CapsuleMotionEngine {
   private visShowing = true;
   private houseTargetScale = 1.0;
 
-  public readonly barHeights: number[] = [3.9, 9.5, 19.0, 26.4, 10.5, 21.2, 10.5];
+  public readonly barHeights: number[] = [3.3, 8.1, 16.1, 22.4, 9.0, 18.0, 9.0];
   public readonly wavePoints: WavePoint[] = CapsuleMotionEngine.REST_WAVE_ANCHORS.map((p) => ({
     u: p.u,
     v: p.v,
@@ -107,9 +108,13 @@ export class CapsuleMotionEngine {
   public orbColorPhaseTurns = 0.0;
   public ringHighlightTurns = 0.0;
   public ringHighlightOpacity = 0.0;
+  public executingRingTurns = 0.0;
+  public executingRingOpacity = 0.0;
+  public smoothedLevel = 0.0;
+  public stateBlend = 1.0;
   public desaturation = 0.0;
   public glowOpacity = 0.0;
-  public glowKind = 0;
+  public glowKind = 0; // 0=none, 1=listening-cyan, 2=thinking-violet, 3=speaking-emerald-cyan, 4=executing-amber, 5=error-amber
   public wakeSweepProgress = -1.0;
   public shakeOffsetX = 0.0;
   public showOffsetY = 0.0;
@@ -127,11 +132,13 @@ export class CapsuleMotionEngine {
     this.stateTimeSec = 0.0;
     this.totalTimeSec = 0.0;
     this.timeSinceInteractionSec = 0.0;
-    this.stateBlendElapsed = 0.25;
+    this.stateBlendElapsed = 0.3;
+    this.stateBlend = 1.0;
     this.isWakeTransition = false;
     this.wakeElapsed = 1.0;
     this.errorShakeElapsed = 1.0;
     this.smoothed.reset();
+    this.smoothedLevel = 0.0;
     this.ripples.length = 0;
     this.prevSmoothedLevel = 0.0;
     this.timeSinceLastRipple = 1.0;
@@ -148,6 +155,8 @@ export class CapsuleMotionEngine {
     this.orbColorPhaseTurns = 0.0;
     this.ringHighlightTurns = 0.0;
     this.ringHighlightOpacity = 0.0;
+    this.executingRingTurns = 0.0;
+    this.executingRingOpacity = 0.0;
     this.desaturation = 0.0;
     this.glowOpacity = 0.0;
     this.glowKind = 0;
@@ -168,13 +177,15 @@ export class CapsuleMotionEngine {
       this.previousState = next;
       this.currentState = next;
       this.stateTimeSec = 0.0;
-      this.stateBlendElapsed = 0.25;
+      this.stateBlendElapsed = 0.3;
+      this.stateBlend = 1.0;
       this.isWakeTransition = false;
       this.errorShakeElapsed = 1.0;
+      this.executingRingOpacity = next === "Executing" ? 1.0 : 0.0;
       return;
     }
 
-    if (this.currentState === next && this.stateBlendElapsed >= 0.25) {
+    if (this.currentState === next && this.stateBlendElapsed >= 0.3) {
       if (next === "Error") {
         this.errorShakeElapsed = 0.0;
       }
@@ -186,6 +197,7 @@ export class CapsuleMotionEngine {
     this.currentState = next;
     this.stateTimeSec = 0.0;
     this.stateBlendElapsed = 0.0;
+    this.stateBlend = 0.0;
 
     if (wake) {
       this.isWakeTransition = true;
@@ -268,7 +280,7 @@ export class CapsuleMotionEngine {
   public get hasActiveMicroTransition(): boolean {
     const visDur = this.visShowing ? 0.26 : 0.18;
     return (
-      this.stateBlendElapsed < 0.25 ||
+      this.stateBlendElapsed < 0.3 ||
       (this.isWakeTransition && this.wakeElapsed < 0.9) ||
       this.errorShakeElapsed < 0.3 ||
       this.micAnimElapsed < 0.22 ||
@@ -322,9 +334,11 @@ export class CapsuleMotionEngine {
       track === "none" ? ZERO_VOICE_SAMPLE : this.signal.sample(track, this.stateTimeSec);
     this.smoothed.step(rawSample, dt);
     const level = this.smoothed.level;
+    this.smoothedLevel = level;
 
-    this.stateBlendElapsed = Math.min(0.25, this.stateBlendElapsed + dt);
-    const blend = smoothStep(0.0, 0.25, this.stateBlendElapsed);
+    this.stateBlendElapsed = Math.min(0.3, this.stateBlendElapsed + dt);
+    const blend = smoothStep(0.0, 0.3, this.stateBlendElapsed);
+    this.stateBlend = blend;
 
     if (this.isWakeTransition) {
       this.wakeElapsed += dt;
@@ -336,7 +350,7 @@ export class CapsuleMotionEngine {
       const p = clamp(this.errorShakeElapsed / 0.3, 0.0, 1.0);
       this.shakeOffsetX = this.reducedMotion
         ? 0.0
-        : 2.2 * Math.sin(2.0 * Math.PI * 3.0 * p) * (1.0 - p);
+        : 1.85 * Math.sin(2.0 * Math.PI * 3.0 * p) * (1.0 - p);
     } else {
       this.shakeOffsetX = 0.0;
     }
@@ -389,7 +403,7 @@ export class CapsuleMotionEngine {
     }
 
     this.showOpacity = clamp(this.visibilityProgress, 0.0, 1.0);
-    this.showOffsetY = this.reducedMotion ? 0.0 : -8.5 * (1.0 - this.visibilityProgress);
+    this.showOffsetY = this.reducedMotion ? 0.0 : -7.2 * (1.0 - this.visibilityProgress);
     this.showScale = this.reducedMotion ? 1.0 : 0.92 + 0.08 * this.visibilityProgress;
 
     const secTarget = this.isSecondaryRevealed ? 1.0 : 0.0;
@@ -400,7 +414,7 @@ export class CapsuleMotionEngine {
       if (this.reducedMotion) {
         this.barHeights[i] =
           this.currentState === "Error" || this.currentState === "Paused"
-            ? 2.2
+            ? 1.9
             : CapsuleMotionEngine.REST_BAR_HEIGHTS[i];
         continue;
       }
@@ -432,7 +446,7 @@ export class CapsuleMotionEngine {
         h = lerp(CapsuleMotionEngine.REST_BAR_HEIGHTS[i], h, barWakeP);
       }
 
-      this.barHeights[i] = clamp(h, 2.2, 37.8);
+      this.barHeights[i] = clamp(h, 1.9, 32.1);
     }
 
     const curOrb = CapsuleMotionEngine.computeOrbParams(
@@ -500,14 +514,22 @@ export class CapsuleMotionEngine {
       }
 
       if (this.currentState === "Thinking") {
-        this.ringHighlightTurns = (this.ringHighlightTurns + dt / 1.5) % 1.0;
+        this.ringHighlightTurns = (this.ringHighlightTurns + dt / 1.8) % 1.0;
         this.ringHighlightOpacity = blend;
       } else {
         this.ringHighlightOpacity = moveTowards(this.ringHighlightOpacity, 0.0, dt / 0.25);
       }
+
+      if (this.currentState === "Executing") {
+        this.executingRingTurns = (this.executingRingTurns + dt / 8.0) % 1.0;
+        this.executingRingOpacity = blend;
+      } else {
+        this.executingRingOpacity = moveTowards(this.executingRingOpacity, 0.0, dt / 0.25);
+      }
     } else {
       this.orbColorPhaseTurns = 0.0;
       this.ringHighlightOpacity = 0.0;
+      this.executingRingOpacity = this.currentState === "Executing" ? 1.0 : 0.0;
     }
 
     for (let k = 0; k < CapsuleMotionEngine.REST_WAVE_ANCHORS.length; k++) {
@@ -561,17 +583,19 @@ export class CapsuleMotionEngine {
       case "Listening":
         return (
           0.35 * hi +
-          32.0 * level * bandI * (0.75 + 0.25 * Math.sin(2.0 * Math.PI * 2.2 * t + 0.9 * i))
+          27.2 * level * bandI * (0.75 + 0.25 * Math.sin(2.0 * Math.PI * 2.2 * t + 0.9 * i))
         );
       case "Thinking":
-        return 3.6 + 13.1 * Math.max(0.0, Math.sin((2.0 * Math.PI * t) / 1.2 - 0.7 * i));
+        return 3.1 + 11.1 * Math.max(0.0, Math.sin((2.0 * Math.PI * t) / 1.4 - 0.7 * i));
       case "Speaking":
         return (
-          0.35 * hi + 32.0 * level * (0.5 + 0.5 * Math.sin(2.0 * Math.PI * 1.6 * t - 0.9 * i))
+          0.35 * hi + 27.2 * level * (0.5 + 0.5 * Math.sin(2.0 * Math.PI * 1.6 * t - 0.9 * i))
         );
+      case "Executing":
+        return 4.5 + 11.5 * Math.pow(0.5 + 0.5 * Math.sin(2.0 * Math.PI * 1.25 * t - 0.55 * i), 1.6);
       case "Error":
       case "Paused":
-        return 2.2;
+        return 1.9;
       default:
         return hi;
     }
@@ -595,30 +619,39 @@ export class CapsuleMotionEngine {
         };
       case "Listening":
         return {
-          a: 0.04 + 0.16 * level,
+          a: 0.03 + 0.12 * level,
           f: 1.4,
-          scale: 1.0 + 0.03 * level,
+          scale: 1.0 + 0.032 * level + 0.012 * Math.sin(2.0 * Math.PI * 0.85 * t),
           desat: 0.0,
           glowKind: 1,
-          glowAlpha: 0.2 + 0.6 * level,
+          glowAlpha: 0.34 + 0.48 * level,
         };
       case "Thinking":
         return {
-          a: 0.08,
-          f: 0.9,
-          scale: 1.0,
+          a: 0.06,
+          f: 0.85,
+          scale: 1.0 + 0.014 * Math.sin(2.0 * Math.PI * 0.55 * t),
           desat: 0.0,
-          glowKind: 1,
-          glowAlpha: 0.22,
+          glowKind: 2,
+          glowAlpha: 0.48,
         };
       case "Speaking":
         return {
-          a: 0.05 + 0.2 * level,
+          a: 0.04 + 0.16 * level,
           f: 1.8,
-          scale: 1.0 + 0.06 * level,
+          scale: 1.0 + 0.055 * level,
           desat: 0.0,
-          glowKind: 2,
-          glowAlpha: 0.2 + 0.6 * level,
+          glowKind: 3,
+          glowAlpha: 0.30 + 0.52 * level,
+        };
+      case "Executing":
+        return {
+          a: 0.05,
+          f: 1.1,
+          scale: 1.0 + 0.018 * Math.sin(2.0 * Math.PI * 0.75 * t),
+          desat: 0.0,
+          glowKind: 4,
+          glowAlpha: 0.52 + 0.14 * Math.sin(2.0 * Math.PI * 1.2 * t),
         };
       case "Error":
       case "Paused":
@@ -627,7 +660,7 @@ export class CapsuleMotionEngine {
           f: 0.0,
           scale: 1.0,
           desat: 0.65,
-          glowKind: 3,
+          glowKind: 5,
           glowAlpha: 0.42,
         };
     }

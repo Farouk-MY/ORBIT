@@ -6,8 +6,9 @@ public enum CapsuleVisualState
     Listening = 2,
     Thinking = 3,
     Speaking = 4,
-    Error = 5,
-    Paused = 6
+    Executing = 5,
+    Error = 6,
+    Paused = 7
 }
 
 public readonly record struct RippleRingState(double AgeSec, bool Inward);
@@ -18,8 +19,8 @@ public readonly record struct RippleRingState(double AgeSec, bool Inward);
 /// </summary>
 public sealed class CapsuleMotionEngine
 {
-    public static readonly double[] RestBarHeights = [3.9, 9.5, 19.0, 26.4, 10.5, 21.2, 10.5];
-    public static readonly double[] BarCentersX = [134.4, 140.2, 146.1, 152.0, 157.7, 163.7, 169.4];
+    public static readonly double[] RestBarHeights = [3.3, 8.1, 16.1, 22.4, 9.0, 18.0, 9.0];
+    public static readonly double[] BarCentersX = [113.7, 118.6, 123.6, 128.6, 133.5, 138.5, 143.3];
 
     public static readonly (double U, double V)[] RestWaveAnchors =
     [
@@ -66,7 +67,7 @@ public sealed class CapsuleMotionEngine
     public double GamingPressScale { get; private set; } = 1.0;
 
     // Transition trackers
-    private double _stateBlendElapsed = 0.250;
+    private double _stateBlendElapsed = 0.300;
     private bool _isWakeTransition;
     private double _wakeElapsed = 1.0;
     private double _errorShakeElapsed = 1.0;
@@ -87,9 +88,13 @@ public sealed class CapsuleMotionEngine
     public double OrbColorPhaseTurns { get; private set; }
     public double RingHighlightTurns { get; private set; }
     public double RingHighlightOpacity { get; private set; }
+    public double ExecutingRingTurns { get; private set; }
+    public double ExecutingRingOpacity { get; private set; }
+    public double SmoothedLevel { get; private set; }
+    public double StateBlend { get; private set; } = 1.0;
     public double Desaturation { get; private set; }
     public double GlowOpacity { get; private set; }
-    public int GlowKind { get; private set; } // 0=none, 1=listening-cyan, 2=speaking-magenta, 3=error-amber
+    public int GlowKind { get; private set; } // 0=none, 1=listening-cyan, 2=thinking-violet, 3=speaking-emerald-cyan, 4=executing-amber, 5=error-amber
     public double WakeSweepProgress { get; private set; } = -1.0; // 0..1 during 900ms sweep
     public double ShakeOffsetX { get; private set; }
     public double ShowOffsetY { get; private set; }
@@ -110,11 +115,13 @@ public sealed class CapsuleMotionEngine
         StateTimeSec = 0.0;
         TotalTimeSec = 0.0;
         TimeSinceInteractionSec = 0.0;
-        _stateBlendElapsed = 0.250;
+        _stateBlendElapsed = 0.300;
+        StateBlend = 1.0;
         _isWakeTransition = false;
         _wakeElapsed = 1.0;
         _errorShakeElapsed = 1.0;
         _smoothed.Reset();
+        SmoothedLevel = 0.0;
         _ripples.Clear();
         _prevSmoothedLevel = 0.0;
         _timeSinceLastRipple = 1.0;
@@ -132,6 +139,8 @@ public sealed class CapsuleMotionEngine
         OrbColorPhaseTurns = 0.0;
         RingHighlightTurns = 0.0;
         RingHighlightOpacity = 0.0;
+        ExecutingRingTurns = 0.0;
+        ExecutingRingOpacity = 0.0;
         Desaturation = 0.0;
         GlowOpacity = 0.0;
         GlowKind = 0;
@@ -155,13 +164,15 @@ public sealed class CapsuleMotionEngine
             PreviousState = next;
             CurrentState = next;
             StateTimeSec = 0.0;
-            _stateBlendElapsed = 0.250;
+            _stateBlendElapsed = 0.300;
+            StateBlend = 1.0;
             _isWakeTransition = false;
             _errorShakeElapsed = 1.0;
+            ExecutingRingOpacity = next == CapsuleVisualState.Executing ? 1.0 : 0.0;
             return;
         }
 
-        if (CurrentState == next && _stateBlendElapsed >= 0.250)
+        if (CurrentState == next && _stateBlendElapsed >= 0.300)
         {
             if (next == CapsuleVisualState.Error)
             {
@@ -175,6 +186,7 @@ public sealed class CapsuleMotionEngine
         CurrentState = next;
         StateTimeSec = 0.0;
         _stateBlendElapsed = 0.0;
+        StateBlend = 0.0;
 
         if (wake)
         {
@@ -268,7 +280,7 @@ public sealed class CapsuleMotionEngine
     }
 
     public bool HasActiveMicroTransition =>
-        _stateBlendElapsed < 0.250 ||
+        _stateBlendElapsed < 0.300 ||
         (_isWakeTransition && _wakeElapsed < 0.900) ||
         _errorShakeElapsed < 0.300 ||
         _micAnimElapsed < 0.220 ||
@@ -357,10 +369,12 @@ public sealed class CapsuleMotionEngine
             : _signal.Sample(track, StateTimeSec);
         _smoothed.Step(rawSample, dt);
         double level = _smoothed.Level;
+        SmoothedLevel = level;
 
         // 2. Micro-transitions
-        _stateBlendElapsed = Math.Min(0.250, _stateBlendElapsed + dt);
-        double blend = SmoothStep(0.0, 0.250, _stateBlendElapsed);
+        _stateBlendElapsed = Math.Min(0.300, _stateBlendElapsed + dt);
+        double blend = SmoothStep(0.0, 0.300, _stateBlendElapsed);
+        StateBlend = blend;
 
         if (_isWakeTransition)
         {
@@ -375,7 +389,7 @@ public sealed class CapsuleMotionEngine
         {
             _errorShakeElapsed += dt;
             double p = Math.Clamp(_errorShakeElapsed / 0.300, 0.0, 1.0);
-            ShakeOffsetX = ReducedMotion ? 0.0 : 2.2 * Math.Sin(2.0 * Math.PI * 3.0 * p) * (1.0 - p);
+            ShakeOffsetX = ReducedMotion ? 0.0 : 1.85 * Math.Sin(2.0 * Math.PI * 3.0 * p) * (1.0 - p);
         }
         else
         {
@@ -426,7 +440,7 @@ public sealed class CapsuleMotionEngine
         else VisibilityProgress = _visTarget;
 
         ShowOpacity = Math.Clamp(VisibilityProgress, 0.0, 1.0);
-        ShowOffsetY = ReducedMotion ? 0.0 : -8.5 * (1.0 - VisibilityProgress);
+        ShowOffsetY = ReducedMotion ? 0.0 : -7.2 * (1.0 - VisibilityProgress);
         ShowScale = ReducedMotion ? 1.0 : (0.92 + 0.08 * VisibilityProgress);
 
         // Secondary bar 150 ms & House 120 ms
@@ -440,7 +454,7 @@ public sealed class CapsuleMotionEngine
             if (ReducedMotion)
             {
                 BarHeights[i] = CurrentState is CapsuleVisualState.Error or CapsuleVisualState.Paused
-                    ? 2.2
+                    ? 1.9
                     : RestBarHeights[i];
                 continue;
             }
@@ -459,7 +473,7 @@ public sealed class CapsuleMotionEngine
                 h = Lerp(RestBarHeights[i], h, barWakeP);
             }
 
-            BarHeights[i] = Math.Clamp(h, 2.2, 37.8);
+            BarHeights[i] = Math.Clamp(h, 1.9, 32.1);
         }
 
         // 4. Living orb wave & glow (Section 9.4)
@@ -518,18 +532,29 @@ public sealed class CapsuleMotionEngine
 
             if (CurrentState == CapsuleVisualState.Thinking)
             {
-                RingHighlightTurns = (RingHighlightTurns + dt / 1.5) % 1.0;
+                RingHighlightTurns = (RingHighlightTurns + dt / 1.8) % 1.0;
                 RingHighlightOpacity = blend;
             }
             else
             {
                 RingHighlightOpacity = MoveTowards(RingHighlightOpacity, 0.0, dt / 0.250);
             }
+
+            if (CurrentState == CapsuleVisualState.Executing)
+            {
+                ExecutingRingTurns = (ExecutingRingTurns + dt / 8.0) % 1.0;
+                ExecutingRingOpacity = blend;
+            }
+            else
+            {
+                ExecutingRingOpacity = MoveTowards(ExecutingRingOpacity, 0.0, dt / 0.250);
+            }
         }
         else
         {
             OrbColorPhaseTurns = 0.0;
             RingHighlightOpacity = 0.0;
+            ExecutingRingOpacity = CurrentState == CapsuleVisualState.Executing ? 1.0 : 0.0;
         }
 
         for (int k = 0; k < RestWaveAnchors.Length; k++)
@@ -582,13 +607,15 @@ public sealed class CapsuleMotionEngine
             CapsuleVisualState.Idle =>
                 hi * (1.0 + 0.08 * idleQuiesceFactor * Math.Sin(2.0 * Math.PI * t / 4.0 - 0.6 * i)),
             CapsuleVisualState.Listening =>
-                0.35 * hi + 32.0 * level * bandI * (0.75 + 0.25 * Math.Sin(2.0 * Math.PI * 2.2 * t + 0.9 * i)),
+                0.35 * hi + 27.2 * level * bandI * (0.75 + 0.25 * Math.Sin(2.0 * Math.PI * 2.2 * t + 0.9 * i)),
             CapsuleVisualState.Thinking =>
-                3.6 + 13.1 * Math.Max(0.0, Math.Sin(2.0 * Math.PI * t / 1.2 - 0.7 * i)),
+                3.1 + 11.1 * Math.Max(0.0, Math.Sin(2.0 * Math.PI * t / 1.4 - 0.7 * i)),
             CapsuleVisualState.Speaking =>
-                0.35 * hi + 32.0 * level * (0.5 + 0.5 * Math.Sin(2.0 * Math.PI * 1.6 * t - 0.9 * i)),
+                0.35 * hi + 27.2 * level * (0.5 + 0.5 * Math.Sin(2.0 * Math.PI * 1.6 * t - 0.9 * i)),
+            CapsuleVisualState.Executing =>
+                4.5 + 11.5 * Math.Pow(0.5 + 0.5 * Math.Sin(2.0 * Math.PI * 1.25 * t - 0.55 * i), 1.6),
             CapsuleVisualState.Error or CapsuleVisualState.Paused =>
-                2.2,
+                1.9,
             _ => hi
         };
     }
@@ -609,32 +636,39 @@ public sealed class CapsuleMotionEngine
                 0,
                 0.0),
             CapsuleVisualState.Listening => (
-                0.04 + 0.16 * level,
+                0.03 + 0.12 * level,
                 1.40,
-                1.0 + 0.03 * level,
+                1.0 + 0.032 * level + 0.012 * Math.Sin(2.0 * Math.PI * 0.85 * t),
                 0.0,
                 1,
-                0.20 + 0.60 * level),
+                0.34 + 0.48 * level),
             CapsuleVisualState.Thinking => (
-                0.08,
-                0.90,
-                1.0,
-                0.0,
-                1,
-                0.22),
-            CapsuleVisualState.Speaking => (
-                0.05 + 0.20 * level,
-                1.80,
-                1.0 + 0.06 * level,
+                0.06,
+                0.85,
+                1.0 + 0.014 * Math.Sin(2.0 * Math.PI * 0.55 * t),
                 0.0,
                 2,
-                0.20 + 0.60 * level),
+                0.48),
+            CapsuleVisualState.Speaking => (
+                0.04 + 0.16 * level,
+                1.80,
+                1.0 + 0.055 * level,
+                0.0,
+                3,
+                0.30 + 0.52 * level),
+            CapsuleVisualState.Executing => (
+                0.05,
+                1.10,
+                1.0 + 0.018 * Math.Sin(2.0 * Math.PI * 0.75 * t),
+                0.0,
+                4,
+                0.52 + 0.14 * Math.Sin(2.0 * Math.PI * 1.2 * t)),
             CapsuleVisualState.Error or CapsuleVisualState.Paused => (
                 0.0,
                 0.0,
                 1.0,
                 0.65,
-                3,
+                5,
                 0.42),
             _ => (0.0, 0.0, 1.0, 0.0, 0, 0.0)
         };

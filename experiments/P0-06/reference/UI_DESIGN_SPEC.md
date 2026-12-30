@@ -174,3 +174,37 @@ $$v'_k(t) = v_k + A \cdot \sin(2\pi f t + 4 u_k)\cdot(1 - u_k^2)$$
 | **Hover/Focus Secondary Bar** | `(254.0, -14.0)`, `78 × 22` | Window `(196.0, 3.0)`, **`66 × 18`** | `R = 9.0`; 3 buttons `22 × 18` each; zero top clipping |
 | **Collapsed Orb Pod** | `76 × 76` (`R = 38`) | **`56 × 56` (`R = 28`)** | Dark core `50 × 50` (`R = 25`) around `(98.9, 40.2)` |
 | **Motion Amplitudes** | `44 * level`, `5 + 18 * sin`, shake `±3`, show `-12` | **`32 * level`, `3.6 + 13.1 * sin`, shake `±2.2`, show `-8.5`** | Same tracks, smoothing `τ = 40/180 ms`, ripples `16 px` |
+
+---
+
+## 7. Final Compact Dimensions (`220 × 68`) & Owner-Provided Orb References
+
+> **Preservation Note:** Sections 1–5 preserve the original `360 × 110` baseline (`raw-results.json`), and Section 6 preserves the intermediate `260 × 80` refinement (`52db575`). This section records the final owner-requested `220 × 68` capsule dimensions and four authoritative orb reference images. Full report: [../FINAL_UI_POLISH.md](../FINAL_UI_POLISH.md).
+
+### 7.1 Final Compact Geometry (`220 × 68` Logical px inside `260 × 100` Window)
+
+| Element | `260 × 80` (`52db575`) | Final (`220 × 68`) | Notes |
+|---|---:|---:|---|
+| **Host Window** | `300.0 × 120.0` | **`260.0 × 100.0`** | Verified live `325 × 125` phys px @ `120 DPI` (`125%`) |
+| **Capsule Origin in Window** | `(20.0, 24.0)` | **`(20.0, 20.0)`** | `20 px` top margin keeps hover bar & popover unclipped |
+| **Outer Capsule** | `260.0 × 80.0`, `R = 40.0` | **`220.0 × 68.0`, `R = 34.0`** | `275 × 85` phys px @ `125%`; `-62.22%` area vs `360 × 110` |
+| **Dark Plum Core** | `(69.5, 10.2)`, `121.0 × 59.8` | **`(58.8, 8.7)`, `102.4 × 50.8`** | `R = 25.4` full pill |
+| **Orb Chrome Ring / Sphere** | `(98.9, 40.2)`, `r = 22.55 / 20.70` | **`(83.7, 34.2)`, `r = 19.15 / 17.60`** | Fixed gloss `(cx, cy - 8.4)`, `rx = 12.1, ry = 6.55` |
+| **Waveform (7 Bars)** | `w = 2.0`, `y = 40.15`, `[2.2, 37.8]` | **`w = 1.8`, `y = 34.15`, `[1.9, 32.1]`** | Rest `[3.3, 8.1, 16.1, 22.4, 9.0, 18.0, 9.0]`; centers `[113.7..143.3]` |
+| **House Icon (Left)** | Centered `(37.05, 40.98)`, `× (80/110)` | Centered `(31.35, 34.85)`, `× (68/110)` | Hit area `32 × 32` at window `(35.3, 38.8)` |
+| **Upper Switch (Mic/Wake)** | `(208.2, 26.1)`, `26.6 × 12.3` | **`(176.0, 22.1)`, `22.6 × 10.45`** | `1.15 px` stroke; knob `r = 3.2`; hit `30 × 14` at `(192.3, 40.3)` |
+| **Lower Switch (Gaming)** | `(208.5, 42.3)`, `26.0 × 11.7` | **`(176.3, 35.9)`, `22.1 × 9.95`** | Cut-out knob `r = 3.1`; hit `30 × 14` at `(192.3, 54.4)` |
+| **Hover/Focus Secondary Bar** | `(196.0, 3.0)`, `66 × 18` | Window `(168.0, 2.0)`, **`60 × 16`** | `R = 8.0`; 3 buttons `20 × 16` each |
+| **Collapsed Orb Pod** | `56 × 56` (`R = 28`) | **`48 × 48` (`R = 24`)** | Dark core `42 × 42` (`R = 21`) around `(83.7, 34.2)` |
+
+### 7.2 State-Specific Orb Visuals & Shortcuts
+
+| State | Shortcut | Authoritative Reference | Rendered Style |
+|---|---|---|---|
+| **Idle** | `1` | `assets/UI.webp` | Original multicolor liquid-wave orb (`t = 0` rest pose) |
+| **Listening** | `2` / hold `Space` | `assets/ListningColor.jpg` | Hollow obsidian-black sphere + electric cyan/cobalt rim crescents + fine glass seams + inward cyan ripples |
+| **Thinking** | `3` | `assets/ThinkingColor.jpg` | Luminous violet plasma nebula + swirling ridge filaments + incandescent white center core + orbiting bezel glint |
+| **Speaking** | `4` / `S` | `assets/SpeakingColor.jpg` | Dark navy hollow sphere + silky lime/emerald/cyan/blue mesh wave ribbons reactive to `orbit` envelope + outward aqua ripples |
+| **Executing** | `6` / `E` | `assets/ExecutingColor.jpg` | Molten solar-amber convection core + glowing gold-white filaments + slowly rotating machined dark-bronze ring (`8 s`/turn) + warm-tinted bars |
+| **Error / Paused** | `5` / `Shift+5` | Existing prototype treatment | `65%` desaturated base orb + soft `#E2C36A` ring (`Error` adds `±1.85 px` damped shake) |
+| **Demo Loop** | `D` / `--demo` | All 5 active/idle states | `18.5 s` loop: `Idle` (`2.5 s`) → `Listening` (`4.5 s`) → `Thinking` (`3.0 s`) → `Executing` (`3.5 s`) → `Speaking` (`5.0 s`) |

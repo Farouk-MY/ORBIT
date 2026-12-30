@@ -226,7 +226,7 @@ pub fn run() {
                     let mon_pos = mon.position();
                     let mon_size = mon.size();
                     let logical_w = (mon_size.width as f64) / scale;
-                    let logical_x = ((mon_pos.x as f64) / scale) + (logical_w - 300.0) * 0.5;
+                    let logical_x = ((mon_pos.x as f64) / scale) + (logical_w - 260.0) * 0.5;
                     let logical_y = ((mon_pos.y as f64) / scale) + 8.0;
                     let _ = win.set_position(Position::Logical(LogicalPosition::new(
                         logical_x.round(),

@@ -1,0 +1,13 @@
+{
+  "candidate": "wpf-net10",
+  "executed_at_utc": "2026-12-30T23:24:13.7523764\u002B00:00",
+  "show_hide_cycles": 20,
+  "collapse_expand_cycles": 20,
+  "state_transitions": 10,
+  "window_visible_at_end": true,
+  "is_collapsed_at_end": false,
+  "private_bytes_before": 392929280,
+  "private_bytes_after": 430579712,
+  "growth_percent": 9.58,
+  "crashed": false
+}

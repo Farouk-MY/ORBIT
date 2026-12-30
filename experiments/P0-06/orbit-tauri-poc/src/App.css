@@ -1,9 +1,9 @@
 :root {
-  /* Compact runtime tokens (260x80 capsule inside 300x120 window) per UI_DESIGN_SPEC.md */
-  --orbit-capsule-w: 260px;
-  --orbit-capsule-h: 80px;
-  --orbit-win-w: 300px;
-  --orbit-win-h: 120px;
+  /* Final compact runtime tokens (220x68 capsule inside 260x100 window) per UI_DESIGN_SPEC.md */
+  --orbit-capsule-w: 220px;
+  --orbit-capsule-h: 68px;
+  --orbit-win-w: 260px;
+  --orbit-win-h: 100px;
   --orbit-frost-end-alpha: rgba(255, 255, 255, 0.44);
   --orbit-frost-mid-alpha: rgba(255, 255, 255, 0.24);
   --orbit-frost-border-hi: rgba(255, 255, 255, 0.62);
@@ -61,10 +61,10 @@ body,
 .orbit-css-backdrop-pill {
   position: absolute;
   left: 20px;
-  top: 24px;
+  top: 20px;
   width: var(--orbit-capsule-w);
   height: var(--orbit-capsule-h);
-  border-radius: 40px;
+  border-radius: 34px;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   background: rgba(255, 255, 255, 0.14);
@@ -99,15 +99,15 @@ body,
 
 .orbit-mock-popover {
   position: absolute;
-  left: 20px;
-  top: 3px;
-  width: 170px;
-  height: 18px;
-  border-radius: 9px;
+  left: 16px;
+  top: 2px;
+  width: 148px;
+  height: 16px;
+  border-radius: 8px;
   background: rgba(36, 18, 29, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: #f8fafc;
-  font-size: 9.5px;
+  font-size: 8.5px;
   display: flex;
   align-items: center;
   justify-content: center;

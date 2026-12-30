@@ -1,0 +1,84 @@
+{
+  "final_window_logical_px": [
+    260,
+    100
+  ],
+  "final_window_physical_px_125pct": [
+    325,
+    125
+  ],
+  "final_capsule_logical_px": [
+    220,
+    68
+  ],
+  "final_capsule_physical_px_125pct": [
+    275,
+    85
+  ],
+  "area_reduction_vs_360x110_pct": 62.22,
+  "area_reduction_vs_260x80_pct": 28.08,
+  "idle_exact_wpf_vs_tauri": {
+    "mae_rgb_0_255": 3.8,
+    "pct_within_8_rgb": 92.12
+  },
+  "all_state_wpf_vs_tauri": {
+    "Idle": {
+      "mae_rgb_0_255": 4.818,
+      "pct_within_8_rgb": 82.05
+    },
+    "Hover / Secondary": {
+      "mae_rgb_0_255": 4.775,
+      "pct_within_8_rgb": 81.6
+    },
+    "Listening": {
+      "mae_rgb_0_255": 4.924,
+      "pct_within_8_rgb": 81.91
+    },
+    "Thinking": {
+      "mae_rgb_0_255": 4.945,
+      "pct_within_8_rgb": 81.74
+    },
+    "Speaking": {
+      "mae_rgb_0_255": 4.974,
+      "pct_within_8_rgb": 81.7
+    },
+    "Executing": {
+      "mae_rgb_0_255": 4.904,
+      "pct_within_8_rgb": 82.08
+    },
+    "Paused": {
+      "mae_rgb_0_255": 4.911,
+      "pct_within_8_rgb": 81.91
+    }
+  },
+  "motion_parity_snapshots_count": 9,
+  "motion_max_bar_diff_logical_px": 0.0,
+  "wpf_zero_tick": {
+    "ticks_while_hidden_120ms": 0,
+    "ticks_during_static_rest_250ms": 0,
+    "render_loop_attached_at_static_rest": false
+  },
+  "tauri_zero_tick": {
+    "ticks_while_hidden_120ms": 0,
+    "ticks_during_static_rest_250ms": 0,
+    "render_loop_attached_at_static_rest": false
+  },
+  "wpf_dt_p50_ms": 15.615,
+  "tauri_dt_p50_ms": 13.9,
+  "wpf_latencies_p50_ms": {
+    "show": 25.3,
+    "hide": 13.274,
+    "collapse": 1.689,
+    "expand": 2.284
+  },
+  "tauri_latencies_p50_ms": {
+    "show": 19.9,
+    "hide": 8.6,
+    "collapse": 6.9,
+    "expand": 7
+  },
+  "wpf_stress_growth_pct": 9.58,
+  "tauri_stress_js_heap_growth_pct": 42.69,
+  "wpf_crashed": false,
+  "tauri_crashed": false
+}

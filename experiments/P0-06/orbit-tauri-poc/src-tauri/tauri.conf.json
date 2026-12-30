@@ -15,8 +15,8 @@
       {
         "label": "main",
         "title": "ORBIT Capsule (Tauri P0-06)",
-        "width": 300,
-        "height": 120,
+        "width": 260,
+        "height": 100,
         "decorations": false,
         "transparent": true,
         "alwaysOnTop": true,

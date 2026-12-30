@@ -1,18 +1,18 @@
-import { CapsuleMotionEngine, WavePoint } from "./capsuleMotionEngine";
+import { CapsuleMotionEngine, CapsuleVisualState, WavePoint } from "./capsuleMotionEngine";
 
 export type BackdropKind = "aurora" | "checker";
 
-export const WINDOW_W = 300.0;
-export const WINDOW_H = 120.0;
+export const WINDOW_W = 260.0;
+export const WINDOW_H = 100.0;
 export const MARGIN_X = 20.0;
-export const MARGIN_Y = 24.0;
-export const CAPSULE_W = 260.0;
-export const CAPSULE_H = 80.0;
-export const ORB_CENTER_X = 98.9;
-export const ORB_CENTER_Y = 40.2;
-export const ORB_RING_RADIUS = 22.55;
-export const ORB_SPHERE_RADIUS = 20.7;
-const HOUSE_SCALE_REF = 80.0 / 110.0;
+export const MARGIN_Y = 20.0;
+export const CAPSULE_W = 220.0;
+export const CAPSULE_H = 68.0;
+export const ORB_CENTER_X = 83.7;
+export const ORB_CENTER_Y = 34.2;
+export const ORB_RING_RADIUS = 19.15;
+export const ORB_SPHERE_RADIUS = 17.6;
+const HOUSE_SCALE_REF = 68.0 / 110.0;
 
 const ORB_TEX_SIZE = 128;
 const RING_TEX_SIZE = 256;
@@ -20,11 +20,16 @@ const SHADOW_ALPHAS = [14 / 255, 10 / 255, 7 / 255, 4 / 255];
 
 /**
  * Exact 1:1 HTML5 2D Canvas renderer matching WPF's CapsuleCanvasElement.cs.
- * Uses pre-computed offscreen chrome bezel, deterministic frost noise tile,
- * and the identical 128x128 analytic liquid-wave orb shader.
+ * Implements the 220x68 compact capsule and the four owner-provided orb state appearances:
+ * - Idle: original UI.webp multicolor liquid-wave orb
+ * - Listening: assets/ListningColor.jpg (obsidian glass bubble + cyan/cobalt arcs)
+ * - Thinking: assets/ThinkingColor.jpg (violet plasma nebula + white central focal core)
+ * - Speaking: assets/SpeakingColor.jpg (dark navy mesh-ribbon sphere: lime, emerald, cyan, royal blue)
+ * - Executing: assets/ExecutingColor.jpg (molten solar-amber core + rotating dark-bronze precision ring)
  */
 export class CapsuleCanvasRenderer {
   private readonly bezelCanvas: HTMLCanvasElement;
+  private readonly executingRingCanvas: HTMLCanvasElement;
   private readonly noiseCanvas: HTMLCanvasElement;
   private readonly orbCanvas: HTMLCanvasElement;
   private readonly orbCtx: CanvasRenderingContext2D;
@@ -36,6 +41,7 @@ export class CapsuleCanvasRenderer {
 
   constructor() {
     this.bezelCanvas = CapsuleCanvasRenderer.createChromeBezelCanvas();
+    this.executingRingCanvas = CapsuleCanvasRenderer.createExecutingBronzeRingCanvas();
     this.noiseCanvas = CapsuleCanvasRenderer.createFrostNoiseCanvas();
     this.orbCanvas = document.createElement("canvas");
     this.orbCanvas.width = ORB_TEX_SIZE;
@@ -93,16 +99,16 @@ export class CapsuleCanvasRenderer {
     const m = clamp(eng.collapseMorph, 0.0, 1.0);
     const contentAlpha = clamp(1.0 - m * 1.45, 0.0, 1.0);
 
-    const capX = MARGIN_X + lerp(0.0, ORB_CENTER_X - 28.0, m);
-    const capY = MARGIN_Y + lerp(0.0, ORB_CENTER_Y - 28.0, m);
-    const capW = lerp(CAPSULE_W, 56.0, m);
-    const capH = lerp(CAPSULE_H, 56.0, m);
+    const capX = MARGIN_X + lerp(0.0, ORB_CENTER_X - 24.0, m);
+    const capY = MARGIN_Y + lerp(0.0, ORB_CENTER_Y - 24.0, m);
+    const capW = lerp(CAPSULE_W, 48.0, m);
+    const capH = lerp(CAPSULE_H, 48.0, m);
     const capR = capH * 0.5;
 
     // 1. Multi-layer soft ambient shadow (no CSS/Canvas shadowBlur)
     for (let s = 0; s < SHADOW_ALPHAS.length; s++) {
-      const pad = (s + 1) * 1.75;
-      const yOff = (s + 1) * 0.85;
+      const pad = (s + 1) * 1.5;
+      const yOff = (s + 1) * 0.72;
       ctx.fillStyle = `rgba(8, 8, 20, ${SHADOW_ALPHAS[s]})`;
       roundRectPath(
         ctx,
@@ -163,20 +169,20 @@ export class CapsuleCanvasRenderer {
     if (eng.wakeSweepProgress >= 0.0 && eng.wakeSweepProgress <= 1.0) {
       const sweepX = capX + capW * eng.wakeSweepProgress;
       const sweepAlpha = Math.sin(Math.PI * eng.wakeSweepProgress) * 0.85;
-      const sweepGrad = ctx.createRadialGradient(sweepX, capY, 1, sweepX, capY, capW * 0.22);
-      sweepGrad.addColorStop(0.0, `rgba(255, 255, 255, ${sweepAlpha})`);
-      sweepGrad.addColorStop(1.0, "rgba(255, 255, 255, 0)");
+      const sweepGrad = ctx.createRadialGradient(sweepX, capY, 1, sweepX, capY, capW * 0.24);
+      sweepGrad.addColorStop(0.0, `rgba(0, 232, 255, ${sweepAlpha})`);
+      sweepGrad.addColorStop(1.0, "rgba(0, 232, 255, 0)");
       ctx.strokeStyle = sweepGrad;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.4;
       roundRectPath(ctx, bx, by, bw, bh, br);
       ctx.stroke();
     }
 
     // 3. Dark plum core
-    const coreX = MARGIN_X + lerp(69.5, ORB_CENTER_X - 25.0, m);
-    const coreY = MARGIN_Y + lerp(10.2, ORB_CENTER_Y - 25.0, m);
-    const coreW = lerp(121.0, 50.0, m);
-    const coreH = lerp(59.8, 50.0, m);
+    const coreX = MARGIN_X + lerp(58.8, ORB_CENTER_X - 21.0, m);
+    const coreY = MARGIN_Y + lerp(8.7, ORB_CENTER_Y - 21.0, m);
+    const coreW = lerp(102.4, 42.0, m);
+    const coreH = lerp(50.8, 42.0, m);
     const coreR = coreH * 0.5;
 
     ctx.save();
@@ -211,47 +217,53 @@ export class CapsuleCanvasRenderer {
     const orbWinX = MARGIN_X + ORB_CENTER_X;
     const orbWinY = MARGIN_Y + ORB_CENTER_Y;
 
+    // State-matched ambient inner glow inside dark core
     if (eng.glowKind !== 0 && eng.glowOpacity > 0.005) {
       const rgb =
         eng.glowKind === 1
-          ? "38, 198, 248"
+          ? "0, 224, 255"     // Listening: electric cyan
           : eng.glowKind === 2
-            ? "232, 74, 166"
-            : "226, 195, 106";
-      const ga = clamp((eng.glowOpacity * 135.0) / 255.0, 0, 0.86);
-      const glow = ctx.createRadialGradient(orbWinX, orbWinY, 13, orbWinX, orbWinY, 40.7);
+            ? "142, 48, 255"  // Thinking: luminous violet
+            : eng.glowKind === 3
+              ? "38, 212, 146" // Speaking: emerald-aqua
+              : eng.glowKind === 4
+                ? "255, 138, 18" // Executing: solar amber-orange
+                : "226, 195, 106"; // Error/Paused: soft amber
+      const ga = clamp((eng.glowOpacity * 150.0) / 255.0, 0, 0.88);
+      const glow = ctx.createRadialGradient(orbWinX, orbWinY, 12, orbWinX, orbWinY, 36.5);
       glow.addColorStop(0.0, `rgba(${rgb}, ${ga})`);
       glow.addColorStop(1.0, `rgba(${rgb}, 0)`);
       ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.ellipse(orbWinX, orbWinY, 40.7, 36.4, 0, 0, Math.PI * 2);
+      ctx.ellipse(orbWinX, orbWinY, 36.5, 32.5, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
+    // State-matched ripple rings clipped to dark core
     for (const rip of eng.ripples) {
       const p = clamp(rip.ageSec / 0.6, 0.0, 1.0);
-      const travel = rip.inward ? 16.0 * (1.0 - p) : 16.0 * p;
+      const travel = rip.inward ? 13.6 * (1.0 - p) : 13.6 * p;
       const rad = ORB_RING_RADIUS + travel;
-      const alpha = clamp((1.0 - p) * 0.35, 0, 1);
+      const alpha = clamp((1.0 - p) * 0.4, 0, 1);
       ctx.strokeStyle = rip.inward
-        ? `rgba(86, 212, 248, ${alpha})`
-        : `rgba(236, 105, 185, ${alpha})`;
-      ctx.lineWidth = 1.2;
+        ? `rgba(0, 232, 255, ${alpha})`
+        : `rgba(88, 238, 160, ${alpha})`;
+      ctx.lineWidth = 1.1;
       ctx.beginPath();
       ctx.arc(orbWinX, orbWinY, rad, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    // 7 round-capped waveform bars (crisp 2.0 px width at compact scale)
+    // 7 round-capped waveform bars (1.8 px width; warm solar tint during Executing)
     if (contentAlpha > 0.01) {
       ctx.save();
       ctx.globalAlpha *= contentAlpha;
-      ctx.fillStyle = "#f7f7f9";
+      ctx.fillStyle = eng.executingRingOpacity > 0.5 ? "#ffe9c7" : "#f7f7f9";
       for (let i = 0; i < 7; i++) {
-        const barH = clamp(eng.barHeights[i], 2.2, 37.8);
-        const barX = MARGIN_X + CapsuleMotionEngine.BAR_CENTERS_X[i] - 1.0;
-        const barY = MARGIN_Y + 40.15 - barH * 0.5;
-        roundRectPath(ctx, barX, barY, 2.0, barH, 1.0);
+        const barH = clamp(eng.barHeights[i], 1.9, 32.1);
+        const barX = MARGIN_X + CapsuleMotionEngine.BAR_CENTERS_X[i] - 0.9;
+        const barY = MARGIN_Y + 34.15 - barH * 0.5;
+        roundRectPath(ctx, barX, barY, 1.8, barH, 0.9);
         ctx.fill();
       }
       ctx.restore();
@@ -264,7 +276,7 @@ export class CapsuleCanvasRenderer {
     roundRectPath(ctx, coreX, coreY, coreW, coreH, coreR);
     ctx.stroke();
 
-    // 4. Orb Chrome Ring + Living Liquid-Wave Sphere
+    // 4. Orb Chrome Ring (morphs smoothly into Rotating Bronze Tech Ring in Executing) + Sphere
     this.updateOrbBitmapIfNeeded(eng);
 
     ctx.save();
@@ -274,6 +286,7 @@ export class CapsuleCanvasRenderer {
       ctx.translate(-orbWinX, -orbWinY);
     }
 
+    // Base chrome bezel
     ctx.drawImage(
       this.bezelCanvas,
       orbWinX - ORB_RING_RADIUS,
@@ -282,34 +295,65 @@ export class CapsuleCanvasRenderer {
       ORB_RING_RADIUS * 2.0,
     );
 
-    if (eng.ringHighlightOpacity > 0.01) {
-      const angle = eng.ringHighlightTurns * 2.0 * Math.PI;
-      const hx = orbWinX + Math.cos(angle) * (ORB_RING_RADIUS - 0.95);
-      const hy = orbWinY + Math.sin(angle) * (ORB_RING_RADIUS - 0.95);
-      const ha = clamp(eng.ringHighlightOpacity * 0.88, 0, 1);
-
+    // Executing dark-bronze segmented precision ring housing (smoothly rotates)
+    if (eng.executingRingOpacity > 0.01) {
       ctx.save();
-      ctx.beginPath();
-      ctx.arc(orbWinX, orbWinY, ORB_RING_RADIUS, 0, Math.PI * 2);
-      ctx.arc(orbWinX, orbWinY, ORB_SPHERE_RADIUS, 0, Math.PI * 2, true);
-      ctx.clip("evenodd");
-
-      const hi = ctx.createRadialGradient(hx, hy, 0.4, hx, hy, 8.0);
-      hi.addColorStop(0.0, `rgba(255, 250, 255, ${ha})`);
-      hi.addColorStop(1.0, "rgba(255, 250, 255, 0)");
-      ctx.fillStyle = hi;
-      ctx.beginPath();
-      ctx.arc(hx, hy, 8.0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.globalAlpha *= clamp(eng.executingRingOpacity, 0, 1);
+      ctx.translate(orbWinX, orbWinY);
+      ctx.rotate(eng.executingRingTurns * Math.PI * 2.0);
+      ctx.drawImage(
+        this.executingRingCanvas,
+        -ORB_RING_RADIUS - 0.8,
+        -ORB_RING_RADIUS - 0.8,
+        (ORB_RING_RADIUS + 0.8) * 2.0,
+        (ORB_RING_RADIUS + 0.8) * 2.0,
+      );
       ctx.restore();
     }
 
-    if (eng.glowKind === 3) {
-      ctx.strokeStyle = "rgba(226, 195, 106, 0.686)";
-      ctx.lineWidth = 1.4;
+    // State-matched crisp outer accent ring on chrome bezel
+    if (eng.glowKind === 1) {
+      const a = clamp(eng.glowOpacity * 0.72, 0, 0.75);
+      ctx.strokeStyle = `rgba(0, 235, 255, ${a})`;
+      ctx.lineWidth = 1.0;
       ctx.beginPath();
-      ctx.arc(orbWinX, orbWinY, ORB_RING_RADIUS + 0.6, 0, Math.PI * 2);
+      ctx.arc(orbWinX, orbWinY, ORB_RING_RADIUS + 0.4, 0, Math.PI * 2);
       ctx.stroke();
+    } else if (eng.glowKind === 2) {
+      ctx.strokeStyle = "rgba(182, 92, 255, 0.72)";
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.arc(orbWinX, orbWinY, ORB_RING_RADIUS + 0.4, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (eng.glowKind === 5) {
+      ctx.strokeStyle = "rgba(226, 195, 106, 0.686)";
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.arc(orbWinX, orbWinY, ORB_RING_RADIUS + 0.5, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Thinking orbiting specular highlight on bezel ring
+    if (eng.ringHighlightOpacity > 0.01) {
+      const angle = eng.ringHighlightTurns * 2.0 * Math.PI;
+      const hx = orbWinX + Math.cos(angle) * (ORB_RING_RADIUS - 0.8);
+      const hy = orbWinY + Math.sin(angle) * (ORB_RING_RADIUS - 0.8);
+      const ha = clamp(eng.ringHighlightOpacity * 0.92, 0, 1);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(orbWinX, orbWinY, ORB_RING_RADIUS + 0.5, 0, Math.PI * 2);
+      ctx.arc(orbWinX, orbWinY, ORB_SPHERE_RADIUS, 0, Math.PI * 2, true);
+      ctx.clip("evenodd");
+
+      const hi = ctx.createRadialGradient(hx, hy, 0.3, hx, hy, 7.0);
+      hi.addColorStop(0.0, `rgba(244, 224, 255, ${ha})`);
+      hi.addColorStop(1.0, "rgba(168, 72, 255, 0)");
+      ctx.fillStyle = hi;
+      ctx.beginPath();
+      ctx.arc(hx, hy, 7.0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
     // Sphere clip + fixed upper glass gloss ellipse
@@ -325,20 +369,22 @@ export class CapsuleCanvasRenderer {
       ORB_SPHERE_RADIUS * 2.0,
     );
 
-    const glossTop = orbWinY - 9.9 - 7.7;
-    const glossBot = orbWinY - 9.9 + 7.7;
+    // Subtle glass sheen scaled lighter on luminous nebula states (Thinking / Executing)
+    const glossAlpha = eng.glowKind === 2 || eng.glowKind === 4 ? 0.10 : 0.22;
+    const glossTop = orbWinY - 8.4 - 6.55;
+    const glossBot = orbWinY - 8.4 + 6.55;
     const glossGrad = ctx.createLinearGradient(orbWinX, glossTop, orbWinX, glossBot);
-    glossGrad.addColorStop(0.0, "rgba(255, 255, 255, 0.220)");
-    glossGrad.addColorStop(0.55, "rgba(255, 255, 255, 0.059)");
+    glossGrad.addColorStop(0.0, `rgba(255, 255, 255, ${glossAlpha})`);
+    glossGrad.addColorStop(0.55, `rgba(255, 255, 255, ${glossAlpha * 0.27})`);
     glossGrad.addColorStop(1.0, "rgba(255, 255, 255, 0)");
     ctx.fillStyle = glossGrad;
     ctx.beginPath();
-    ctx.ellipse(orbWinX, orbWinY - 9.9, 14.25, 7.7, 0, 0, Math.PI * 2);
+    ctx.ellipse(orbWinX, orbWinY - 8.4, 12.1, 6.55, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
-    ctx.strokeStyle = "rgba(8, 18, 32, 0.216)";
-    ctx.lineWidth = 1.0;
+    ctx.strokeStyle = "rgba(8, 18, 32, 0.22)";
+    ctx.lineWidth = 0.9;
     ctx.beginPath();
     ctx.arc(orbWinX, orbWinY, ORB_SPHERE_RADIUS, 0, Math.PI * 2);
     ctx.stroke();
@@ -367,8 +413,8 @@ export class CapsuleCanvasRenderer {
 
     if (drawHouseFocusRing) {
       ctx.strokeStyle = "#7dd3fc";
-      ctx.lineWidth = 2.0;
-      roundRectPath(ctx, 37.0, 45.0, 40.0, 40.0, 10.0);
+      ctx.lineWidth = 1.8;
+      roundRectPath(ctx, 34.3, 37.8, 34.0, 34.0, 9.0);
       ctx.stroke();
     }
 
@@ -422,8 +468,8 @@ export class CapsuleCanvasRenderer {
   }
 
   private static drawHouseIcon(ctx: CanvasRenderingContext2D, scale: number): void {
-    const cx = MARGIN_X + 37.05;
-    const cy = MARGIN_Y + 40.98;
+    const cx = MARGIN_X + 31.35;
+    const cy = MARGIN_Y + 34.85;
     const hx = (refX: number) => cx + (refX - 51.3) * HOUSE_SCALE_REF;
     const hy = (refY: number) => cy + (refY - 56.35) * HOUSE_SCALE_REF;
 
@@ -447,7 +493,6 @@ export class CapsuleCanvasRenderer {
     ctx.bezierCurveTo(hx(31.6), hy(52.6), hx(32.3), hy(50.9), hx(34.2), hy(49.4));
     ctx.closePath();
 
-    // Horizontal cut-out pill slot scaled isotropically via evenodd rule
     appendRoundRectSubpath(
       ctx,
       hx(40.8),
@@ -467,10 +512,10 @@ export class CapsuleCanvasRenderer {
     isOn: boolean,
     pressScale: number,
   ): void {
-    const sx = MARGIN_X + 208.2;
-    const sy = MARGIN_Y + 26.1;
-    const sw = 26.6;
-    const sh = 12.3;
+    const sx = MARGIN_X + 176.0;
+    const sy = MARGIN_Y + 22.1;
+    const sw = 22.6;
+    const sh = 10.45;
     const cx = sx + sw * 0.5;
     const cy = sy + sh * 0.5;
 
@@ -481,20 +526,20 @@ export class CapsuleCanvasRenderer {
       ctx.translate(-cx, -cy);
     }
 
-    const strokeX = sx + 0.625;
-    const strokeY = sy + 0.625;
-    const strokeW = sw - 1.25;
-    const strokeH = sh - 1.25;
+    const strokeX = sx + 0.575;
+    const strokeY = sy + 0.575;
+    const strokeW = sw - 1.15;
+    const strokeH = sh - 1.15;
     ctx.strokeStyle = isOn ? "#f7f7f9" : "rgba(247, 247, 249, 0.62)";
-    ctx.lineWidth = 1.25;
+    ctx.lineWidth = 1.15;
     roundRectPath(ctx, strokeX, strokeY, strokeW, strokeH, strokeH * 0.5);
     ctx.stroke();
 
-    const kx = MARGIN_X + lerp(214.35, 228.65, knobPos);
-    const ky = MARGIN_Y + 32.25;
+    const kx = MARGIN_X + lerp(181.2, 193.4, knobPos);
+    const ky = MARGIN_Y + 27.32;
     ctx.fillStyle = isOn ? "#f7f7f9" : "rgba(247, 247, 249, 0.65)";
     ctx.beginPath();
-    ctx.arc(kx, ky, 3.75, 0, Math.PI * 2);
+    ctx.arc(kx, ky, 3.2, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -506,10 +551,10 @@ export class CapsuleCanvasRenderer {
     isOn: boolean,
     pressScale: number,
   ): void {
-    const sx = MARGIN_X + 208.5;
-    const sy = MARGIN_Y + 42.3;
-    const sw = 26.0;
-    const sh = 11.7;
+    const sx = MARGIN_X + 176.3;
+    const sy = MARGIN_Y + 35.9;
+    const sw = 22.1;
+    const sh = 9.95;
     const cx = sx + sw * 0.5;
     const cy = sy + sh * 0.5;
 
@@ -522,17 +567,17 @@ export class CapsuleCanvasRenderer {
 
     if (isOn) {
       ctx.strokeStyle = "rgba(56, 189, 248, 0.47)";
-      ctx.lineWidth = 1.3;
-      roundRectPath(ctx, sx - 0.8, sy - 0.8, sw + 1.6, sh + 1.6, 6.7);
+      ctx.lineWidth = 1.2;
+      roundRectPath(ctx, sx - 0.7, sy - 0.7, sw + 1.4, sh + 1.4, 5.7);
       ctx.stroke();
     }
 
-    const kx = MARGIN_X + lerp(214.4, 228.6, knobPos);
-    const ky = MARGIN_Y + 48.15;
+    const kx = MARGIN_X + lerp(181.25, 193.35, knobPos);
+    const ky = MARGIN_Y + 40.88;
     ctx.beginPath();
     appendRoundRectSubpath(ctx, sx, sy, sw, sh, sh * 0.5);
-    ctx.moveTo(kx + 3.65, ky);
-    ctx.arc(kx, ky, 3.65, 0, Math.PI * 2, true);
+    ctx.moveTo(kx + 3.1, ky);
+    ctx.arc(kx, ky, 3.1, 0, Math.PI * 2, true);
     ctx.fillStyle = "#f7f7f9";
     ctx.fill("evenodd");
 
@@ -544,64 +589,74 @@ export class CapsuleCanvasRenderer {
     reveal: number,
     isCollapsed: boolean,
   ): void {
-    const barW = 66.0;
-    const barH = 18.0;
-    const bx = MARGIN_X + (isCollapsed ? ORB_CENTER_X - barW * 0.5 : 176.0);
-    const by = 3.0 + (1.0 - reveal) * 3.0;
+    const barW = 60.0;
+    const barH = 16.0;
+    const bx = MARGIN_X + (isCollapsed ? ORB_CENTER_X - barW * 0.5 : 148.0);
+    const by = 2.0 + (1.0 - reveal) * 2.5;
 
     ctx.save();
     ctx.globalAlpha *= clamp(reveal, 0.0, 1.0);
-    ctx.fillStyle = "rgba(36, 18, 29, 0.82)";
+    ctx.fillStyle = "rgba(36, 18, 29, 0.84)";
     ctx.strokeStyle = "rgba(255, 255, 255, 0.451)";
     ctx.lineWidth = 1.0;
-    roundRectPath(ctx, bx, by, barW, barH, 9.0);
+    roundRectPath(ctx, bx, by, barW, barH, 8.0);
     ctx.fill();
     ctx.stroke();
 
     ctx.strokeStyle = "rgba(247, 247, 249, 0.92)";
     ctx.fillStyle = "#f7f7f9";
-    ctx.lineWidth = 1.25;
+    ctx.lineWidth = 1.15;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
-    const cy = by + 9.0;
-    const c1x = bx + 11.0;
+    const cy = by + 8.0;
+    const c1x = bx + 10.0;
     ctx.beginPath();
-    ctx.arc(c1x, cy, 3.2, 0, Math.PI * 2);
+    ctx.arc(c1x, cy, 2.8, 0, Math.PI * 2);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(c1x, cy, 1.1, 0, Math.PI * 2);
+    ctx.arc(c1x, cy, 1.0, 0, Math.PI * 2);
     ctx.fill();
 
-    const c2x = bx + 33.0;
+    const c2x = bx + 30.0;
     ctx.beginPath();
     if (isCollapsed) {
-      ctx.moveTo(c2x - 2.9, cy + 1.6);
-      ctx.lineTo(c2x, cy - 1.6);
-      ctx.lineTo(c2x + 2.9, cy + 1.6);
+      ctx.moveTo(c2x - 2.6, cy + 1.4);
+      ctx.lineTo(c2x, cy - 1.4);
+      ctx.lineTo(c2x + 2.6, cy + 1.4);
     } else {
-      ctx.moveTo(c2x - 2.9, cy - 1.6);
-      ctx.lineTo(c2x, cy + 1.6);
-      ctx.lineTo(c2x + 2.9, cy - 1.6);
+      ctx.moveTo(c2x - 2.6, cy - 1.4);
+      ctx.lineTo(c2x, cy + 1.4);
+      ctx.lineTo(c2x + 2.6, cy - 1.4);
     }
     ctx.stroke();
 
-    const c3x = bx + 55.0;
+    const c3x = bx + 50.0;
     ctx.beginPath();
-    ctx.moveTo(c3x - 2.6, cy - 2.6);
-    ctx.lineTo(c3x + 2.6, cy + 2.6);
-    ctx.moveTo(c3x + 2.6, cy - 2.6);
-    ctx.lineTo(c3x - 2.6, cy + 2.6);
+    ctx.moveTo(c3x - 2.3, cy - 2.3);
+    ctx.lineTo(c3x + 2.3, cy + 2.3);
+    ctx.moveTo(c3x + 2.3, cy - 2.3);
+    ctx.lineTo(c3x - 2.3, cy + 2.3);
     ctx.stroke();
 
     ctx.restore();
   }
 
   private updateOrbBitmapIfNeeded(eng: CapsuleMotionEngine): void {
-    let hash = eng.orbColorPhaseTurns * 97.0 + eng.desaturation * 31.0;
-    for (let k = 0; k < eng.wavePoints.length; k++) {
-      hash = hash * 1.7 + eng.wavePoints[k].v * (k + 1);
-    }
+    const isAnimatedSpecial =
+      eng.currentState !== "Idle" &&
+      eng.currentState !== "Error" &&
+      eng.currentState !== "Paused";
+    const hash =
+      eng.orbColorPhaseTurns * 97.0 +
+      eng.desaturation * 31.0 +
+      eng.stateBlend * 19.0 +
+      eng.smoothedLevel * 13.0 +
+      (isAnimatedSpecial ? eng.totalTimeSec * 7.3 : 0.0) +
+      stateId(eng.currentState) * 101.0 +
+      stateId(eng.previousState) * 211.0 +
+      this.waveHash(eng.wavePoints);
+
     if (Math.abs(hash - this.lastOrbHash) < 1e-7) return;
     this.lastOrbHash = hash;
 
@@ -611,9 +666,12 @@ export class CapsuleCanvasRenderer {
     }
 
     const phaseRad = eng.orbColorPhaseTurns * 2.0 * Math.PI;
-    const cosP = Math.cos(phaseRad);
-    const sinP = Math.sin(phaseRad);
+    const t = eng.reducedMotion || eng.gamingSwitchOn ? 0.0 : eng.totalTimeSec;
+    const level = eng.gamingSwitchOn ? 0.0 : eng.smoothedLevel;
     const desat = eng.desaturation;
+    const blend = clamp(eng.stateBlend, 0.0, 1.0);
+    const curState = eng.currentState;
+    const prevState = eng.previousState;
     const data = this.orbImageData.data;
 
     let idx = 0;
@@ -630,53 +688,19 @@ export class CapsuleCanvasRenderer {
           idx += 4;
           continue;
         }
-
-        const ru = u * cosP - v * sinP * 0.35;
-        const rv = v * cosP + u * sinP * 0.35;
-
-        const wYellow = gauss(ru, rv, -0.36, -0.46, 0.44);
-        const wOrange = gauss(ru, rv, 0.0, -0.42, 0.48);
-        const wPink = gauss(ru, rv, 0.42, -0.26, 0.44);
-        const wMag = gauss(ru, rv, 0.5, 0.04, 0.4);
-        const wTopCya = gauss(ru, rv, -0.8, -0.58, 0.36);
-        const wSum = wYellow + wOrange + wPink + wMag + wTopCya + 1e-4;
-
-        const upR =
-          (238 * wYellow + 235 * wOrange + 240 * wPink + 212 * wMag + 78 * wTopCya) / wSum;
-        const upG =
-          (204 * wYellow + 154 * wOrange + 78 * wPink + 32 * wMag + 186 * wTopCya) / wSum;
-        const upB =
-          (92 * wYellow + 88 * wOrange + 126 * wPink + 176 * wMag + 192 * wTopCya) / wSum;
-
-        const cBlue = gauss(ru, rv, -0.46, 0.2, 0.5);
-        const cGreen = gauss(ru, rv, 0.36, 0.2, 0.44);
-        const cTeal = gauss(ru, rv, 0.06, 0.8, 0.54);
-        const cCyan = gauss(ru, rv, 0.78, 0.28, 0.4);
-        const cSum = cBlue + cGreen + cTeal + cCyan + 1e-4;
-
-        const loR = (1 * cBlue + 3 * cGreen + 7 * cTeal + 82 * cCyan) / cSum;
-        const loG = (92 * cBlue + 186 * cGreen + 134 * cTeal + 185 * cCyan) / cSum;
-        const loB = (188 * cBlue + 122 * cGreen + 172 * cTeal + 188 * cCyan) / cSum;
-
+        const rad = Math.sqrt(Math.min(1.04, r2));
         const waveV = this.denseWaveV[x];
-        const dist = v - waveV;
-        const lowerMix = smoothStep(-0.095, 0.095, dist);
-        const trough =
-          Math.exp(-(dist * dist) / (2.0 * 0.11 * 0.11)) *
-          Math.exp(-((u - 0.02) * (u - 0.02)) / (2.0 * 0.34 * 0.34));
 
-        let r = lerp(upR, loR, lowerMix);
-        let g = lerp(upG, loG, lowerMix);
-        let b = lerp(upB, loB, lowerMix);
-
-        r = lerp(r, 96.0, trough * 0.74);
-        g = lerp(g, 4.0, trough * 0.74);
-        b = lerp(b, 153.0, trough * 0.74);
-
-        const rim = smoothStep(0.66, 1.0, Math.sqrt(Math.min(1.0, r2)));
-        r = lerp(r, 62.0, rim * 0.22);
-        g = lerp(g, 165.0, rim * 0.22);
-        b = lerp(b, 185.0, rim * 0.22);
+        const [cr, cg, cb] = sampleOrbStateColor(curState, u, v, rad, t, level, waveV, phaseRad);
+        let r = cr;
+        let g = cg;
+        let b = cb;
+        if (blend < 0.999 && prevState !== curState) {
+          const [pr, pg, pb] = sampleOrbStateColor(prevState, u, v, rad, t, level, waveV, phaseRad);
+          r = lerp(pr, cr, blend);
+          g = lerp(pg, cg, blend);
+          b = lerp(pb, cb, blend);
+        }
 
         if (desat > 0.001) {
           const lum = 0.299 * r + 0.587 * g + 0.114 * b;
@@ -694,6 +718,14 @@ export class CapsuleCanvasRenderer {
     }
 
     this.orbCtx.putImageData(this.orbImageData, 0, 0);
+  }
+
+  private waveHash(pts: readonly WavePoint[]): number {
+    let h = 0.0;
+    for (let k = 0; k < pts.length; k++) {
+      h = h * 1.7 + pts[k].v * (k + 1);
+    }
+    return h;
   }
 
   private static createChromeBezelCanvas(): HTMLCanvasElement {
@@ -734,6 +766,65 @@ export class CapsuleCanvasRenderer {
         const r = m < 0.65 ? lerp(28, 152, m / 0.65) : lerp(152, 220, (m - 0.65) / 0.35);
         const g = m < 0.65 ? lerp(26, 140, m / 0.65) : lerp(140, 212, (m - 0.65) / 0.35);
         const b = m < 0.65 ? lerp(29, 146, m / 0.65) : lerp(146, 216, (m - 0.65) / 0.35);
+
+        const idx = (y * RING_TEX_SIZE + x) * 4;
+        data[idx] = clamp(r, 0, 255);
+        data[idx + 1] = clamp(g, 0, 255);
+        data[idx + 2] = clamp(b, 0, 255);
+        data[idx + 3] = clamp(255.0 * alpha, 0, 255);
+      }
+    }
+
+    ctx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  /**
+   * Dark-bronze precision housing inspired by assets/ExecutingColor.jpg:
+   * etched metallic arcs + glowing solar-orange tick seams around the orb.
+   */
+  private static createExecutingBronzeRingCanvas(): HTMLCanvasElement {
+    const c = document.createElement("canvas");
+    c.width = RING_TEX_SIZE;
+    c.height = RING_TEX_SIZE;
+    const ctx = c.getContext("2d")!;
+    const img = ctx.createImageData(RING_TEX_SIZE, RING_TEX_SIZE);
+    const data = img.data;
+
+    const half = RING_TEX_SIZE * 0.5;
+    const outerR = half - 0.5;
+    const innerR = outerR * (ORB_SPHERE_RADIUS / (ORB_RING_RADIUS + 0.8)) - 0.5;
+
+    for (let y = 0; y < RING_TEX_SIZE; y++) {
+      const dy = y + 0.5 - half;
+      for (let x = 0; x < RING_TEX_SIZE; x++) {
+        const dx = x + 0.5 - half;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist > outerR + 0.8 || dist < innerR - 0.8) continue;
+
+        const aOuter = smoothStep(outerR + 0.7, outerR - 0.5, dist);
+        const aInner = smoothStep(innerR - 0.7, innerR + 0.5, dist);
+        const alpha = aOuter * aInner;
+
+        const theta = Math.atan2(dy, dx);
+        const rp = clamp((dist - innerR) / Math.max(1.0, outerR - innerR), 0.0, 1.0);
+
+        // 4 primary machined gaps + 12 subtle radial tick marks
+        const seg4 = Math.abs(Math.sin(2.0 * theta));
+        const notch = seg4 < 0.14 ? 1.0 : 0.0;
+        const tick = Math.pow(Math.max(0.0, Math.cos(12.0 * theta)), 28.0);
+        const innerGlow = smoothStep(0.32, 0.0, rp);
+        const outerEdge = smoothStep(0.78, 0.96, rp) * (1.0 - notch * 0.7);
+        const bevel = 0.55 + 0.45 * Math.cos(4.0 * theta - 0.35);
+
+        let r = lerp(34, 88, bevel);
+        let g = lerp(16, 40, bevel);
+        let b = lerp(8, 16, bevel);
+
+        const glow = clamp(innerGlow * 0.95 + tick * 0.55 + outerEdge * 0.45 + notch * rp * 0.6, 0, 1);
+        r = lerp(r, 255, glow);
+        g = lerp(g, 146, glow * 0.92);
+        b = lerp(b, 26, glow * 0.75);
 
         const idx = (y * RING_TEX_SIZE + x) * 4;
         data[idx] = clamp(r, 0, 255);
@@ -824,7 +915,7 @@ export class CapsuleCanvasRenderer {
       ctx.fillStyle = "#9d174d";
       ctx.fillRect(x + halfW, y, halfW, h);
 
-      const cell = 22.0;
+      const cell = 18.0;
       const cols = Math.ceil(w / cell);
       const rows = Math.ceil(h / cell);
       for (let r = 0; r < rows; r++) {
@@ -838,8 +929,8 @@ export class CapsuleCanvasRenderer {
       }
 
       ctx.strokeStyle = "#f8fafc";
-      ctx.lineWidth = 2.2;
-      for (let sx = -h; sx < w + h; sx += 44.0) {
+      ctx.lineWidth = 2.0;
+      for (let sx = -h; sx < w + h; sx += 36.0) {
         ctx.beginPath();
         ctx.moveTo(x + sx, y);
         ctx.lineTo(x + sx + h, y + h);
@@ -849,6 +940,276 @@ export class CapsuleCanvasRenderer {
 
     ctx.restore();
   }
+}
+
+function stateId(st: CapsuleVisualState): number {
+  switch (st) {
+    case "Idle": return 0;
+    case "Listening": return 1;
+    case "Thinking": return 2;
+    case "Speaking": return 3;
+    case "Executing": return 4;
+    case "Error": return 5;
+    case "Paused": return 6;
+  }
+}
+
+/**
+ * Analytic per-pixel orb shaders recreating the exact owner-provided reference images:
+ * Mirrored 1:1 in CapsuleCanvasElement.cs!
+ */
+function sampleOrbStateColor(
+  state: CapsuleVisualState,
+  u: number,
+  v: number,
+  rad: number,
+  t: number,
+  level: number,
+  waveV: number,
+  phaseRad: number,
+): [number, number, number] {
+  if (state === "Listening") {
+    // assets/ListningColor.jpg: deep hollow obsidian-black center + vivid cyan/cobalt rim crescents + fine glass seams
+    const pulse = 0.88 + 0.24 * level + 0.08 * Math.sin(t * 2.2);
+    const angle = Math.atan2(v, u);
+    const hollow = smoothStep(0.32, 0.92, rad);
+    const rim = smoothStep(0.60, 1.0, rad);
+    const edgeGlow = Math.pow(smoothStep(0.56, 0.99, rad), 2.0);
+
+    // Pure deep obsidian-black hollow interior
+    let r = 1.0;
+    let g = 3.0;
+    let b = 8.0;
+
+    // Electric royal-blue refraction crescents hugging outer shell (NOT filling center!)
+    const blueSweep1 = gauss(u, v, -0.46 + 0.05 * Math.sin(t * 1.4), -0.58, 0.36) * hollow;
+    const blueSweep2 = gauss(u, v, 0.56, 0.06 + 0.05 * Math.cos(t * 1.2), 0.38) * hollow;
+    const blueBottom = gauss(u, v, 0.34, 0.78, 0.38) * hollow;
+    const blueMix = clamp((blueSweep1 * 0.9 + blueSweep2 * 0.95 + blueBottom * 1.05) * pulse, 0, 1);
+    r = lerp(r, 2.0, blueMix * 0.45);
+    g = lerp(g, 36.0, blueMix * 0.85);
+    b = lerp(b, 218.0, blueMix);
+
+    // Bright cyan crescent arcs on upper-left & lower-right perimeter
+    const cyanLobe1 = Math.pow(Math.max(0.0, Math.cos(angle + 2.35 - 0.14 * Math.sin(t * 1.3))), 2.2);
+    const cyanLobe2 = Math.pow(Math.max(0.0, Math.cos(angle - 0.85 + 0.14 * Math.cos(t * 1.1))), 2.0);
+    const cyanArc = clamp((cyanLobe1 * 1.05 + cyanLobe2 * 1.15) * edgeGlow * pulse, 0, 1);
+    r = lerp(r, 12.0, cyanArc * 0.65);
+    g = lerp(g, 238.0, cyanArc);
+    b = lerp(b, 255.0, cyanArc);
+
+    // Subtle emerald-teal refraction tint along left lower edge
+    const tealLeft = gauss(u, v, -0.82, 0.28, 0.32) * rim;
+    r = lerp(r, 12.0, tealLeft * 0.5);
+    g = lerp(g, 212.0, tealLeft * 0.82);
+    b = lerp(b, 178.0, tealLeft * 0.70);
+
+    // Razor-thin sweeping glass refraction arc (subtle, not thick crossing stripes)
+    const arc1 = Math.exp(-Math.pow((v - (-0.48 + 0.78 * u * u + 0.03 * Math.sin(t * 1.5))) / 0.018, 2.0));
+    const arc2 = Math.exp(-Math.pow((u - (0.44 - 0.76 * v * v - 0.03 * Math.cos(t * 1.2))) / 0.018, 2.0));
+    const seam = clamp((arc1 * 0.42 + arc2 * 0.36) * smoothStep(0.95, 0.60, rad) * hollow * pulse, 0, 1);
+    r = lerp(r, 90.0, seam * 0.55);
+    g = lerp(g, 232.0, seam * 0.78);
+    b = lerp(b, 255.0, seam * 0.90);
+
+    // Crisp bright cyan-white specular glints on top & right rim
+    const spec1 = gauss(u, v, -0.18, -0.86, 0.16) * rim;
+    const spec2 = gauss(u, v, 0.84, -0.06, 0.16) * rim;
+    const spec = clamp((spec1 * 1.2 + spec2 * 1.05) * pulse, 0, 1);
+    r = lerp(r, 238.0, spec * 0.92);
+    g = lerp(g, 255.0, spec);
+    b = lerp(b, 255.0, spec);
+
+    return [r, g, b];
+  }
+
+  if (state === "Thinking") {
+    // assets/ThinkingColor.jpg: luminous violet plasma nebula + bright white center focal core + crisp violet rim
+    const rot = t * 0.48;
+    const ru = u * Math.cos(rot) - v * Math.sin(rot);
+    const rv = u * Math.sin(rot) + v * Math.cos(rot);
+    const pulse = 0.90 + 0.14 * Math.sin(t * 2.1);
+
+    // Deep royal-indigo background
+    let r = lerp(42.0, 22.0, rad);
+    let g = lerp(4.0, 0.0, rad);
+    let b = lerp(128.0, 68.0, rad);
+
+    // Multi-frequency swirling amethyst filaments (ridge noise)
+    const w1 = Math.sin(ru * 5.2 + Math.sin(rv * 3.8 + t * 0.9) * 1.4);
+    const w2 = Math.cos(rv * 6.0 - Math.sin(ru * 4.5 - t * 0.7) * 1.3);
+    const w3 = Math.sin((ru + rv) * 7.2 + t * 1.1);
+    const f1 = Math.pow(1.0 - Math.abs(w1), 3.6);
+    const f2 = Math.pow(1.0 - Math.abs(w2), 3.8);
+    const f3 = Math.pow(1.0 - Math.abs(w3), 4.2);
+    const filaments = clamp((f1 * 0.52 + f2 * 0.48 + f3 * 0.34) * (1.0 - 0.18 * rad), 0, 1);
+
+    r = lerp(r, 152.0, filaments);
+    g = lerp(g, 42.0, filaments);
+    b = lerp(b, 255.0, filaments);
+
+    // Broad glowing violet cloud mid-body
+    const cloud = Math.exp(-(rad * rad) / (2.0 * 0.55 * 0.55)) * pulse;
+    r = lerp(r, 108.0, cloud * 0.55);
+    g = lerp(g, 18.0, cloud * 0.55);
+    b = lerp(b, 226.0, cloud * 0.65);
+
+    // Bright incandescent white-lavender focal core at center
+    const coreHalo = Math.exp(-(rad * rad) / (2.0 * 0.24 * 0.24)) * pulse;
+    const coreDot = Math.exp(-(rad * rad) / (2.0 * 0.095 * 0.095)) * pulse;
+    r = lerp(r, 214.0, clamp(coreHalo * 0.75, 0, 1));
+    g = lerp(g, 150.0, clamp(coreHalo * 0.65, 0, 1));
+    b = lerp(b, 255.0, clamp(coreHalo * 0.9, 0, 1));
+    r = lerp(r, 255.0, clamp(coreDot * 1.05, 0, 1));
+    g = lerp(g, 245.0, clamp(coreDot * 1.0, 0, 1));
+    b = lerp(b, 255.0, clamp(coreDot * 1.05, 0, 1));
+
+    // Crisp luminous violet-white rim outline
+    const rimLine = Math.exp(-Math.pow((rad - 0.94) / 0.055, 2.0));
+    r = lerp(r, 208.0, rimLine * 0.85);
+    g = lerp(g, 136.0, rimLine * 0.75);
+    b = lerp(b, 255.0, rimLine * 0.95);
+
+    return [r, g, b];
+  }
+
+  if (state === "Speaking") {
+    // assets/SpeakingColor.jpg: deep dark-navy center + silky lime/emerald/cyan/blue perimeter wave ribbons
+    const energy = 0.84 + 0.40 * level;
+    const phase = t * 1.9;
+    const meshU = u * 0.82 + v * 0.57;
+    const meshV = -u * 0.57 + v * 0.82;
+    const mesh = 0.91 + 0.09 * (Math.sin(meshU * 62.0) * Math.sin(meshV * 62.0));
+
+    // Deep dark navy-black interior
+    let r = 1.0;
+    let g = 6.0;
+    let b = 12.0;
+
+    // Subtle deep navy-blue inner sweep (stays dark in center!)
+    const blueCore = gauss(u, v, 0.05 + 0.06 * Math.sin(phase), 0.16, 0.44);
+    r = lerp(r, 4.0, blueCore * 0.35);
+    g = lerp(g, 34.0, blueCore * 0.50);
+    b = lerp(b, 102.0, blueCore * 0.62);
+
+    // Silky glowing wave ribbons hugging outer shell
+    const hollow = smoothStep(0.38, 0.98, rad);
+    const rim = smoothStep(0.54, 0.99, rad);
+    const waveBand1 = Math.exp(-Math.pow((v - (0.36 * Math.sin(u * 2.8 + phase) + 0.46)) / 0.16, 2.0)) * hollow;
+    const waveBand2 = Math.exp(-Math.pow((v - (-0.34 * Math.cos(u * 2.6 - phase * 0.85) - 0.48)) / 0.16, 2.0)) * hollow;
+
+    const cyanWeight = clamp((gauss(u, v, -0.78, 0.38, 0.44) + gauss(u, v, 0.82, -0.10, 0.40) + waveBand1 * 0.35) * energy, 0, 1);
+    const limeWeight = clamp((gauss(u, v, -0.62, -0.64, 0.40) + gauss(u, v, 0.62, 0.64, 0.42) + waveBand2 * 0.35) * energy, 0, 1);
+    const emWeight = clamp((gauss(u, v, -0.10, 0.72, 0.38) + gauss(u, v, 0.16, -0.72, 0.36)) * energy * 0.85, 0, 1);
+
+    const ribbonMask = clamp((rim * 0.95 + waveBand1 * 0.55 + waveBand2 * 0.50) * mesh, 0, 1);
+
+    r = lerp(r, 0.0, cyanWeight * ribbonMask * 0.8);
+    g = lerp(g, 206.0, cyanWeight * ribbonMask * 0.92);
+    b = lerp(b, 255.0, cyanWeight * ribbonMask);
+
+    r = lerp(r, 24.0, emWeight * ribbonMask * 0.6);
+    g = lerp(g, 212.0, emWeight * ribbonMask * 0.88);
+    b = lerp(b, 140.0, emWeight * ribbonMask * 0.78);
+
+    r = lerp(r, 158.0, limeWeight * ribbonMask * 0.94);
+    g = lerp(g, 255.0, limeWeight * ribbonMask);
+    b = lerp(b, 56.0, limeWeight * ribbonMask * 0.55);
+
+    const rimEdge = Math.exp(-Math.pow((rad - 0.94) / 0.052, 2.0)) * energy;
+    const rimHue = smoothStep(-0.2, 0.6, u * v);
+    r = lerp(r, lerp(16.0, 174.0, rimHue), clamp(rimEdge * 0.82, 0, 1));
+    g = lerp(g, lerp(222.0, 255.0, rimHue), clamp(rimEdge * 0.88, 0, 1));
+    b = lerp(b, lerp(255.0, 82.0, rimHue), clamp(rimEdge * 0.82, 0, 1));
+
+    return [r, g, b];
+  }
+
+  if (state === "Executing") {
+    // assets/ExecutingColor.jpg: molten solar-amber plasma convection core + glowing gold-white filaments
+    const driftY = t * 0.55;
+    const swirlX = u * 1.1 + Math.sin(v * 3.6 - driftY) * 0.22;
+    const swirlY = v * 1.1 - Math.cos(u * 3.4 + driftY * 0.8) * 0.22;
+    const pulse = 0.92 + 0.12 * Math.sin(t * 2.4);
+
+    // Deep molten ember-orange base
+    let r = lerp(255.0, 186.0, Math.pow(rad, 1.4));
+    let g = lerp(152.0, 66.0, Math.pow(rad, 1.25));
+    let b = lerp(18.0, 4.0, Math.pow(rad, 1.1));
+
+    // Organic molten solar convection cells / filaments
+    const w1 = Math.sin(swirlX * 5.8 + Math.cos(swirlY * 4.9 - driftY) * 1.5);
+    const w2 = Math.cos(swirlY * 6.4 - Math.sin(swirlX * 5.1 + driftY * 0.7) * 1.4);
+    const ridge1 = Math.pow(1.0 - Math.abs(w1), 3.0);
+    const ridge2 = Math.pow(1.0 - Math.abs(w2), 3.2);
+    const hot = clamp((ridge1 * 0.58 + ridge2 * 0.54) * pulse, 0, 1);
+
+    // Dark ember pockets contrast against bright solar veins
+    const pocket = clamp(Math.max(0.0, -w1 * w2) * 0.45, 0, 0.42);
+    r = lerp(r, 148.0, pocket);
+    g = lerp(g, 42.0, pocket);
+    b = lerp(b, 4.0, pocket);
+
+    r = lerp(r, 255.0, hot);
+    g = lerp(g, 232.0, hot * 0.92);
+    b = lerp(b, 118.0, hot * 0.80);
+
+    // Superheated inner edge glow matching ExecutingColor.jpg sun limb
+    const limb = Math.exp(-Math.pow((rad - 0.93) / 0.06, 2.0));
+    r = lerp(r, 255.0, limb * 0.88);
+    g = lerp(g, 198.0, limb * 0.72);
+    b = lerp(b, 62.0, limb * 0.45);
+
+    return [r, g, b];
+  }
+
+  // Idle (and Error/Paused desaturated base): exact original UI.webp multicolor liquid-wave orb
+  const cosP = Math.cos(phaseRad);
+  const sinP = Math.sin(phaseRad);
+  const ru = u * cosP - v * sinP * 0.35;
+  const rv = v * cosP + u * sinP * 0.35;
+
+  const wYellow = gauss(ru, rv, -0.36, -0.46, 0.44);
+  const wOrange = gauss(ru, rv, 0.0, -0.42, 0.48);
+  const wPink = gauss(ru, rv, 0.42, -0.26, 0.44);
+  const wMag = gauss(ru, rv, 0.5, 0.04, 0.4);
+  const wTopCya = gauss(ru, rv, -0.8, -0.58, 0.36);
+  const wSum = wYellow + wOrange + wPink + wMag + wTopCya + 1e-4;
+
+  const upR = (238 * wYellow + 235 * wOrange + 240 * wPink + 212 * wMag + 78 * wTopCya) / wSum;
+  const upG = (204 * wYellow + 154 * wOrange + 78 * wPink + 32 * wMag + 186 * wTopCya) / wSum;
+  const upB = (92 * wYellow + 88 * wOrange + 126 * wPink + 176 * wMag + 192 * wTopCya) / wSum;
+
+  const cBlue = gauss(ru, rv, -0.46, 0.2, 0.5);
+  const cGreen = gauss(ru, rv, 0.36, 0.2, 0.44);
+  const cTeal = gauss(ru, rv, 0.06, 0.8, 0.54);
+  const cCyan = gauss(ru, rv, 0.78, 0.28, 0.4);
+  const cSum = cBlue + cGreen + cTeal + cCyan + 1e-4;
+
+  const loR = (1 * cBlue + 3 * cGreen + 7 * cTeal + 82 * cCyan) / cSum;
+  const loG = (92 * cBlue + 186 * cGreen + 134 * cTeal + 185 * cCyan) / cSum;
+  const loB = (188 * cBlue + 122 * cGreen + 172 * cTeal + 188 * cCyan) / cSum;
+
+  const dist = v - waveV;
+  const lowerMix = smoothStep(-0.095, 0.095, dist);
+  const trough =
+    Math.exp(-(dist * dist) / (2.0 * 0.11 * 0.11)) *
+    Math.exp(-((u - 0.02) * (u - 0.02)) / (2.0 * 0.34 * 0.34));
+
+  let r = lerp(upR, loR, lowerMix);
+  let g = lerp(upG, loG, lowerMix);
+  let b = lerp(upB, loB, lowerMix);
+
+  r = lerp(r, 96.0, trough * 0.74);
+  g = lerp(g, 4.0, trough * 0.74);
+  b = lerp(b, 153.0, trough * 0.74);
+
+  const rim = smoothStep(0.66, 1.0, Math.min(1.0, rad));
+  r = lerp(r, 62.0, rim * 0.22);
+  g = lerp(g, 165.0, rim * 0.22);
+  b = lerp(b, 185.0, rim * 0.22);
+
+  return [r, g, b];
 }
 
 function roundRectPath(

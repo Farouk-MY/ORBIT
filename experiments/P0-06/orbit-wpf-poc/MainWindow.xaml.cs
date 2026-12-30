@@ -252,10 +252,10 @@ public partial class MainWindow : Window
         MicSwitchBtn.Visibility = nonOrbVis;
         GamingSwitchBtn.Visibility = nonOrbVis;
 
-        double secLeftBase = collapsed ? (CapsuleCanvasElement.MarginX + CapsuleCanvasElement.OrbCenterX - 33.0) : 196.0;
+        double secLeftBase = collapsed ? (CapsuleCanvasElement.MarginX + CapsuleCanvasElement.OrbCenterX - 30.0) : 168.0;
         Canvas.SetLeft(SettingsBtn, secLeftBase);
-        Canvas.SetLeft(CollapseBtn, secLeftBase + 22.0);
-        Canvas.SetLeft(HideBtn, secLeftBase + 44.0);
+        Canvas.SetLeft(CollapseBtn, secLeftBase + 20.0);
+        Canvas.SetLeft(HideBtn, secLeftBase + 40.0);
     }
 
     private void ApplyBenchState(string stateName)
@@ -284,6 +284,9 @@ public partial class MainWindow : Window
                 break;
             case "speaking":
                 _engine.SetState(CapsuleVisualState.Speaking, instant: true);
+                break;
+            case "executing":
+                _engine.SetState(CapsuleVisualState.Executing, instant: true);
                 break;
             case "gaming":
                 if (!_engine.GamingSwitchOn) _engine.ToggleGamingSwitch();
@@ -390,14 +393,15 @@ public partial class MainWindow : Window
 
     private void AdvanceDemoClock(double dtSec)
     {
-        // Section 9.6: Idle 3 s -> Wake + Listening 6 s -> Thinking 2 s -> Speaking 8 s -> loop (total 19 s)
-        _demoClockSec = (_demoClockSec + dtSec) % 19.0;
+        // Demo loop showcasing Idle + all 4 owner-provided reference orb states (18.5 s total)
+        _demoClockSec = (_demoClockSec + dtSec) % 18.5;
         int stage = _demoClockSec switch
         {
-            < 3.0 => 0,
-            < 9.0 => 1,
-            < 11.0 => 2,
-            _ => 3
+            < 2.5 => 0,
+            < 7.0 => 1,
+            < 10.0 => 2,
+            < 13.5 => 3,
+            _ => 4
         };
 
         if (stage != _demoStage)
@@ -408,7 +412,8 @@ public partial class MainWindow : Window
                 case 0: _engine.SetState(CapsuleVisualState.Idle); break;
                 case 1: _engine.SetState(CapsuleVisualState.Listening); break;
                 case 2: _engine.SetState(CapsuleVisualState.Thinking); break;
-                case 3: _engine.SetState(CapsuleVisualState.Speaking); break;
+                case 3: _engine.SetState(CapsuleVisualState.Executing); break;
+                case 4: _engine.SetState(CapsuleVisualState.Speaking); break;
             }
         }
     }
@@ -433,6 +438,7 @@ public partial class MainWindow : Window
             (CapsuleVisualState.Thinking, 0.6),
             (CapsuleVisualState.Speaking, 1.5),
             (CapsuleVisualState.Speaking, 4.0),
+            (CapsuleVisualState.Executing, 1.0),
             (CapsuleVisualState.Error, 0.4)
         ];
 
@@ -685,25 +691,31 @@ public partial class MainWindow : Window
         await RenderAndSaveAsync("06_thinking.png", BackdropKind.Aurora, () =>
         {
             _engine.SetState(CapsuleVisualState.Thinking, instant: true);
-            for (int i = 0; i < 36; i++) _engine.Step(1.0 / 60.0); // t = 0.60 s pulse + ring orbit
+            for (int i = 0; i < 42; i++) _engine.Step(1.0 / 60.0);
         });
         await RenderAndSaveAsync("07_speaking.png", BackdropKind.Aurora, () =>
         {
             _engine.SetState(CapsuleVisualState.Speaking, instant: true);
-            for (int i = 0; i < 90; i++) _engine.Step(1.0 / 60.0); // t = 1.50 s active reply wave
+            for (int i = 0; i < 90; i++) _engine.Step(1.0 / 60.0);
         });
-        await RenderAndSaveAsync("08_error_paused.png", BackdropKind.Aurora, () =>
+        await RenderAndSaveAsync("08_executing.png", BackdropKind.Aurora, () =>
+        {
+            _engine.SetState(CapsuleVisualState.Executing, instant: true);
+            for (int i = 0; i < 60; i++) _engine.Step(1.0 / 60.0);
+        });
+        await RenderAndSaveAsync("09_error_paused.png", BackdropKind.Aurora, () =>
         {
             _engine.SetState(CapsuleVisualState.Paused, instant: true);
             _engine.Step(0.05);
         });
-        await RenderAndSaveAsync("09_transparency_checker.png", BackdropKind.Checker, () => { });
+        await RenderAndSaveAsync("10_transparency_checker.png", BackdropKind.Checker, () => { });
 
-        // 2. Fixed-timestamp motion frame strips (4 frames each for Listening, Thinking, Speaking)
+        // 2. Fixed-timestamp motion frame strips (4 frames each for Listening, Thinking, Executing, Speaking)
         (string prefix, CapsuleVisualState st, int[] stepsAt60Hz)[] strips =
         [
             ("strip_listening", CapsuleVisualState.Listening, [30, 54, 75, 102]),
-            ("strip_thinking",  CapsuleVisualState.Thinking,  [12, 24, 36, 48]),
+            ("strip_thinking",  CapsuleVisualState.Thinking,  [18, 36, 54, 72]),
+            ("strip_executing", CapsuleVisualState.Executing, [20, 45, 70, 95]),
             ("strip_speaking",  CapsuleVisualState.Speaking,  [36, 66, 90, 120])
         ];
 
@@ -763,8 +775,8 @@ public partial class MainWindow : Window
 
             if (drawFocusRing)
             {
-                var focusPen = new Pen(new SolidColorBrush(Color.FromRgb(0x7D, 0xD3, 0xFC)), 2.0);
-                dc.DrawRoundedRectangle(null, focusPen, new Rect(37.0, 45.0, 40.0, 40.0), 10.0, 10.0);
+                var focusPen = new Pen(new SolidColorBrush(Color.FromRgb(0x7D, 0xD3, 0xFC)), 1.8);
+                dc.DrawRoundedRectangle(null, focusPen, new Rect(34.3, 37.8, 34.0, 34.0), 9.0, 9.0);
             }
             dc.Pop();
         }
@@ -807,7 +819,7 @@ public partial class MainWindow : Window
             rtbExact.Render(dvExact);
             var encExact = new PngBitmapEncoder();
             encExact.Frames.Add(BitmapFrame.Create(rtbExact));
-            using FileStream fsExact = File.Create(Path.Combine(Path.GetDirectoryName(outPath)!, "01_idle_rest_exact260x80.png"));
+            using FileStream fsExact = File.Create(Path.Combine(Path.GetDirectoryName(outPath)!, "01_idle_rest_exact220x68.png"));
             encExact.Save(fsExact);
         }
     }
@@ -1058,6 +1070,15 @@ public partial class MainWindow : Window
                 StopDemoAndReplyTimers();
                 bool paused = (Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift;
                 _engine.SetState(paused ? CapsuleVisualState.Paused : CapsuleVisualState.Error);
+                EnsureRenderLoopState();
+                e.Handled = true;
+                break;
+
+            case Key.D6:
+            case Key.NumPad6:
+            case Key.E:
+                StopDemoAndReplyTimers();
+                _engine.SetState(CapsuleVisualState.Executing);
                 EnsureRenderLoopState();
                 e.Handled = true;
                 break;

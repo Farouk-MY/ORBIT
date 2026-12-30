@@ -5,24 +5,27 @@ using System.Windows.Media.Imaging;
 namespace Orbit.P006.Wpf;
 
 /// <summary>
-/// High-performance vector + analytic liquid-orb renderer for the ORBIT capsule.
-/// - Static brushes, pens, noise texture, and chrome bezel bitmap are pre-computed and frozen once.
-/// - Zero DropShadowEffect or BlurEffect usage.
-/// - Draws inside the 420 x 170 window coordinate space with capsule top-left at (30, 30).
+/// High-performance vector + analytic liquid/energy-orb renderer for the final compact 220x68 ORBIT capsule.
+/// Mirrors capsuleCanvasRenderer.ts 1:1 across all states:
+/// - Idle: original UI.webp multicolor liquid-wave orb
+/// - Listening: assets/ListningColor.jpg (obsidian glass bubble + cyan/cobalt arcs)
+/// - Thinking: assets/ThinkingColor.jpg (violet plasma nebula + white focal center core)
+/// - Speaking: assets/SpeakingColor.jpg (dark navy mesh-ribbon sphere: lime, emerald, cyan, royal blue)
+/// - Executing: assets/ExecutingColor.jpg (molten solar-amber core + rotating dark-bronze precision ring)
 /// </summary>
 public sealed class CapsuleCanvasElement : FrameworkElement
 {
-    public const double WindowW = 300.0;
-    public const double WindowH = 120.0;
+    public const double WindowW = 260.0;
+    public const double WindowH = 100.0;
     public const double MarginX = 20.0;
-    public const double MarginY = 24.0;
-    public const double CapsuleW = 260.0;
-    public const double CapsuleH = 80.0;
-    public const double OrbCenterX = 98.9;
-    public const double OrbCenterY = 40.2;
-    public const double OrbRingRadius = 22.55;
-    public const double OrbSphereRadius = 20.70;
-    private const double HouseScaleRef = 80.0 / 110.0;
+    public const double MarginY = 20.0;
+    public const double CapsuleW = 220.0;
+    public const double CapsuleH = 68.0;
+    public const double OrbCenterX = 83.7;
+    public const double OrbCenterY = 34.2;
+    public const double OrbRingRadius = 19.15;
+    public const double OrbSphereRadius = 17.60;
+    private const double HouseScaleRef = 68.0 / 110.0;
 
     private const int OrbTexSize = 128;
     private const int RingTexSize = 256;
@@ -36,22 +39,24 @@ public sealed class CapsuleCanvasElement : FrameworkElement
     private static readonly Brush CoreRightGlowBrush = CreateCoreRightGlowBrush();
     private static readonly Pen CoreInnerRimPen = CreateFrozenPen(Color.FromArgb(65, 0, 0, 0), 1.0);
     private static readonly BitmapSource ChromeBezelBitmap = CreateChromeBezelBitmap();
-    private static readonly Brush OrbGlossBrush = CreateOrbGlossBrush();
-    private static readonly Pen OrbRimShadePen = CreateFrozenPen(Color.FromArgb(55, 8, 18, 32), 1.0);
+    private static readonly BitmapSource ExecutingRingBitmap = CreateExecutingBronzeRingBitmap();
+    private static readonly Brush OrbGlossBrushFull = CreateOrbGlossBrush(56);
+    private static readonly Brush OrbGlossBrushLight = CreateOrbGlossBrush(26);
+    private static readonly Pen OrbRimShadePen = CreateFrozenPen(Color.FromArgb(56, 8, 18, 32), 0.9);
     private static readonly Brush GlyphWhiteBrush = CreateFrozenSolid(Color.FromRgb(247, 247, 249));
+    private static readonly Brush GlyphWarmWhiteBrush = CreateFrozenSolid(Color.FromRgb(255, 233, 199));
     private static readonly Brush GlyphDimBrush = CreateFrozenSolid(Color.FromArgb(165, 247, 247, 249));
-    private static readonly Pen UpperSwitchOnPen = CreateFrozenPen(Color.FromRgb(247, 247, 249), 1.25);
-    private static readonly Pen UpperSwitchOffPen = CreateFrozenPen(Color.FromArgb(158, 247, 247, 249), 1.25);
-    private static readonly Brush SecondaryPillBrush = CreateFrozenSolid(Color.FromArgb(209, 36, 18, 29));
+    private static readonly Pen UpperSwitchOnPen = CreateFrozenPen(Color.FromRgb(247, 247, 249), 1.15);
+    private static readonly Pen UpperSwitchOffPen = CreateFrozenPen(Color.FromArgb(158, 247, 247, 249), 1.15);
+    private static readonly Brush SecondaryPillBrush = CreateFrozenSolid(Color.FromArgb(214, 36, 18, 29));
     private static readonly Pen SecondaryPillPen = CreateFrozenPen(Color.FromArgb(115, 255, 255, 255), 1.0);
-    private static readonly Pen SecondaryIconPen = CreateFrozenRoundPen(Color.FromArgb(235, 247, 247, 249), 1.25);
+    private static readonly Pen SecondaryIconPen = CreateFrozenRoundPen(Color.FromArgb(235, 247, 247, 249), 1.15);
     private static readonly Brush[] ShadowLayerBrushes = CreateShadowLayerBrushes();
 
     private readonly WriteableBitmap _orbBitmap = new(OrbTexSize, OrbTexSize, 96, 96, PixelFormats.Bgra32, null);
     private readonly byte[] _orbPixels = new byte[OrbTexSize * OrbTexSize * 4];
     private readonly double[] _denseWaveV = new double[OrbTexSize];
 
-    // Cache key to avoid recomputing the 128x128 orb texture when static
     private double _lastOrbHash = double.NaN;
 
     public CapsuleMotionEngine? Engine { get; set; }
@@ -74,7 +79,6 @@ public sealed class CapsuleCanvasElement : FrameworkElement
             return;
         }
 
-        // Apply show/hide opacity, vertical slide, scale, and error horizontal shake around capsule center
         double centerX = MarginX + CapsuleW * 0.5;
         double centerY = MarginY + CapsuleH * 0.5;
         int pushedTransforms = 0;
@@ -100,11 +104,10 @@ public sealed class CapsuleCanvasElement : FrameworkElement
         double m = Math.Clamp(eng.CollapseMorph, 0.0, 1.0);
         double contentAlpha = Math.Clamp(1.0 - m * 1.45, 0.0, 1.0);
 
-        // Morph outer capsule from (0, 0, 260, 80, R=40) -> collapsed orb pod centered at (98.9, 40.2, 56x56, R=28)
-        double capX = MarginX + Lerp(0.0, OrbCenterX - 28.0, m);
-        double capY = MarginY + Lerp(0.0, OrbCenterY - 28.0, m);
-        double capW = Lerp(CapsuleW, 56.0, m);
-        double capH = Lerp(CapsuleH, 56.0, m);
+        double capX = MarginX + Lerp(0.0, OrbCenterX - 24.0, m);
+        double capY = MarginY + Lerp(0.0, OrbCenterY - 24.0, m);
+        double capW = Lerp(CapsuleW, 48.0, m);
+        double capH = Lerp(CapsuleH, 48.0, m);
         double capR = capH * 0.5;
         var capRect = new Rect(capX, capY, capW, capH);
         var capGeom = new RectangleGeometry(capRect, capR, capR);
@@ -112,8 +115,8 @@ public sealed class CapsuleCanvasElement : FrameworkElement
         // 1. Soft multi-layer ambient shadow (zero BlurEffect)
         for (int s = 0; s < ShadowLayerBrushes.Length; s++)
         {
-            double pad = (s + 1) * 1.75;
-            double yOff = (s + 1) * 0.85;
+            double pad = (s + 1) * 1.5;
+            double yOff = (s + 1) * 0.72;
             var sRect = new Rect(capX - pad, capY - pad * 0.55 + yOff, capW + pad * 2.0, capH + pad * 1.55);
             dc.DrawRoundedRectangle(ShadowLayerBrushes[s], null, sRect, capR + pad, capR + pad);
         }
@@ -131,7 +134,6 @@ public sealed class CapsuleCanvasElement : FrameworkElement
         var borderRect = new Rect(capX + 0.5, capY + 0.5, Math.Max(1, capW - 1.0), Math.Max(1, capH - 1.0));
         dc.DrawRoundedRectangle(null, FrostBorderPen, borderRect, capR - 0.5, capR - 0.5);
 
-        // Optional 900 ms wake specular light sweep along top capsule border
         if (eng.WakeSweepProgress is >= 0.0 and <= 1.0)
         {
             double sweepCenter = capX + capW * eng.WakeSweepProgress;
@@ -140,23 +142,22 @@ public sealed class CapsuleCanvasElement : FrameworkElement
             {
                 Center = new Point((sweepCenter - capX) / capW, 0.0),
                 GradientOrigin = new Point((sweepCenter - capX) / capW, 0.0),
-                RadiusX = 0.22,
+                RadiusX = 0.24,
                 RadiusY = 0.45,
                 GradientStops =
                 [
-                    new GradientStop(Color.FromArgb((byte)(sweepAlpha * 255), 255, 255, 255), 0.0),
-                    new GradientStop(Color.FromArgb(0, 255, 255, 255), 1.0)
+                    new GradientStop(Color.FromArgb((byte)(sweepAlpha * 255), 0, 232, 255), 0.0),
+                    new GradientStop(Color.FromArgb(0, 0, 232, 255), 1.0)
                 ]
             };
-            var sweepPen = new Pen(sweepBrush, 1.5);
-            dc.DrawRoundedRectangle(null, sweepPen, borderRect, capR - 0.5, capR - 0.5);
+            dc.DrawRoundedRectangle(null, new Pen(sweepBrush, 1.4), borderRect, capR - 0.5, capR - 0.5);
         }
 
-        // 3. Dark plum core: morphs from (69.5, 10.2, 121.0, 59.8, R=29.9) -> (73.9, 15.2, 50, 50, R=25)
-        double coreX = MarginX + Lerp(69.5, OrbCenterX - 25.0, m);
-        double coreY = MarginY + Lerp(10.2, OrbCenterY - 25.0, m);
-        double coreW = Lerp(121.0, 50.0, m);
-        double coreH = Lerp(59.8, 50.0, m);
+        // 3. Dark plum core
+        double coreX = MarginX + Lerp(58.8, OrbCenterX - 21.0, m);
+        double coreY = MarginY + Lerp(8.7, OrbCenterY - 21.0, m);
+        double coreW = Lerp(102.4, 42.0, m);
+        double coreH = Lerp(50.8, 42.0, m);
         double coreR = coreH * 0.5;
         var coreRect = new Rect(coreX, coreY, coreW, coreH);
         var coreGeom = new RectangleGeometry(coreRect, coreR, coreR);
@@ -168,53 +169,56 @@ public sealed class CapsuleCanvasElement : FrameworkElement
         double orbWinX = MarginX + OrbCenterX;
         double orbWinY = MarginY + OrbCenterY;
 
-        // Active state ambient glow inside dark core (drawn as radial gradient, never BlurEffect)
+        // State-matched ambient inner glow inside dark core
         if (eng.GlowKind != 0 && eng.GlowOpacity > 0.005)
         {
             Color glowCol = eng.GlowKind switch
             {
-                1 => Color.FromRgb(38, 198, 248),  // Cool blue-cyan (Listening / Thinking)
-                2 => Color.FromRgb(232, 74, 166),  // Warm pink-purple (Speaking)
-                _ => Color.FromRgb(226, 195, 106)  // Soft amber (Error / Paused)
+                1 => Color.FromRgb(0, 224, 255),   // Listening: electric cyan
+                2 => Color.FromRgb(142, 48, 255),  // Thinking: luminous violet
+                3 => Color.FromRgb(38, 212, 146),  // Speaking: emerald-aqua
+                4 => Color.FromRgb(255, 138, 18),  // Executing: solar amber-orange
+                _ => Color.FromRgb(226, 195, 106)  // Error/Paused: soft amber
             };
-            byte ga = (byte)Math.Clamp(eng.GlowOpacity * 135.0, 0, 220);
+            byte ga = (byte)Math.Clamp(eng.GlowOpacity * 150.0, 0, 224);
             var glowBrush = new RadialGradientBrush
             {
                 MappingMode = BrushMappingMode.Absolute,
                 Center = new Point(orbWinX, orbWinY),
                 GradientOrigin = new Point(orbWinX, orbWinY),
-                RadiusX = 40.7,
-                RadiusY = 36.4,
+                RadiusX = 36.5,
+                RadiusY = 32.5,
                 GradientStops =
                 [
-                    new GradientStop(Color.FromArgb(ga, glowCol.R, glowCol.G, glowCol.B), 0.35),
+                    new GradientStop(Color.FromArgb(ga, glowCol.R, glowCol.G, glowCol.B), 0.33),
                     new GradientStop(Color.FromArgb(0, glowCol.R, glowCol.G, glowCol.B), 1.0)
                 ]
             };
-            dc.DrawEllipse(glowBrush, null, new Point(orbWinX, orbWinY), 40.7, 36.4);
+            dc.DrawEllipse(glowBrush, null, new Point(orbWinX, orbWinY), 36.5, 32.5);
         }
 
-        // Ripple rings (clipped strictly inside dark core)
+        // State-matched ripple rings clipped to dark core
         foreach (RippleRingState rip in eng.Ripples)
         {
             double p = Math.Clamp(rip.AgeSec / 0.600, 0.0, 1.0);
-            double travel = rip.Inward ? 16.0 * (1.0 - p) : 16.0 * p;
+            double travel = rip.Inward ? 13.6 * (1.0 - p) : 13.6 * p;
             double rad = OrbRingRadius + travel;
-            byte alpha = (byte)Math.Clamp((1.0 - p) * 0.35 * 255.0, 0, 255);
-            Color rc = rip.Inward ? Color.FromArgb(alpha, 86, 212, 248) : Color.FromArgb(alpha, 236, 105, 185);
-            dc.DrawEllipse(null, new Pen(new SolidColorBrush(rc), 1.2), new Point(orbWinX, orbWinY), rad, rad);
+            byte alpha = (byte)Math.Clamp((1.0 - p) * 0.40 * 255.0, 0, 255);
+            Color rc = rip.Inward ? Color.FromArgb(alpha, 0, 232, 255) : Color.FromArgb(alpha, 88, 238, 160);
+            dc.DrawEllipse(null, new Pen(new SolidColorBrush(rc), 1.1), new Point(orbWinX, orbWinY), rad, rad);
         }
 
-        // 7 Round-capped waveform bars (crisp 2.0 px width at compact scale)
+        // 7 Round-capped waveform bars (1.8 px width; warm solar tint during Executing)
         if (contentAlpha > 0.01)
         {
             if (contentAlpha < 0.999) dc.PushOpacity(contentAlpha);
+            Brush barBrush = eng.ExecutingRingOpacity > 0.5 ? GlyphWarmWhiteBrush : GlyphWhiteBrush;
             for (int i = 0; i < 7; i++)
             {
-                double bh = Math.Clamp(eng.BarHeights[i], 2.2, 37.8);
-                double bx = MarginX + CapsuleMotionEngine.BarCentersX[i] - 1.0;
-                double by = MarginY + 40.15 - bh * 0.5;
-                dc.DrawRoundedRectangle(GlyphWhiteBrush, null, new Rect(bx, by, 2.0, bh), 1.0, 1.0);
+                double bh = Math.Clamp(eng.BarHeights[i], 1.9, 32.1);
+                double bx = MarginX + CapsuleMotionEngine.BarCentersX[i] - 0.9;
+                double by = MarginY + 34.15 - bh * 0.5;
+                dc.DrawRoundedRectangle(barBrush, null, new Rect(bx, by, 1.8, bh), 0.9, 0.9);
             }
             if (contentAlpha < 0.999) dc.Pop();
         }
@@ -222,7 +226,7 @@ public sealed class CapsuleCanvasElement : FrameworkElement
         dc.Pop(); // End dark core clip
         dc.DrawRoundedRectangle(null, CoreInnerRimPen, coreRect, coreR, coreR);
 
-        // 4. Orb Chrome Ring + Living Liquid-Wave Sphere (centered at 136.9, 55.3)
+        // 4. Orb Chrome Ring (morphs smoothly into Rotating Bronze Tech Ring in Executing) + Sphere
         UpdateOrbBitmapIfNeeded(eng);
 
         if (Math.Abs(eng.OrbScale - 1.0) > 0.001)
@@ -230,53 +234,67 @@ public sealed class CapsuleCanvasElement : FrameworkElement
             dc.PushTransform(new ScaleTransform(eng.OrbScale, eng.OrbScale, orbWinX, orbWinY));
         }
 
-        // Metallic chrome ring
         var ringRect = new Rect(orbWinX - OrbRingRadius, orbWinY - OrbRingRadius, OrbRingRadius * 2.0, OrbRingRadius * 2.0);
         dc.DrawImage(ChromeBezelBitmap, ringRect);
 
-        // Thinking orbiting highlight on chrome ring (1.5 s / turn)
+        if (eng.ExecutingRingOpacity > 0.01)
+        {
+            dc.PushOpacity(Math.Clamp(eng.ExecutingRingOpacity, 0.0, 1.0));
+            dc.PushTransform(new RotateTransform(eng.ExecutingRingTurns * 360.0, orbWinX, orbWinY));
+            double er = OrbRingRadius + 0.8;
+            dc.DrawImage(ExecutingRingBitmap, new Rect(orbWinX - er, orbWinY - er, er * 2.0, er * 2.0));
+            dc.Pop();
+            dc.Pop();
+        }
+
+        if (eng.GlowKind == 1)
+        {
+            byte a = (byte)Math.Clamp(eng.GlowOpacity * 0.72 * 255.0, 0, 192);
+            dc.DrawEllipse(null, new Pen(new SolidColorBrush(Color.FromArgb(a, 0, 235, 255)), 1.0), new Point(orbWinX, orbWinY), OrbRingRadius + 0.4, OrbRingRadius + 0.4);
+        }
+        else if (eng.GlowKind == 2)
+        {
+            dc.DrawEllipse(null, new Pen(new SolidColorBrush(Color.FromArgb(184, 182, 92, 255)), 1.0), new Point(orbWinX, orbWinY), OrbRingRadius + 0.4, OrbRingRadius + 0.4);
+        }
+        else if (eng.GlowKind == 5)
+        {
+            dc.DrawEllipse(null, new Pen(new SolidColorBrush(Color.FromArgb(175, 226, 195, 106)), 1.3), new Point(orbWinX, orbWinY), OrbRingRadius + 0.5, OrbRingRadius + 0.5);
+        }
+
         if (eng.RingHighlightOpacity > 0.01)
         {
             double angle = eng.RingHighlightTurns * 2.0 * Math.PI;
-            double hx = orbWinX + Math.Cos(angle) * (OrbRingRadius - 0.95);
-            double hy = orbWinY + Math.Sin(angle) * (OrbRingRadius - 0.95);
-            byte ha = (byte)Math.Clamp(eng.RingHighlightOpacity * 225, 0, 255);
+            double hx = orbWinX + Math.Cos(angle) * (OrbRingRadius - 0.8);
+            double hy = orbWinY + Math.Sin(angle) * (OrbRingRadius - 0.8);
+            byte ha = (byte)Math.Clamp(eng.RingHighlightOpacity * 235, 0, 255);
             var hiBrush = new RadialGradientBrush
             {
                 MappingMode = BrushMappingMode.Absolute,
                 Center = new Point(hx, hy),
                 GradientOrigin = new Point(hx, hy),
-                RadiusX = 8.0,
-                RadiusY = 8.0,
+                RadiusX = 7.0,
+                RadiusY = 7.0,
                 GradientStops =
                 [
-                    new GradientStop(Color.FromArgb(ha, 255, 250, 255), 0.0),
-                    new GradientStop(Color.FromArgb(0, 255, 250, 255), 1.0)
+                    new GradientStop(Color.FromArgb(ha, 244, 224, 255), 0.0),
+                    new GradientStop(Color.FromArgb(0, 168, 72, 255), 1.0)
                 ]
             };
             var ringClip = new CombinedGeometry(
                 GeometryCombineMode.Exclude,
-                new EllipseGeometry(new Point(orbWinX, orbWinY), OrbRingRadius, OrbRingRadius),
+                new EllipseGeometry(new Point(orbWinX, orbWinY), OrbRingRadius + 0.5, OrbRingRadius + 0.5),
                 new EllipseGeometry(new Point(orbWinX, orbWinY), OrbSphereRadius, OrbSphereRadius));
             dc.PushClip(ringClip);
-            dc.DrawEllipse(hiBrush, null, new Point(hx, hy), 8.0, 8.0);
+            dc.DrawEllipse(hiBrush, null, new Point(hx, hy), 7.0, 7.0);
             dc.Pop();
         }
 
-        // Error / Paused soft amber ring
-        if (eng.GlowKind == 3)
-        {
-            var amberPen = new Pen(new SolidColorBrush(Color.FromArgb(175, 226, 195, 106)), 1.4);
-            dc.DrawEllipse(null, amberPen, new Point(orbWinX, orbWinY), OrbRingRadius + 0.6, OrbRingRadius + 0.6);
-        }
-
-        // Living liquid sphere clipped to crisp vector circle (r = 20.70)
         var sphereClip = new EllipseGeometry(new Point(orbWinX, orbWinY), OrbSphereRadius, OrbSphereRadius);
         var sphereRect = new Rect(orbWinX - OrbSphereRadius, orbWinY - OrbSphereRadius, OrbSphereRadius * 2.0, OrbSphereRadius * 2.0);
         dc.PushClip(sphereClip);
         dc.DrawImage(_orbBitmap, sphereRect);
-        // Fixed upper-half glass specular highlight ellipse
-        dc.DrawEllipse(OrbGlossBrush, null, new Point(orbWinX, orbWinY - 9.9), 14.25, 7.7);
+        Brush gloss = (eng.GlowKind == 2 || eng.GlowKind == 4) ? OrbGlossBrushLight : OrbGlossBrushFull;
+        dc.DrawEllipse(gloss, null, new Point(orbWinX, orbWinY - 8.4), 12.1, 6.55);
         dc.Pop();
         dc.DrawEllipse(null, OrbRimShadePen, new Point(orbWinX, orbWinY), OrbSphereRadius, OrbSphereRadius);
 
@@ -285,19 +303,17 @@ public sealed class CapsuleCanvasElement : FrameworkElement
             dc.Pop();
         }
 
-        // 5. Left House Icon & Right Switches (fade out smoothly when collapsed)
+        // 5. Left House Icon & Right Switches
         if (contentAlpha > 0.01)
         {
             if (contentAlpha < 0.999) dc.PushOpacity(contentAlpha);
-
             DrawHouseIcon(dc, eng.HouseScale);
             DrawUpperMicSwitch(dc, eng.MicKnobPos, eng.MicSwitchOn, eng.MicPressScale);
             DrawLowerGamingSwitch(dc, eng.GamingKnobPos, eng.GamingSwitchOn, eng.GamingPressScale);
-
             if (contentAlpha < 0.999) dc.Pop();
         }
 
-        // 6. Hover / Keyboard-Focus Secondary Controls Bar (Settings, Collapse/Expand, Close)
+        // 6. Secondary controls bar (hover/focus only)
         if (eng.SecondaryReveal > 0.01)
         {
             DrawSecondaryControls(dc, eng.SecondaryReveal, eng.IsCollapsed);
@@ -311,17 +327,13 @@ public sealed class CapsuleCanvasElement : FrameworkElement
 
     private static void DrawHouseIcon(DrawingContext dc, double scale)
     {
-        // House center scaled isotropically by 80/110 around capsule (37.05, 40.98)
-        double cx = MarginX + 37.05;
-        double cy = MarginY + 40.98;
+        double cx = MarginX + 31.35;
+        double cy = MarginY + 34.85;
         Point Hp(double refX, double refY) =>
             new(cx + (refX - 51.3) * HouseScaleRef, cy + (refY - 56.35) * HouseScaleRef);
 
         bool scaled = Math.Abs(scale - 1.0) > 0.001;
-        if (scaled)
-        {
-            dc.PushTransform(new ScaleTransform(scale, scale, cx, cy));
-        }
+        if (scaled) dc.PushTransform(new ScaleTransform(scale, scale, cx, cy));
 
         var houseOuter = new StreamGeometry();
         using (StreamGeometryContext ctx = houseOuter.Open())
@@ -344,43 +356,38 @@ public sealed class CapsuleCanvasElement : FrameworkElement
         var combined = new CombinedGeometry(GeometryCombineMode.Exclude, houseOuter, slotGeom);
         dc.DrawGeometry(GlyphWhiteBrush, null, combined);
 
-        if (scaled)
-        {
-            dc.Pop();
-        }
+        if (scaled) dc.Pop();
     }
 
     private static void DrawUpperMicSwitch(DrawingContext dc, double knobPos, bool isOn, double pressScale)
     {
-        // Upper switch compact: (208.2, 26.1), 26.6 x 12.3, outline 1.25 px; knob r=3.75 at y=32.25, x: 214.35 .. 228.65
-        double sx = MarginX + 208.2;
-        double sy = MarginY + 26.1;
-        double sw = 26.6;
-        double sh = 12.3;
+        double sx = MarginX + 176.0;
+        double sy = MarginY + 22.1;
+        double sw = 22.6;
+        double sh = 10.45;
         double cx = sx + sw * 0.5;
         double cy = sy + sh * 0.5;
 
         bool scaled = Math.Abs(pressScale - 1.0) > 0.001;
         if (scaled) dc.PushTransform(new ScaleTransform(pressScale, pressScale, cx, cy));
 
-        var strokeRect = new Rect(sx + 0.625, sy + 0.625, sw - 1.25, sh - 1.25);
+        var strokeRect = new Rect(sx + 0.575, sy + 0.575, sw - 1.15, sh - 1.15);
         double r = strokeRect.Height * 0.5;
         dc.DrawRoundedRectangle(null, isOn ? UpperSwitchOnPen : UpperSwitchOffPen, strokeRect, r, r);
 
-        double kx = MarginX + Lerp(214.35, 228.65, knobPos);
-        double ky = MarginY + 32.25;
-        dc.DrawEllipse(isOn ? GlyphWhiteBrush : GlyphDimBrush, null, new Point(kx, ky), 3.75, 3.75);
+        double kx = MarginX + Lerp(181.2, 193.4, knobPos);
+        double ky = MarginY + 27.32;
+        dc.DrawEllipse(isOn ? GlyphWhiteBrush : GlyphDimBrush, null, new Point(kx, ky), 3.2, 3.2);
 
         if (scaled) dc.Pop();
     }
 
     private static void DrawLowerGamingSwitch(DrawingContext dc, double knobPos, bool isOn, double pressScale)
     {
-        // Lower switch compact: (208.5, 42.3), 26.0 x 11.7, filled white with cut-out knob r=3.65 at y=48.15, x: 214.40 .. 228.60
-        double sx = MarginX + 208.5;
-        double sy = MarginY + 42.3;
-        double sw = 26.0;
-        double sh = 11.7;
+        double sx = MarginX + 176.3;
+        double sy = MarginY + 35.9;
+        double sw = 22.1;
+        double sh = 9.95;
         double cx = sx + sw * 0.5;
         double cy = sy + sh * 0.5;
 
@@ -389,14 +396,14 @@ public sealed class CapsuleCanvasElement : FrameworkElement
 
         if (isOn)
         {
-            var haloPen = new Pen(new SolidColorBrush(Color.FromArgb(120, 56, 189, 248)), 1.3);
-            dc.DrawRoundedRectangle(null, haloPen, new Rect(sx - 0.8, sy - 0.8, sw + 1.6, sh + 1.6), 6.7, 6.7);
+            var haloPen = new Pen(new SolidColorBrush(Color.FromArgb(120, 56, 189, 248)), 1.2);
+            dc.DrawRoundedRectangle(null, haloPen, new Rect(sx - 0.7, sy - 0.7, sw + 1.4, sh + 1.4), 5.7, 5.7);
         }
 
         var bodyGeom = new RectangleGeometry(new Rect(sx, sy, sw, sh), sh * 0.5, sh * 0.5);
-        double kx = MarginX + Lerp(214.40, 228.60, knobPos);
-        double ky = MarginY + 48.15;
-        var cutoutGeom = new EllipseGeometry(new Point(kx, ky), 3.65, 3.65);
+        double kx = MarginX + Lerp(181.25, 193.35, knobPos);
+        double ky = MarginY + 40.88;
+        var cutoutGeom = new EllipseGeometry(new Point(kx, ky), 3.1, 3.1);
         var combined = new CombinedGeometry(GeometryCombineMode.Exclude, bodyGeom, cutoutGeom);
         dc.DrawGeometry(GlyphWhiteBrush, null, combined);
 
@@ -405,63 +412,69 @@ public sealed class CapsuleCanvasElement : FrameworkElement
 
     private static void DrawSecondaryControls(DrawingContext dc, double reveal, bool isCollapsed)
     {
-        // Compact floating pill inside top 24 px margin (y = 3 .. 21 -> zero top clipping inside 300x120)
-        double barW = 66.0;
-        double barH = 18.0;
-        double bx = MarginX + (isCollapsed ? (OrbCenterX - barW * 0.5) : 176.0);
-        double by = 3.0 + (1.0 - reveal) * 3.0;
+        double barW = 60.0;
+        double barH = 16.0;
+        double bx = MarginX + (isCollapsed ? (OrbCenterX - barW * 0.5) : 148.0);
+        double by = 2.0 + (1.0 - reveal) * 2.5;
 
         dc.PushOpacity(Math.Clamp(reveal, 0.0, 1.0));
-        dc.DrawRoundedRectangle(SecondaryPillBrush, SecondaryPillPen, new Rect(bx, by, barW, barH), 9.0, 9.0);
+        dc.DrawRoundedRectangle(SecondaryPillBrush, SecondaryPillPen, new Rect(bx, by, barW, barH), 8.0, 8.0);
 
-        double c1x = bx + 11.0, cy = by + 9.0;
-        dc.DrawEllipse(null, SecondaryIconPen, new Point(c1x, cy), 3.2, 3.2);
-        dc.DrawEllipse(GlyphWhiteBrush, null, new Point(c1x, cy), 1.1, 1.1);
+        double c1x = bx + 10.0, cy = by + 8.0;
+        dc.DrawEllipse(null, SecondaryIconPen, new Point(c1x, cy), 2.8, 2.8);
+        dc.DrawEllipse(GlyphWhiteBrush, null, new Point(c1x, cy), 1.0, 1.0);
 
-        double c2x = bx + 33.0;
+        double c2x = bx + 30.0;
         var chev = new StreamGeometry();
         using (StreamGeometryContext g = chev.Open())
         {
             if (isCollapsed)
             {
-                g.BeginFigure(new Point(c2x - 2.9, cy + 1.6), false, false);
-                g.LineTo(new Point(c2x, cy - 1.6), true, true);
-                g.LineTo(new Point(c2x + 2.9, cy + 1.6), true, true);
+                g.BeginFigure(new Point(c2x - 2.6, cy + 1.4), false, false);
+                g.LineTo(new Point(c2x, cy - 1.4), true, true);
+                g.LineTo(new Point(c2x + 2.6, cy + 1.4), true, true);
             }
             else
             {
-                g.BeginFigure(new Point(c2x - 2.9, cy - 1.6), false, false);
-                g.LineTo(new Point(c2x, cy + 1.6), true, true);
-                g.LineTo(new Point(c2x + 2.9, cy - 1.6), true, true);
+                g.BeginFigure(new Point(c2x - 2.6, cy - 1.4), false, false);
+                g.LineTo(new Point(c2x, cy + 1.4), true, true);
+                g.LineTo(new Point(c2x + 2.6, cy - 1.4), true, true);
             }
         }
         dc.DrawGeometry(null, SecondaryIconPen, chev);
 
-        double c3x = bx + 55.0;
-        dc.DrawLine(SecondaryIconPen, new Point(c3x - 2.6, cy - 2.6), new Point(c3x + 2.6, cy + 2.6));
-        dc.DrawLine(SecondaryIconPen, new Point(c3x + 2.6, cy - 2.6), new Point(c3x - 2.6, cy + 2.6));
+        double c3x = bx + 50.0;
+        dc.DrawLine(SecondaryIconPen, new Point(c3x - 2.3, cy - 2.3), new Point(c3x + 2.3, cy + 2.3));
+        dc.DrawLine(SecondaryIconPen, new Point(c3x + 2.3, cy - 2.3), new Point(c3x - 2.3, cy + 2.3));
 
         dc.Pop();
     }
 
-    /// <summary>
-    /// Evaluates the 128x128 analytic liquid-wave iridescent sphere when wave points or color phase change.
-    /// Identical shader math is implemented in TypeScript for Tauri's 128x128 ImageData.
-    /// </summary>
     private void UpdateOrbBitmapIfNeeded(CapsuleMotionEngine eng)
     {
-        double hash = eng.OrbColorPhaseTurns * 97.0 + eng.Desaturation * 31.0;
+        bool isAnimatedSpecial = eng.CurrentState is not (CapsuleVisualState.Idle or CapsuleVisualState.Error or CapsuleVisualState.Paused);
+        double waveHash = 0.0;
         for (int k = 0; k < eng.WavePoints.Length; k++)
         {
-            hash = hash * 1.7 + eng.WavePoints[k].V * (k + 1);
+            waveHash = waveHash * 1.7 + eng.WavePoints[k].V * (k + 1);
         }
+
+        double hash =
+            eng.OrbColorPhaseTurns * 97.0 +
+            eng.Desaturation * 31.0 +
+            eng.StateBlend * 19.0 +
+            eng.SmoothedLevel * 13.0 +
+            (isAnimatedSpecial ? eng.TotalTimeSec * 7.3 : 0.0) +
+            StateId(eng.CurrentState) * 101.0 +
+            StateId(eng.PreviousState) * 211.0 +
+            waveHash;
+
         if (Math.Abs(hash - _lastOrbHash) < 1e-7)
         {
             return;
         }
         _lastOrbHash = hash;
 
-        // Precompute smooth Catmull-Rom spline wave boundary v(u) across 128 columns
         for (int x = 0; x < OrbTexSize; x++)
         {
             double u = ((x + 0.5) / OrbTexSize) * 2.0 - 1.0;
@@ -469,9 +482,12 @@ public sealed class CapsuleCanvasElement : FrameworkElement
         }
 
         double phaseRad = eng.OrbColorPhaseTurns * 2.0 * Math.PI;
-        double cosP = Math.Cos(phaseRad);
-        double sinP = Math.Sin(phaseRad);
+        double t = (eng.ReducedMotion || eng.GamingSwitchOn) ? 0.0 : eng.TotalTimeSec;
+        double level = eng.GamingSwitchOn ? 0.0 : eng.SmoothedLevel;
         double desat = eng.Desaturation;
+        double blend = Math.Clamp(eng.StateBlend, 0.0, 1.0);
+        CapsuleVisualState curState = eng.CurrentState;
+        CapsuleVisualState prevState = eng.PreviousState;
 
         int idx = 0;
         for (int y = 0; y < OrbTexSize; y++)
@@ -491,55 +507,17 @@ public sealed class CapsuleCanvasElement : FrameworkElement
                     continue;
                 }
 
-                // Slightly rotate color lookup coordinates during color drift/swirl (at rest phase=0 -> identity)
-                double ru = u * cosP - v * sinP * 0.35;
-                double rv = v * cosP + u * sinP * 0.35;
-
-                // Upper warm iridescent field (sampled directly from UI.webp — rich gold, orange, coral-pink, magenta, top-left cyan)
-                double wYellow = Gauss(ru, rv, -0.36, -0.46, 0.44);
-                double wOrange = Gauss(ru, rv,  0.00, -0.42, 0.48);
-                double wPink   = Gauss(ru, rv,  0.42, -0.26, 0.44);
-                double wMag    = Gauss(ru, rv,  0.50,  0.04, 0.40);
-                double wTopCya = Gauss(ru, rv, -0.80, -0.58, 0.36);
-                double wSum = wYellow + wOrange + wPink + wMag + wTopCya + 1e-4;
-
-                double upR = (238 * wYellow + 235 * wOrange + 240 * wPink + 212 * wMag + 78  * wTopCya) / wSum;
-                double upG = (204 * wYellow + 154 * wOrange + 78  * wPink + 32  * wMag + 186 * wTopCya) / wSum;
-                double upB = (92  * wYellow + 88  * wOrange + 126 * wPink + 176 * wMag + 192 * wTopCya) / wSum;
-
-                // Lower cool oceanic field (deep royal blue left, vivid emerald green right crest, teal bottom)
-                double cBlue  = Gauss(ru, rv, -0.46, 0.20, 0.50);
-                double cGreen = Gauss(ru, rv,  0.36, 0.20, 0.44);
-                double cTeal  = Gauss(ru, rv,  0.06, 0.80, 0.54);
-                double cCyan  = Gauss(ru, rv,  0.78, 0.28, 0.40);
-                double cSum = cBlue + cGreen + cTeal + cCyan + 1e-4;
-
-                double loR = (1   * cBlue + 3   * cGreen + 7   * cTeal + 82  * cCyan) / cSum;
-                double loG = (92  * cBlue + 186 * cGreen + 134 * cTeal + 185 * cCyan) / cSum;
-                double loB = (188 * cBlue + 122 * cGreen + 172 * cTeal + 188 * cCyan) / cSum;
-
-                // Feathered liquid-wave boundary + deep purple (#600499) trough along central dip
+                double rad = Math.Sqrt(Math.Min(1.04, r2));
                 double waveV = _denseWaveV[x];
-                double dist = v - waveV;
-                double lowerMix = SmoothStep(-0.095, 0.095, dist);
 
-                // Purple optical refraction concentrated near the central wave valley (u ~ 0, dist ~ 0)
-                double trough = Math.Exp(-(dist * dist) / (2.0 * 0.11 * 0.11)) * Math.Exp(-((u - 0.02) * (u - 0.02)) / (2.0 * 0.34 * 0.34));
-
-                double r = Lerp(upR, loR, lowerMix);
-                double g = Lerp(upG, loG, lowerMix);
-                double b = Lerp(upB, loB, lowerMix);
-
-                // Blend deep violet trough (#600499)
-                r = Lerp(r, 96.0, trough * 0.74);
-                g = Lerp(g, 4.0,  trough * 0.74);
-                b = Lerp(b, 153.0, trough * 0.74);
-
-                // Subtle spherical rim cyan/depth shading matching UI.webp's glass refraction
-                double rim = SmoothStep(0.66, 1.0, Math.Sqrt(Math.Min(1.0, r2)));
-                r = Lerp(r, 62.0,  rim * 0.22);
-                g = Lerp(g, 165.0, rim * 0.22);
-                b = Lerp(b, 185.0, rim * 0.22);
+                (double r, double g, double b) = SampleOrbStateColor(curState, u, v, rad, t, level, waveV, phaseRad);
+                if (blend < 0.999 && prevState != curState)
+                {
+                    (double pr, double pg, double pb) = SampleOrbStateColor(prevState, u, v, rad, t, level, waveV, phaseRad);
+                    r = Lerp(pr, r, blend);
+                    g = Lerp(pg, g, blend);
+                    b = Lerp(pb, b, blend);
+                }
 
                 if (desat > 0.001)
                 {
@@ -549,7 +527,7 @@ public sealed class CapsuleCanvasElement : FrameworkElement
                     b = Lerp(b, lum, desat);
                 }
 
-                _orbPixels[idx]     = (byte)Math.Clamp(b, 0, 255);
+                _orbPixels[idx] = (byte)Math.Clamp(b, 0, 255);
                 _orbPixels[idx + 1] = (byte)Math.Clamp(g, 0, 255);
                 _orbPixels[idx + 2] = (byte)Math.Clamp(r, 0, 255);
                 _orbPixels[idx + 3] = 255;
@@ -558,6 +536,247 @@ public sealed class CapsuleCanvasElement : FrameworkElement
         }
 
         _orbBitmap.WritePixels(new Int32Rect(0, 0, OrbTexSize, OrbTexSize), _orbPixels, OrbTexSize * 4, 0);
+    }
+
+    private static int StateId(CapsuleVisualState st) => st switch
+    {
+        CapsuleVisualState.Idle => 0,
+        CapsuleVisualState.Listening => 1,
+        CapsuleVisualState.Thinking => 2,
+        CapsuleVisualState.Speaking => 3,
+        CapsuleVisualState.Executing => 4,
+        CapsuleVisualState.Error => 5,
+        _ => 6
+    };
+
+    private static (double R, double G, double B) SampleOrbStateColor(
+        CapsuleVisualState state,
+        double u,
+        double v,
+        double rad,
+        double t,
+        double level,
+        double waveV,
+        double phaseRad)
+    {
+        if (state == CapsuleVisualState.Listening)
+        {
+            double pulse = 0.88 + 0.24 * level + 0.08 * Math.Sin(t * 2.2);
+            double angle = Math.Atan2(v, u);
+            double hollow = SmoothStep(0.32, 0.92, rad);
+            double rim = SmoothStep(0.60, 1.0, rad);
+            double edgeGlow = Math.Pow(SmoothStep(0.56, 0.99, rad), 2.0);
+
+            double r = 1.0, g = 3.0, b = 8.0;
+
+            double blueSweep1 = Gauss(u, v, -0.46 + 0.05 * Math.Sin(t * 1.4), -0.58, 0.36) * hollow;
+            double blueSweep2 = Gauss(u, v, 0.56, 0.06 + 0.05 * Math.Cos(t * 1.2), 0.38) * hollow;
+            double blueBottom = Gauss(u, v, 0.34, 0.78, 0.38) * hollow;
+            double blueMix = Math.Clamp((blueSweep1 * 0.9 + blueSweep2 * 0.95 + blueBottom * 1.05) * pulse, 0, 1);
+            r = Lerp(r, 2.0, blueMix * 0.45);
+            g = Lerp(g, 36.0, blueMix * 0.85);
+            b = Lerp(b, 218.0, blueMix);
+
+            double cyanLobe1 = Math.Pow(Math.Max(0.0, Math.Cos(angle + 2.35 - 0.14 * Math.Sin(t * 1.3))), 2.2);
+            double cyanLobe2 = Math.Pow(Math.Max(0.0, Math.Cos(angle - 0.85 + 0.14 * Math.Cos(t * 1.1))), 2.0);
+            double cyanArc = Math.Clamp((cyanLobe1 * 1.05 + cyanLobe2 * 1.15) * edgeGlow * pulse, 0, 1);
+            r = Lerp(r, 12.0, cyanArc * 0.65);
+            g = Lerp(g, 238.0, cyanArc);
+            b = Lerp(b, 255.0, cyanArc);
+
+            double tealLeft = Gauss(u, v, -0.82, 0.28, 0.32) * rim;
+            r = Lerp(r, 12.0, tealLeft * 0.5);
+            g = Lerp(g, 212.0, tealLeft * 0.82);
+            b = Lerp(b, 178.0, tealLeft * 0.70);
+
+            double arc1 = Math.Exp(-Math.Pow((v - (-0.48 + 0.78 * u * u + 0.03 * Math.Sin(t * 1.5))) / 0.018, 2.0));
+            double arc2 = Math.Exp(-Math.Pow((u - (0.44 - 0.76 * v * v - 0.03 * Math.Cos(t * 1.2))) / 0.018, 2.0));
+            double seam = Math.Clamp((arc1 * 0.42 + arc2 * 0.36) * SmoothStep(0.95, 0.60, rad) * hollow * pulse, 0, 1);
+            r = Lerp(r, 90.0, seam * 0.55);
+            g = Lerp(g, 232.0, seam * 0.78);
+            b = Lerp(b, 255.0, seam * 0.90);
+
+            double spec1 = Gauss(u, v, -0.18, -0.86, 0.16) * rim;
+            double spec2 = Gauss(u, v, 0.84, -0.06, 0.16) * rim;
+            double spec = Math.Clamp((spec1 * 1.2 + spec2 * 1.05) * pulse, 0, 1);
+            r = Lerp(r, 238.0, spec * 0.92);
+            g = Lerp(g, 255.0, spec);
+            b = Lerp(b, 255.0, spec);
+
+            return (r, g, b);
+        }
+
+        if (state == CapsuleVisualState.Thinking)
+        {
+            double rot = t * 0.48;
+            double ru = u * Math.Cos(rot) - v * Math.Sin(rot);
+            double rv = u * Math.Sin(rot) + v * Math.Cos(rot);
+            double pulse = 0.90 + 0.14 * Math.Sin(t * 2.1);
+
+            double r = Lerp(42.0, 22.0, rad);
+            double g = Lerp(4.0, 0.0, rad);
+            double b = Lerp(128.0, 68.0, rad);
+
+            double w1 = Math.Sin(ru * 5.2 + Math.Sin(rv * 3.8 + t * 0.9) * 1.4);
+            double w2 = Math.Cos(rv * 6.0 - Math.Sin(ru * 4.5 - t * 0.7) * 1.3);
+            double w3 = Math.Sin((ru + rv) * 7.2 + t * 1.1);
+            double f1 = Math.Pow(1.0 - Math.Abs(w1), 3.6);
+            double f2 = Math.Pow(1.0 - Math.Abs(w2), 3.8);
+            double f3 = Math.Pow(1.0 - Math.Abs(w3), 4.2);
+            double filaments = Math.Clamp((f1 * 0.52 + f2 * 0.48 + f3 * 0.34) * (1.0 - 0.18 * rad), 0, 1);
+
+            r = Lerp(r, 152.0, filaments);
+            g = Lerp(g, 42.0, filaments);
+            b = Lerp(b, 255.0, filaments);
+
+            double cloud = Math.Exp(-(rad * rad) / (2.0 * 0.55 * 0.55)) * pulse;
+            r = Lerp(r, 108.0, cloud * 0.55);
+            g = Lerp(g, 18.0, cloud * 0.55);
+            b = Lerp(b, 226.0, cloud * 0.65);
+
+            double coreHalo = Math.Exp(-(rad * rad) / (2.0 * 0.24 * 0.24)) * pulse;
+            double coreDot = Math.Exp(-(rad * rad) / (2.0 * 0.095 * 0.095)) * pulse;
+            r = Lerp(r, 214.0, Math.Clamp(coreHalo * 0.75, 0, 1));
+            g = Lerp(g, 150.0, Math.Clamp(coreHalo * 0.65, 0, 1));
+            b = Lerp(b, 255.0, Math.Clamp(coreHalo * 0.9, 0, 1));
+            r = Lerp(r, 255.0, Math.Clamp(coreDot * 1.05, 0, 1));
+            g = Lerp(g, 245.0, Math.Clamp(coreDot * 1.0, 0, 1));
+            b = Lerp(b, 255.0, Math.Clamp(coreDot * 1.05, 0, 1));
+
+            double rimLine = Math.Exp(-Math.Pow((rad - 0.94) / 0.055, 2.0));
+            r = Lerp(r, 208.0, rimLine * 0.85);
+            g = Lerp(g, 136.0, rimLine * 0.75);
+            b = Lerp(b, 255.0, rimLine * 0.95);
+
+            return (r, g, b);
+        }
+
+        if (state == CapsuleVisualState.Speaking)
+        {
+            double energy = 0.84 + 0.40 * level;
+            double phase = t * 1.9;
+            double meshU = u * 0.82 + v * 0.57;
+            double meshV = -u * 0.57 + v * 0.82;
+            double mesh = 0.91 + 0.09 * (Math.Sin(meshU * 62.0) * Math.Sin(meshV * 62.0));
+
+            double r = 1.0, g = 6.0, b = 12.0;
+
+            double blueCore = Gauss(u, v, 0.05 + 0.06 * Math.Sin(phase), 0.16, 0.44);
+            r = Lerp(r, 4.0, blueCore * 0.35);
+            g = Lerp(g, 34.0, blueCore * 0.50);
+            b = Lerp(b, 102.0, blueCore * 0.62);
+
+            double hollow = SmoothStep(0.38, 0.98, rad);
+            double rim = SmoothStep(0.54, 0.99, rad);
+            double waveBand1 = Math.Exp(-Math.Pow((v - (0.36 * Math.Sin(u * 2.8 + phase) + 0.46)) / 0.16, 2.0)) * hollow;
+            double waveBand2 = Math.Exp(-Math.Pow((v - (-0.34 * Math.Cos(u * 2.6 - phase * 0.85) - 0.48)) / 0.16, 2.0)) * hollow;
+
+            double cyanWeight = Math.Clamp((Gauss(u, v, -0.78, 0.38, 0.44) + Gauss(u, v, 0.82, -0.10, 0.40) + waveBand1 * 0.35) * energy, 0, 1);
+            double limeWeight = Math.Clamp((Gauss(u, v, -0.62, -0.64, 0.40) + Gauss(u, v, 0.62, 0.64, 0.42) + waveBand2 * 0.35) * energy, 0, 1);
+            double emWeight = Math.Clamp((Gauss(u, v, -0.10, 0.72, 0.38) + Gauss(u, v, 0.16, -0.72, 0.36)) * energy * 0.85, 0, 1);
+
+            double ribbonMask = Math.Clamp((rim * 0.95 + waveBand1 * 0.55 + waveBand2 * 0.50) * mesh, 0, 1);
+
+            r = Lerp(r, 0.0, cyanWeight * ribbonMask * 0.8);
+            g = Lerp(g, 206.0, cyanWeight * ribbonMask * 0.92);
+            b = Lerp(b, 255.0, cyanWeight * ribbonMask);
+
+            r = Lerp(r, 24.0, emWeight * ribbonMask * 0.6);
+            g = Lerp(g, 212.0, emWeight * ribbonMask * 0.88);
+            b = Lerp(b, 140.0, emWeight * ribbonMask * 0.78);
+
+            r = Lerp(r, 158.0, limeWeight * ribbonMask * 0.94);
+            g = Lerp(g, 255.0, limeWeight * ribbonMask);
+            b = Lerp(b, 56.0, limeWeight * ribbonMask * 0.55);
+
+            double rimEdge = Math.Exp(-Math.Pow((rad - 0.94) / 0.052, 2.0)) * energy;
+            double rimHue = SmoothStep(-0.2, 0.6, u * v);
+            r = Lerp(r, Lerp(16.0, 174.0, rimHue), Math.Clamp(rimEdge * 0.82, 0, 1));
+            g = Lerp(g, Lerp(222.0, 255.0, rimHue), Math.Clamp(rimEdge * 0.88, 0, 1));
+            b = Lerp(b, Lerp(255.0, 82.0, rimHue), Math.Clamp(rimEdge * 0.82, 0, 1));
+
+            return (r, g, b);
+        }
+
+        if (state == CapsuleVisualState.Executing)
+        {
+            double driftY = t * 0.55;
+            double swirlX = u * 1.1 + Math.Sin(v * 3.6 - driftY) * 0.22;
+            double swirlY = v * 1.1 - Math.Cos(u * 3.4 + driftY * 0.8) * 0.22;
+            double pulse = 0.92 + 0.12 * Math.Sin(t * 2.4);
+
+            double r = Lerp(255.0, 186.0, Math.Pow(rad, 1.4));
+            double g = Lerp(152.0, 66.0, Math.Pow(rad, 1.25));
+            double b = Lerp(18.0, 4.0, Math.Pow(rad, 1.1));
+
+            double w1 = Math.Sin(swirlX * 5.8 + Math.Cos(swirlY * 4.9 - driftY) * 1.5);
+            double w2 = Math.Cos(swirlY * 6.4 - Math.Sin(swirlX * 5.1 + driftY * 0.7) * 1.4);
+            double ridge1 = Math.Pow(1.0 - Math.Abs(w1), 3.0);
+            double ridge2 = Math.Pow(1.0 - Math.Abs(w2), 3.2);
+            double hot = Math.Clamp((ridge1 * 0.58 + ridge2 * 0.54) * pulse, 0, 1);
+
+            double pocket = Math.Clamp(Math.Max(0.0, -w1 * w2) * 0.45, 0, 0.42);
+            r = Lerp(r, 148.0, pocket);
+            g = Lerp(g, 42.0, pocket);
+            b = Lerp(b, 4.0, pocket);
+
+            r = Lerp(r, 255.0, hot);
+            g = Lerp(g, 232.0, hot * 0.92);
+            b = Lerp(b, 118.0, hot * 0.80);
+
+            double limb = Math.Exp(-Math.Pow((rad - 0.93) / 0.06, 2.0));
+            r = Lerp(r, 255.0, limb * 0.88);
+            g = Lerp(g, 198.0, limb * 0.72);
+            b = Lerp(b, 62.0, limb * 0.45);
+
+            return (r, g, b);
+        }
+
+        // Idle (and Error/Paused desaturated base): exact original UI.webp multicolor liquid-wave orb
+        double cosP = Math.Cos(phaseRad);
+        double sinP = Math.Sin(phaseRad);
+        double idU = u * cosP - v * sinP * 0.35;
+        double idV = v * cosP + u * sinP * 0.35;
+
+        double wYellow = Gauss(idU, idV, -0.36, -0.46, 0.44);
+        double wOrange = Gauss(idU, idV, 0.00, -0.42, 0.48);
+        double wPink = Gauss(idU, idV, 0.42, -0.26, 0.44);
+        double wMag = Gauss(idU, idV, 0.50, 0.04, 0.40);
+        double wTopCya = Gauss(idU, idV, -0.80, -0.58, 0.36);
+        double wSum = wYellow + wOrange + wPink + wMag + wTopCya + 1e-4;
+
+        double upR = (238 * wYellow + 235 * wOrange + 240 * wPink + 212 * wMag + 78 * wTopCya) / wSum;
+        double upG = (204 * wYellow + 154 * wOrange + 78 * wPink + 32 * wMag + 186 * wTopCya) / wSum;
+        double upB = (92 * wYellow + 88 * wOrange + 126 * wPink + 176 * wMag + 192 * wTopCya) / wSum;
+
+        double cBlue = Gauss(idU, idV, -0.46, 0.20, 0.50);
+        double cGreen = Gauss(idU, idV, 0.36, 0.20, 0.44);
+        double cTeal = Gauss(idU, idV, 0.06, 0.80, 0.54);
+        double cCyan = Gauss(idU, idV, 0.78, 0.28, 0.40);
+        double cSum = cBlue + cGreen + cTeal + cCyan + 1e-4;
+
+        double loR = (1 * cBlue + 3 * cGreen + 7 * cTeal + 82 * cCyan) / cSum;
+        double loG = (92 * cBlue + 186 * cGreen + 134 * cTeal + 185 * cCyan) / cSum;
+        double loB = (188 * cBlue + 122 * cGreen + 172 * cTeal + 188 * cCyan) / cSum;
+
+        double dist = v - waveV;
+        double lowerMix = SmoothStep(-0.095, 0.095, dist);
+        double trough = Math.Exp(-(dist * dist) / (2.0 * 0.11 * 0.11)) * Math.Exp(-((u - 0.02) * (u - 0.02)) / (2.0 * 0.34 * 0.34));
+
+        double rr = Lerp(upR, loR, lowerMix);
+        double gg = Lerp(upG, loG, lowerMix);
+        double bb = Lerp(upB, loB, lowerMix);
+
+        rr = Lerp(rr, 96.0, trough * 0.74);
+        gg = Lerp(gg, 4.0, trough * 0.74);
+        bb = Lerp(bb, 153.0, trough * 0.74);
+
+        double idRim = SmoothStep(0.66, 1.0, Math.Min(1.0, rad));
+        rr = Lerp(rr, 62.0, idRim * 0.22);
+        gg = Lerp(gg, 165.0, idRim * 0.22);
+        bb = Lerp(bb, 185.0, idRim * 0.22);
+
+        return (rr, gg, bb);
     }
 
     public static double SampleCatmullRomWave((double U, double V)[] pts, double u)
@@ -576,11 +795,10 @@ public sealed class CapsuleCanvasElement : FrameworkElement
             }
         }
 
-        (double u0, double v0) = pts[Math.Max(0, seg - 1)];
+        double v0 = pts[Math.Max(0, seg - 1)].V;
         (double u1, double v1) = pts[seg];
         (double u2, double v2) = pts[seg + 1];
-        (double u3, double v3) = pts[Math.Min(last, seg + 2)];
-        _ = u0; _ = u3;
+        double v3 = pts[Math.Min(last, seg + 2)].V;
 
         double span = Math.Max(1e-5, u2 - u1);
         double t = (u - u1) / span;
@@ -616,52 +834,88 @@ public sealed class CapsuleCanvasElement : FrameworkElement
                 double dx = (x + 0.5) - half;
                 double dist = Math.Sqrt(dx * dx + dy * dy);
                 int idx = (y * RingTexSize + x) * 4;
+                if (dist > outerR + 0.8 || dist < innerR - 0.8) continue;
 
-                if (dist > outerR + 0.8 || dist < innerR - 0.8)
-                {
-                    continue;
-                }
-
-                // Anti-aliased ring alpha
                 double aOuter = SmoothStep(outerR + 0.7, outerR - 0.5, dist);
                 double aInner = SmoothStep(innerR - 0.7, innerR + 0.5, dist);
                 double alpha = aOuter * aInner;
 
-                // 4-lobe brushed chrome reflection matching UI.webp bezel bands (#1C1A1D .. #DCD4D8)
                 double theta = Math.Atan2(dy, dx);
-                double band = 0.50
-                    + 0.36 * Math.Cos(4.0 * theta - 0.15)
-                    + 0.14 * Math.Cos(2.0 * theta + 0.85)
-                    + 0.08 * Math.Sin(3.0 * theta - 0.40);
-                band = Math.Clamp(band, 0.0, 1.0);
-
-                // Subtle radial bevel highlight across ring thickness
+                double band = Math.Clamp(0.50 + 0.36 * Math.Cos(4.0 * theta - 0.15) + 0.14 * Math.Cos(2.0 * theta + 0.85) + 0.08 * Math.Sin(3.0 * theta - 0.40), 0.0, 1.0);
                 double radialPos = Math.Clamp((dist - innerR) / Math.Max(1.0, outerR - innerR), 0.0, 1.0);
                 double bevel = 1.0 - 0.28 * Math.Abs(radialPos - 0.48) * 2.0;
                 double m = Math.Clamp(band * bevel, 0.0, 1.0);
 
-                // Interpolate metallic warm-neutral grays (#1C1A1D -> #988C92 -> #DCD4D8)
                 double r = m < 0.65 ? Lerp(28, 152, m / 0.65) : Lerp(152, 220, (m - 0.65) / 0.35);
                 double g = m < 0.65 ? Lerp(26, 140, m / 0.65) : Lerp(140, 212, (m - 0.65) / 0.35);
                 double b = m < 0.65 ? Lerp(29, 146, m / 0.65) : Lerp(146, 216, (m - 0.65) / 0.35);
 
-                // Premultiplied BGRA
-                px[idx]     = (byte)Math.Clamp(b * alpha, 0, 255);
+                px[idx] = (byte)Math.Clamp(b * alpha, 0, 255);
                 px[idx + 1] = (byte)Math.Clamp(g * alpha, 0, 255);
                 px[idx + 2] = (byte)Math.Clamp(r * alpha, 0, 255);
                 px[idx + 3] = (byte)Math.Clamp(255.0 * alpha, 0, 255);
             }
         }
 
-        BitmapSource bmp = BitmapSource.Create(
-            RingTexSize, RingTexSize, 96, 96, PixelFormats.Pbgra32, null, px, RingTexSize * 4);
+        BitmapSource bmp = BitmapSource.Create(RingTexSize, RingTexSize, 96, 96, PixelFormats.Pbgra32, null, px, RingTexSize * 4);
+        bmp.Freeze();
+        return bmp;
+    }
+
+    private static BitmapSource CreateExecutingBronzeRingBitmap()
+    {
+        byte[] px = new byte[RingTexSize * RingTexSize * 4];
+        double half = RingTexSize * 0.5;
+        double outerR = half - 0.5;
+        double innerR = outerR * (OrbSphereRadius / (OrbRingRadius + 0.8)) - 0.5;
+
+        for (int y = 0; y < RingTexSize; y++)
+        {
+            double dy = (y + 0.5) - half;
+            for (int x = 0; x < RingTexSize; x++)
+            {
+                double dx = (x + 0.5) - half;
+                double dist = Math.Sqrt(dx * dx + dy * dy);
+                int idx = (y * RingTexSize + x) * 4;
+                if (dist > outerR + 0.8 || dist < innerR - 0.8) continue;
+
+                double aOuter = SmoothStep(outerR + 0.7, outerR - 0.5, dist);
+                double aInner = SmoothStep(innerR - 0.7, innerR + 0.5, dist);
+                double alpha = aOuter * aInner;
+
+                double theta = Math.Atan2(dy, dx);
+                double rp = Math.Clamp((dist - innerR) / Math.Max(1.0, outerR - innerR), 0.0, 1.0);
+
+                double seg4 = Math.Abs(Math.Sin(2.0 * theta));
+                double notch = seg4 < 0.14 ? 1.0 : 0.0;
+                double tick = Math.Pow(Math.Max(0.0, Math.Cos(12.0 * theta)), 28.0);
+                double innerGlow = SmoothStep(0.32, 0.0, rp);
+                double outerEdge = SmoothStep(0.78, 0.96, rp) * (1.0 - notch * 0.7);
+                double bevel = 0.55 + 0.45 * Math.Cos(4.0 * theta - 0.35);
+
+                double r = Lerp(34, 88, bevel);
+                double g = Lerp(16, 40, bevel);
+                double b = Lerp(8, 16, bevel);
+
+                double glow = Math.Clamp(innerGlow * 0.95 + tick * 0.55 + outerEdge * 0.45 + notch * rp * 0.6, 0, 1);
+                r = Lerp(r, 255, glow);
+                g = Lerp(g, 146, glow * 0.92);
+                b = Lerp(b, 26, glow * 0.75);
+
+                px[idx] = (byte)Math.Clamp(b * alpha, 0, 255);
+                px[idx + 1] = (byte)Math.Clamp(g * alpha, 0, 255);
+                px[idx + 2] = (byte)Math.Clamp(r * alpha, 0, 255);
+                px[idx + 3] = (byte)Math.Clamp(255.0 * alpha, 0, 255);
+            }
+        }
+
+        BitmapSource bmp = BitmapSource.Create(RingTexSize, RingTexSize, 96, 96, PixelFormats.Pbgra32, null, px, RingTexSize * 4);
         bmp.Freeze();
         return bmp;
     }
 
     private static Brush CreateFrostFillBrush()
     {
-        // Milky frosted ends (44%) tapering to 22% across center span, matching UI.webp
         var b = new LinearGradientBrush
         {
             StartPoint = new Point(0, 0.5),
@@ -669,9 +923,9 @@ public sealed class CapsuleCanvasElement : FrameworkElement
             GradientStops =
             [
                 new GradientStop(Color.FromArgb(114, 255, 255, 255), 0.00),
-                new GradientStop(Color.FromArgb(72,  255, 255, 255), 0.22),
-                new GradientStop(Color.FromArgb(56,  255, 255, 255), 0.50),
-                new GradientStop(Color.FromArgb(72,  255, 255, 255), 0.78),
+                new GradientStop(Color.FromArgb(72, 255, 255, 255), 0.22),
+                new GradientStop(Color.FromArgb(56, 255, 255, 255), 0.50),
+                new GradientStop(Color.FromArgb(72, 255, 255, 255), 0.78),
                 new GradientStop(Color.FromArgb(114, 255, 255, 255), 1.00)
             ]
         };
@@ -688,7 +942,7 @@ public sealed class CapsuleCanvasElement : FrameworkElement
             GradientStops =
             [
                 new GradientStop(Color.FromArgb(30, 255, 255, 255), 0.0),
-                new GradientStop(Color.FromArgb(4,  255, 255, 255), 0.48),
+                new GradientStop(Color.FromArgb(4, 255, 255, 255), 0.48),
                 new GradientStop(Color.FromArgb(18, 255, 255, 255), 1.0)
             ]
         };
@@ -698,7 +952,6 @@ public sealed class CapsuleCanvasElement : FrameworkElement
 
     private static Brush CreateFrostNoiseBrush()
     {
-        // Deterministic 64x64 fine frost grain (alpha 5..9 / 255)
         const int sz = 64;
         byte[] px = new byte[sz * sz * 4];
         uint state = 0x06B17C05u;
@@ -748,7 +1001,6 @@ public sealed class CapsuleCanvasElement : FrameworkElement
 
     private static Brush CreateCoreBaseBrush()
     {
-        // Deep plum: #2d1320 top, #3b1627 middle-left, #28131f bottom
         var b = new LinearGradientBrush
         {
             StartPoint = new Point(0.25, 0),
@@ -766,7 +1018,6 @@ public sealed class CapsuleCanvasElement : FrameworkElement
 
     private static Brush CreateCoreRightGlowBrush()
     {
-        // #441e34 warm plum lift on right half of dark core
         var b = new RadialGradientBrush
         {
             Center = new Point(0.76, 0.50),
@@ -776,14 +1027,14 @@ public sealed class CapsuleCanvasElement : FrameworkElement
             GradientStops =
             [
                 new GradientStop(Color.FromArgb(185, 0x44, 0x1E, 0x34), 0.0),
-                new GradientStop(Color.FromArgb(0,   0x44, 0x1E, 0x34), 1.0)
+                new GradientStop(Color.FromArgb(0, 0x44, 0x1E, 0x34), 1.0)
             ]
         };
         b.Freeze();
         return b;
     }
 
-    private static Brush CreateOrbGlossBrush()
+    private static Brush CreateOrbGlossBrush(byte topAlpha)
     {
         var b = new LinearGradientBrush
         {
@@ -791,9 +1042,9 @@ public sealed class CapsuleCanvasElement : FrameworkElement
             EndPoint = new Point(0.5, 1.0),
             GradientStops =
             [
-                new GradientStop(Color.FromArgb(56, 255, 255, 255), 0.0),
-                new GradientStop(Color.FromArgb(15, 255, 255, 255), 0.55),
-                new GradientStop(Color.FromArgb(0,  255, 255, 255), 1.0)
+                new GradientStop(Color.FromArgb(topAlpha, 255, 255, 255), 0.0),
+                new GradientStop(Color.FromArgb((byte)(topAlpha * 0.27), 255, 255, 255), 0.55),
+                new GradientStop(Color.FromArgb(0, 255, 255, 255), 1.0)
             ]
         };
         b.Freeze();
