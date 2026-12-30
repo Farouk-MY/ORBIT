@@ -1,0 +1,40 @@
+{
+  "wpf": {
+    "process_count": 1,
+    "window_dpi": 120,
+    "scale_factor": 1.25,
+    "physical_window_px": [
+      325,
+      125
+    ],
+    "logical_window_px": [
+      260.0,
+      100.0
+    ],
+    "window_top_left_px": [
+      798,
+      10
+    ],
+    "static_rest_5s_cpu_percent": 0.0,
+    "static_rest_private_bytes_mb": 370.85
+  },
+  "tauri": {
+    "process_count": 7,
+    "window_dpi": 120,
+    "scale_factor": 1.25,
+    "physical_window_px": [
+      325,
+      125
+    ],
+    "logical_window_px": [
+      260.0,
+      100.0
+    ],
+    "window_top_left_px": [
+      798,
+      10
+    ],
+    "static_rest_5s_cpu_percent": 0.13,
+    "static_rest_private_bytes_mb": 166.71
+  }
+}

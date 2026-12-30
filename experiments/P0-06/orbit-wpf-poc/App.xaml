@@ -1,0 +1,36 @@
+<Application x:Class="Orbit.P006.Wpf.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <!-- Shared high-contrast WCAG 2.2 focus ring (2px solid #7DD3FC, 2px offset) -->
+        <Style x:Key="OrbitFocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border Margin="-2"
+                                BorderBrush="#7DD3FC"
+                                BorderThickness="2"
+                                CornerRadius="12"
+                                SnapsToDevicePixels="True" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Invisible semantic hit-target button preserving native WPF keyboard & UIA semantics -->
+        <Style x:Key="OrbitHitButtonStyle" TargetType="ButtonBase">
+            <Setter Property="Background" Value="#01000000" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource OrbitFocusVisual}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ButtonBase">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="11" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>

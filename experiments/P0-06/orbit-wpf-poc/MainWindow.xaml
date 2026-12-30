@@ -1,0 +1,125 @@
+<Window x:Class="Orbit.P006.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Orbit.P006.Wpf"
+        Title="ORBIT Capsule (WPF P0-06)"
+        Width="260" Height="100"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        Topmost="True"
+        ShowInTaskbar="False"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        MouseEnter="Window_MouseEnter"
+        MouseLeave="Window_MouseLeave"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        PreviewKeyUp="Window_PreviewKeyUp"
+        Closed="Window_Closed">
+
+    <Canvas Width="260" Height="100" Background="Transparent">
+        <!-- Custom DrawingContext Capsule Renderer (capsule top-left is at 20, 20; size 220 x 68) -->
+        <local:CapsuleCanvasElement x:Name="CapsuleSurface" Width="260" Height="100" />
+
+        <!-- Semantic accessible hit controls aligned to final compact 220x68 geometry -->
+        <Button x:Name="HouseBtn"
+                Style="{StaticResource OrbitHitButtonStyle}"
+                Canvas.Left="35.3" Canvas.Top="38.8"
+                Width="32" Height="32"
+                TabIndex="0"
+                AutomationProperties.Name="Open Mission Control (mock)"
+                AutomationProperties.HelpText="Toggles optional mock Mission Control badge"
+                ToolTip="Mission Control (mock)"
+                MouseEnter="HouseBtn_MouseEnter"
+                MouseLeave="HouseBtn_MouseLeave"
+                PreviewMouseLeftButtonDown="HouseBtn_PreviewMouseDown"
+                PreviewMouseLeftButtonUp="HouseBtn_PreviewMouseUp"
+                Click="HouseBtn_Click" />
+
+        <Button x:Name="OrbBtn"
+                Style="{StaticResource OrbitHitButtonStyle}"
+                Canvas.Left="84.5" Canvas.Top="35.0"
+                Width="38.5" Height="38.5"
+                TabIndex="1"
+                AutomationProperties.Name="ORBIT voice orb (mock)"
+                AutomationProperties.HelpText="1=Idle, 2=Listening, 3=Thinking, 4=Speaking, 5=Error, 6/E=Executing, D=Demo"
+                ToolTip="ORBIT Orb (1=Idle · 2=Listen · 3=Think · 4=Speak · 5=Error · 6/E=Exec · D=Demo)"
+                Click="OrbBtn_Click" />
+
+        <ToggleButton x:Name="MicSwitchBtn"
+                      Style="{StaticResource OrbitHitButtonStyle}"
+                      Canvas.Left="192.3" Canvas.Top="40.3"
+                      Width="30" Height="14"
+                      TabIndex="2"
+                      IsChecked="True"
+                      AutomationProperties.Name="Microphone and wake word (mock)"
+                      ToolTip="Microphone / Wake Word (mock)"
+                      PreviewMouseLeftButtonDown="MicSwitchBtn_PreviewMouseDown"
+                      PreviewMouseLeftButtonUp="MicSwitchBtn_PreviewMouseUp"
+                      Click="MicSwitchBtn_Click" />
+
+        <ToggleButton x:Name="GamingSwitchBtn"
+                      Style="{StaticResource OrbitHitButtonStyle}"
+                      Canvas.Left="192.3" Canvas.Top="54.4"
+                      Width="30" Height="14"
+                      TabIndex="3"
+                      IsChecked="False"
+                      AutomationProperties.Name="Gaming Mode (mock)"
+                      ToolTip="Gaming Mode (mock)"
+                      PreviewMouseLeftButtonDown="GamingSwitchBtn_PreviewMouseDown"
+                      PreviewMouseLeftButtonUp="GamingSwitchBtn_PreviewMouseUp"
+                      Click="GamingSwitchBtn_Click" />
+
+        <!-- Secondary Hover / Keyboard-Focus Controls (Settings, Collapse/Expand, Hide) -->
+        <Button x:Name="SettingsBtn"
+                Style="{StaticResource OrbitHitButtonStyle}"
+                Canvas.Left="168" Canvas.Top="2"
+                Width="20" Height="16"
+                TabIndex="4"
+                AutomationProperties.Name="Settings (mock)"
+                ToolTip="Mock status popover"
+                GotKeyboardFocus="SecondaryControl_GotKeyboardFocus"
+                LostKeyboardFocus="SecondaryControl_LostKeyboardFocus"
+                Click="SettingsBtn_Click" />
+
+        <Button x:Name="CollapseBtn"
+                Style="{StaticResource OrbitHitButtonStyle}"
+                Canvas.Left="188" Canvas.Top="2"
+                Width="20" Height="16"
+                TabIndex="5"
+                AutomationProperties.Name="Collapse or expand capsule"
+                ToolTip="Collapse / Expand capsule"
+                GotKeyboardFocus="SecondaryControl_GotKeyboardFocus"
+                LostKeyboardFocus="SecondaryControl_LostKeyboardFocus"
+                Click="CollapseBtn_Click" />
+
+        <Button x:Name="HideBtn"
+                Style="{StaticResource OrbitHitButtonStyle}"
+                Canvas.Left="208" Canvas.Top="2"
+                Width="20" Height="16"
+                TabIndex="6"
+                AutomationProperties.Name="Hide capsule (restores after 2 seconds)"
+                ToolTip="Hide capsule (auto-restores in 2s)"
+                GotKeyboardFocus="SecondaryControl_GotKeyboardFocus"
+                LostKeyboardFocus="SecondaryControl_LostKeyboardFocus"
+                Click="HideBtn_Click" />
+
+        <!-- Optional minimal mock popover inside top margin (never clipped inside 260x100) -->
+        <Border x:Name="MockPopover"
+                Visibility="Collapsed"
+                Canvas.Left="16" Canvas.Top="2"
+                Width="148" Height="16"
+                Background="#EB24121D"
+                BorderBrush="#59FFFFFF"
+                BorderThickness="1"
+                CornerRadius="8">
+            <TextBlock x:Name="MockPopoverText"
+                       Text="Mock Mission Control · Local only"
+                       Foreground="#F8FAFC"
+                       FontSize="8.5"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+        </Border>
+    </Canvas>
+</Window>

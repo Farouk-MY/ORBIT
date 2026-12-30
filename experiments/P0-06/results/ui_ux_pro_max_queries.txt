@@ -1,0 +1,360 @@
+==================================================================
+STYLE: glassmorphism dark
+==================================================================
+## UI Pro Max Search Results
+**Domain:** style | **Query:** glassmorphism dark
+**Source:** styles.csv | **Found:** 1 results
+
+### Result 1
+- **Style ID:** glassmorphism
+- **Style Category:** Glassmorphism
+- **Aliases:**
+- **Status:** active
+- **Parent Style ID:**
+- **Preferred Mode:** auto
+- **Type:** General
+- **Keywords:** Frosted glass, transparent, blurred background, layered, vibrant background, light source, depth, multi-layer
+- **Primary Colors:** Translucent white: rgba(255,255,255,0.1-0.3)
+- **Effects & Animation:** Backdrop blur (10-20px), subtle border (1px solid rgba white 0.2), light reflection, Z-depth
+- **Best For:** Modern SaaS, financial dashboards, high-end corporate, lifestyle apps, modal overlays, navigation
+- **Light Mode ✓:** supported
+- **Dark Mode ✓:** supported
+- **Performance:** cost:low|drivers:none
+- **Accessibility:** risk:conditional|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion
+- **Framework Compatibility:** tailwind|mui|chakra
+- **Complexity:** Medium
+- **AI Prompt Keywords:** Design a glassmorphic interface with frosted glass effect. Use backdrop blur (10-20px), translucent overlays (rgba 10-30% opacity), vibrant background colors, subtle borders, light source reflection, layered depth. Perfect for modern overlays and cards.
+- **CSS/Technical Keywords:** backdrop-filter: blur(15px), background: rgba(255, 255, 255, 0.15), border: 1px solid rgba(255,255,255,0.2), -webkit-backdrop-filter: blur(15px), z-index layering for depth
+- **Implementation Checklist:** ☐ Backdrop-filter blur 10-20px, ☐ Translucent white 15-30% opacity, ☐ Subtle border 1px light, ☐ Vibrant background verified, ☐ Text contrast 4.5:1 checked
+- **Design System Variables:** --blur-amount: 15px, --glass-opacity: 0.15, --border-color: rgba(255,255,255,0.2), --background: vibrant color, --text-color: light/dark based on BG
+
+
+==================================================================
+UX: animation reduced motion
+==================================================================
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** animation reduced motion
+**Source:** ux-guidelines.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Animation
+- **Issue:** Reduced Motion
+- **Platform:** All
+- **Description:** Respect user's motion preferences
+- **Do:** Check prefers-reduced-motion media query
+- **Don't:** Ignore accessibility motion settings
+- **Code Example Good:** @media (prefers-reduced-motion: reduce)
+- **Code Example Bad:** No motion query check
+- **Severity:** High
+
+### Result 2
+- **Category:** Animation
+- **Issue:** Excessive Motion
+- **Platform:** All
+- **Description:** Too many animations cause distraction and motion sickness
+- **Do:** Animate 1-2 key elements per view maximum
+- **Don't:** Animate everything that moves
+- **Code Example Good:** Single hero animation
+- **Code Example Bad:** animate-bounce on 5+ elements
+- **Severity:** High
+
+### Result 3
+- **Category:** Animation
+- **Issue:** Duration Timing
+- **Platform:** All
+- **Description:** Motion duration depends on distance complexity platform and user context
+- **Do:** Use shared motion tokens and test that feedback stays responsive
+- **Don't:** Present 150-300ms or any cutoff as a universal requirement
+- **Code Example Good:** transition-colors duration-200
+- **Code Example Bad:** One duration copied to every transition
+- **Severity:** Medium
+
+
+==================================================================
+UX: focus not obscured
+==================================================================
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** focus not obscured
+**Source:** ux-guidelines.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Accessibility
+- **Issue:** Focus Not Obscured (Enhanced)
+- **Platform:** Web
+- **Description:** WCAG 2.2 AAA requires keyboard focus to remain fully visible
+- **Do:** Keep the entire focused component unobscured by author-created content
+- **Don't:** Present this enhanced AAA criterion as an AA requirement or allow persistent UI to hide any part of focus
+- **Code Example Good:** close persistent overlay before focus moves behind it
+- **Code Example Bad:** sticky footer covers half the focused button
+- **Severity:** Medium
+
+### Result 2
+- **Category:** Accessibility
+- **Issue:** Focus Not Obscured (Minimum)
+- **Platform:** Web
+- **Description:** WCAG 2.2 AA requires keyboard focus to remain at least partially visible
+- **Do:** Offset sticky UI with scroll-padding and dismiss or move persistent overlays
+- **Don't:** Let headers footers banners or chat widgets fully cover focus
+- **Code Example Good:** scroll-padding-top: var(--header-height)
+- **Code Example Bad:** fixed overlay covers :focus
+- **Severity:** High
+
+### Result 3
+- **Category:** Accessibility
+- **Issue:** Focus Appearance
+- **Platform:** Web
+- **Description:** WCAG 2.2 AAA defines minimum area and contrast for focus indicators
+- **Do:** Use an indicator at least as large as a 2 CSS px perimeter with 3:1 state contrast
+- **Don't:** Present this enhanced AAA criterion as an AA requirement or use a thin low-contrast outline
+- **Code Example Good:** outline: 2px solid currentColor; outline-offset: 2px
+- **Code Example Bad:** box-shadow: 0 0 1px low-contrast
+- **Severity:** Medium
+
+
+==================================================================
+UX: dragging movements
+==================================================================
+## UI Pro Max Search Results
+**Domain:** ux | **Query:** dragging movements
+**Source:** ux-guidelines.csv | **Found:** 1 results
+
+### Result 1
+- **Category:** Accessibility
+- **Issue:** Dragging Movements
+- **Platform:** All
+- **Description:** WCAG 2.2 AA requires a single-pointer alternative for author-controlled drag operations
+- **Do:** Add buttons menus or tap-to-move controls and retain keyboard operation
+- **Don't:** Make dragging the only way to reorder resize or select
+- **Code Example Good:** Move up and Move down buttons beside drag handle
+- **Code Example Bad:** drag handle only
+- **Severity:** High
+
+
+==================================================================
+ICONS: icon button accessible label
+==================================================================
+## UI Pro Max Search Results
+**Domain:** icons | **Query:** icon button accessible label
+**Source:** icons.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Guideline
+- **Icon Name:** icon-context-accessibility
+- **Keywords:** decorative icon aria hidden, meaningful icon text alternative, icon button accessible label, accessible name, aria pressed, aria expanded, semantic context, phosphor, heroicons
+- **Library:** Phosphor (primary) + Heroicons (fallback)
+- **Import Code:** import { Question } from '@phosphor-icons/react'; import { QuestionMarkCircleIcon } from '@heroicons/react/24/outline';
+- **Usage:** Prefer the most semantically precise Phosphor icon, even if it is outside this curated subset. Use Heroicons only as a consistent fallback. Keep one visual family per surface. Context is chosen by use: if decorative beside visible text, set aria-hidden="true"; if meaningful without equivalent visible text, provide a text alternative; if inside an interactive control, give the control an accessible name and expose applicable state (for example aria-pressed or aria-expanded).
+- **Best For:** Contextual icon semantics, icon accessibility, and library fallback rules
+- **Style:** Outline
+- **Semantic Role:** guideline
+- **Allowed Contexts:** decorative|meaningful|interactive
+
+### Result 2
+- **Category:** Commerce
+- **Icon Name:** tag
+- **Keywords:** label price discount sale
+- **Library:** Phosphor
+- **Import Code:** import { Tag } from '@phosphor-icons/react'
+- **Usage:** <Tag size={20} weight="regular" />; Context is chosen by use: if decorative beside visible text, set aria-hidden="true"; if meaningful without equivalent visible text, provide a text alternative; if inside an interactive control, give the control an accessible name and expose applicable state (for example aria-pressed or aria-expanded).
+- **Best For:** Price tag label
+- **Style:** Outline
+- **Semantic Role:** meaningful
+- **Allowed Contexts:** decorative|meaningful|interactive
+
+### Result 3
+- **Category:** Style Config
+- **Icon Name:** bold-typography-icon-system
+- **Keywords:** bold typography, editorial, mono label, phosphor, weight regular, minimal, icon+label required, size 20–32
+- **Library:** Phosphor (react-native)
+- **Import Code:** import { ArrowRight } from 'phosphor-react-native'
+- **Usage:** <ArrowRight size={20} weight="regular" color={colors.accent} />; Context is chosen by use: if decorative beside visible text, set aria-hidden="true"; if meaningful without equivalent visible text, provide a text alternative; if inside an interactive control, give the control an accessible name and expose applicable state (for example aria-pressed or aria-expanded).
+- **Best For:** Bold Typography Mobile style: weight="regular". Size 20px for UI controls, 32px for feature anchors. Icons MUST be paired with a Mono-stack text label (JetBrains Mono). Standalone icons only allowed for standard navigation (e.g., Back arrow). Accent color #FF3D00 only.
+- **Style:** Outline
+- **Semantic Role:** meaningful
+- **Allowed Contexts:** decorative|meaningful|interactive
+
+
+==================================================================
+STACK WPF: transparent window rendering performance
+==================================================================
+## UI Pro Max Stack Guidelines
+**Stack:** wpf | **Query:** transparent window rendering performance
+**Source:** stacks/wpf.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** XAML
+- **Guideline:** Set x:Class on root element
+- **Description:** Connects XAML to its code-behind partial class
+- **Do:** x:Class on Window UserControl and Page
+- **Don't:** Missing x:Class or mismatched namespace
+- **Code Good:** <Window x:Class="MyApp.MainWindow">
+- **Code Bad:** <Window> without x:Class
+- **Severity:** High
+- **Docs URL:** https://learn.microsoft.com/en-us/dotnet/desktop/wpf/xaml/
+- **Applies To:** wpf current
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 2
+- **Category:** Commands
+- **Guideline:** Use InputBindings for keyboard shortcuts
+- **Description:** Bind keyboard gestures to commands without manual key handling
+- **Do:** KeyBinding inside Window.InputBindings
+- **Don't:** Custom key handling in PreviewKeyDown
+- **Code Good:** <Window.InputBindings><KeyBinding Key="S" Modifiers="Ctrl" Command="{Binding SaveCommand}"/></Window.InputBindings>
+- **Code Bad:** PreviewKeyDown handler checking for Ctrl+S
+- **Severity:** Medium
+- **Docs URL:** https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/commanding-overview
+- **Applies To:** wpf current
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 3
+- **Category:** Performance
+- **Guideline:** Profile with PerfView and Visual Studio
+- **Description:** Measure before optimizing
+- **Do:** Visual Studio diagnostic tools and PerfView
+- **Don't:** Guessing at performance bottlenecks
+- **Code Good:** Performance Profiler in Visual Studio (Alt+F2)
+- **Code Bad:** Optimize without profiling
+- **Severity:** Medium
+- **Docs URL:** https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/optimizing-wpf-application-performance
+- **Applies To:** wpf current
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+
+==================================================================
+STACK WPF: dpi accessibility focus
+==================================================================
+## UI Pro Max Stack Guidelines
+**Stack:** wpf | **Query:** dpi accessibility focus
+**Source:** stacks/wpf.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Accessibility
+- **Guideline:** Declare PerMonitorV2 DPI awareness
+- **Description:** WPF defaults to System-DPI-aware unless you opt into PerMonitorV2 via app.manifest
+- **Do:** app.manifest with dpiAwareness PerMonitorV2
+- **Don't:** Default System DPI awareness for Windows 10/11 apps
+- **Code Good:** <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness>
+- **Code Bad:** No app.manifest leaving app at System DPI
+- **Severity:** Medium
+- **Docs URL:** https://learn.microsoft.com/en-us/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows
+- **Applies To:** wpf current
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 2
+- **Category:** Accessibility
+- **Guideline:** Support DPI scaling
+- **Description:** Ensure UI is crisp at all display scale factors
+- **Do:** Device-independent units and vector graphics
+- **Don't:** Pixel-based bitmaps that blur at high DPI
+- **Code Good:** <Path Data="M 10,10 L 20,20"/> or DrawingImage
+- **Code Bad:** <Image Source="icon_32x32.png"/> at 200% scaling
+- **Severity:** Medium
+- **Docs URL:** https://learn.microsoft.com/en-us/dotnet/desktop/wpf/graphics-multimedia/graphics
+- **Applies To:** wpf current
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 3
+- **Category:** Architecture
+- **Guideline:** Keep code-behind minimal
+- **Description:** Code-behind should only contain view-specific logic
+- **Do:** View logic like focus management and animations in code-behind
+- **Don't:** Business logic and data access in code-behind
+- **Code Good:** Loaded handler that sets initial focus
+- **Code Bad:** Loaded handler that calls database and populates grid
+- **Severity:** Medium
+- **Docs URL:** https://learn.microsoft.com/en-us/dotnet/desktop/wpf/xaml/
+- **Applies To:** wpf current
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+
+==================================================================
+STACK REACT: animation rerender ref
+==================================================================
+## UI Pro Max Stack Guidelines
+**Stack:** react | **Query:** animation rerender ref
+**Source:** stacks/react.csv | **Found:** 2 results
+
+### Result 1
+- **Category:** Components
+- **Guideline:** Pass ref as a prop
+- **Description:** React 19 supports ref as a prop; this is the current path for exposing DOM nodes.
+- **Do:** Accept ref as a normal prop in new components
+- **Don't:** Reach for forwardRef in new code
+- **Code Good:** function Input({ ref, ...props }) { return <input ref={ref} {...props} /> }
+- **Code Bad:** const Input = forwardRef(function Input(props, ref) { ... })
+- **Severity:** Medium
+- **Docs URL:** https://react.dev/reference/react/forwardRef
+- **Applies To:** react 19.2.x
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 2
+- **Category:** Forms
+- **Guideline:** Controlled components for forms
+- **Description:** Use state to control form inputs
+- **Do:** value + onChange for inputs
+- **Don't:** Uncontrolled inputs with refs
+- **Code Good:** <input value={val} onChange={setVal}>
+- **Code Bad:** <input ref={inputRef}>
+- **Severity:** Medium
+- **Docs URL:** https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable
+- **Applies To:** react 19.2.x
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+
+==================================================================
+STACK REACT: accessibility keyboard focus
+==================================================================
+## UI Pro Max Stack Guidelines
+**Stack:** react | **Query:** accessibility keyboard focus
+**Source:** stacks/react.csv | **Found:** 3 results
+
+### Result 1
+- **Category:** Accessibility
+- **Guideline:** Manage focus properly
+- **Description:** Handle focus for modals dialogs
+- **Do:** Focus trap in modals return focus on close
+- **Don't:** No focus management
+- **Code Good:** useEffect to focus input
+- **Code Bad:** Modal without focus trap
+- **Severity:** High
+- **Docs URL:** https://react.dev/reference/react/useRef
+- **Applies To:** react 19.2.x
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 2
+- **Category:** Accessibility
+- **Guideline:** Use semantic HTML
+- **Description:** Use semantic HTML elements for their intended behavior.
+- **Do:** button for clicks nav for navigation
+- **Don't:** div with onClick for buttons
+- **Code Good:** <button onClick={...}>
+- **Code Bad:** <div onClick={...}>
+- **Severity:** High
+- **Docs URL:** https://react.dev/reference/react-dom/components#all-html-components
+- **Applies To:** react 19.2.x
+- **Status:** active
+- **Verified At:** 2026-08-13
+
+### Result 3
+- **Category:** Accessibility
+- **Guideline:** Label form controls
+- **Description:** Associate labels with inputs
+- **Do:** htmlFor matching input id
+- **Don't:** Placeholder as only label
+- **Code Good:** <label htmlFor="email">Email</label>
+- **Code Bad:** <input placeholder="Email"/>
+- **Severity:** High
+- **Docs URL:** https://react.dev/reference/react-dom/components/input
+- **Applies To:** react 19.2.x
+- **Status:** active
+- **Verified At:** 2026-08-13

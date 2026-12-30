@@ -1,0 +1,115 @@
+:root {
+  /* Final compact runtime tokens (220x68 capsule inside 260x100 window) per UI_DESIGN_SPEC.md */
+  --orbit-capsule-w: 220px;
+  --orbit-capsule-h: 68px;
+  --orbit-win-w: 260px;
+  --orbit-win-h: 100px;
+  --orbit-frost-end-alpha: rgba(255, 255, 255, 0.44);
+  --orbit-frost-mid-alpha: rgba(255, 255, 255, 0.24);
+  --orbit-frost-border-hi: rgba(255, 255, 255, 0.62);
+  --orbit-frost-border-lo: rgba(255, 255, 255, 0.26);
+  --orbit-core-top: #2d1320;
+  --orbit-core-mid-left: #3b1627;
+  --orbit-core-right: #441e34;
+  --orbit-core-bottom: #28131f;
+  --orbit-orb-yellow: #e2c36a;
+  --orbit-orb-orange: #e39c60;
+  --orbit-orb-pink: #e75a80;
+  --orbit-orb-magenta: #c927a9;
+  --orbit-orb-purple: #600499;
+  --orbit-orb-blue: #015fb3;
+  --orbit-orb-green: #04b17d;
+  --orbit-orb-cyan: #55b7b9;
+  --orbit-orb-teal: #0783a7;
+  --orbit-ring-dark: #1c1a1d;
+  --orbit-ring-mid: #5b5358;
+  --orbit-ring-light: #988c92;
+  --orbit-ring-spec: #dcd4d8;
+  --orbit-glyph-white: #f7f7f9;
+  --orbit-focus-ring: #7dd3fc;
+  --orbit-font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body,
+#root {
+  width: var(--orbit-win-w);
+  height: var(--orbit-win-h);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: var(--orbit-font-family);
+}
+
+.orbit-stage {
+  position: relative;
+  width: var(--orbit-win-w);
+  height: var(--orbit-win-h);
+  background: transparent;
+}
+
+/* Optional CSS backdrop-filter test surface (Section 12 verification only) */
+.orbit-css-backdrop-pill {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: var(--orbit-capsule-w);
+  height: var(--orbit-capsule-h);
+  border-radius: 34px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.orbit-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--orbit-win-w);
+  height: var(--orbit-win-h);
+  pointer-events: none;
+}
+
+/* Invisible semantic accessible controls aligned 1:1 with WPF Canvas coordinates */
+.orbit-hit-btn {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: rgba(0, 0, 0, 0.004);
+  border-radius: 11px;
+  cursor: pointer;
+  outline: none;
+}
+
+.orbit-hit-btn:focus-visible {
+  outline: 2px solid var(--orbit-focus-ring);
+  outline-offset: 1px;
+}
+
+.orbit-mock-popover {
+  position: absolute;
+  left: 16px;
+  top: 2px;
+  width: 148px;
+  height: 16px;
+  border-radius: 8px;
+  background: rgba(36, 18, 29, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #f8fafc;
+  font-size: 8.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}

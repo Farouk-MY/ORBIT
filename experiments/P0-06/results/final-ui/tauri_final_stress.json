@@ -1,0 +1,13 @@
+{
+  "candidate": "tauri2-react-ts",
+  "executed_at_utc": "2026-12-30T23:24:17.231Z",
+  "show_hide_cycles": 20,
+  "collapse_expand_cycles": 20,
+  "state_transitions": 10,
+  "window_visible_at_end": true,
+  "is_collapsed_at_end": false,
+  "js_heap_bytes_before": 3474861,
+  "js_heap_bytes_after": 4958247,
+  "growth_percent": 42.69,
+  "crashed": false
+}
