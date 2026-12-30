@@ -1,18 +1,20 @@
 # ORBIT — Status
 
 - **Phase:** Phase 0 (validation & spikes — partial execution in progress). No product code exists.
-- **Next gate:** owner reviews `P0-06` (`WPF vs Tauri 2` visual parity, `ABAB` benchmark & `D-007` recommendation — `D-007` remains `PROPOSED`/Open) and decides `D-007`, plus reviews the `P0-09` `M1b` hook-safety remediation / physical `M1–M3` validation status; `P0-05` Part A human recordings stand at `35/200` (`ar-TN` only; `165/200` remaining). No other Phase 0 spikes (`P0-19` added to plan only; `P0-07`, `P0-19`, `P0-02`–`P0-04`, `P0-14`) or Phase 1 work are approved.
+- **Next gate:** execute `P0-07` (persistent Tauri 2 + React + TypeScript Windows desktop shell lifecycle, tray, global hotkey, `WS_EX_NOACTIVATE` focus preservation, Gaming Mode / hidden WebView2 lifecycle, Mission Control & Settings foundations, and `.NET 10` local Named Pipe IPC contract/stub) on branch `feat/p0-07-tauri-shell-lifecycle`; `P0-09` physical `M1–M3` validation remains deferred (not a blocker for `P0-07`); `P0-05` remains closed for its experimental scope (`35/200` `ar-TN` human recordings). No other Phase 0 spikes (`P0-19`, `P0-02`–`P0-04`, `P0-08`, `P0-10`–`P0-18`) or Phase 1 product work are approved.
 - **Approved work:**
-  - `P0-05` (Part A: local recording tool, Studio, audio remediation & offline local ASR/VAD benchmark) — **remediation + post-audit lifecycle integrity remediation (`32/32` lifecycle + `21/21` regression tests PASS), Silero VAD, derived GGML F16 conversion & `ar-TN` (`n=35`) CPU benchmark PASSED; human recordings `35/200` (`ar-TN` only)**.
-  - `P0-06` (WPF `.NET 10` vs Tauri 2 `React + TypeScript` floating capsule prototype, visual/motion parity & comparative `ABAB` performance/stability benchmark) — **COMPLETED (`PASS`; post-reboot cold start & second display DPI scale `NOT MEASURED`; `D-007` remains `PROPOSED`/Open awaiting owner decision)**.
+  - `P0-05` (Part A: local recording tool, Studio, audio remediation & offline local ASR/VAD benchmark) — **CLOSED for experimental scope: remediation + post-audit lifecycle integrity remediation (`32/32` lifecycle + `21/21` regression tests PASS), Silero VAD, derived GGML F16 conversion & `ar-TN` (`n=35`) CPU benchmark PASSED; human recordings `35/200` (`ar-TN` only)**.
+  - `P0-06` (WPF `.NET 10` vs Tauri 2 `React + TypeScript` floating capsule prototype, visual/motion parity, `220 × 68` final compact refinement, 4 procedural orb reference shaders & comparative `ABAB` performance/stability benchmark) — **COMPLETED & MERGED TO `main` (`PR #1`, merge commit `2204d55af819c9c638aa4f4c038a34b61e60a9c6`; `D-007` finalized to Tauri 2 + React + TypeScript UI shell with `.NET 10` Core/Policy Broker)**.
+  - `P0-07` (Persistent Tauri 2 + React + TypeScript Windows desktop shell lifecycle, tray, global hotkey, `WS_EX_NOACTIVATE` focus safety, Gaming Mode / WebView2 hidden lifecycle, Mission Control & Settings foundations, and `.NET 10` local Named Pipe IPC contract/stub on `feat/p0-07-tauri-shell-lifecycle`) — **APPROVED & IN PROGRESS**.
   - `P0-09` (`v2.1` targeted remediation & automated execution; `results/` and `results-v2.1/` preserved immutably) — **automated scope PASSED**.
-  - `P0-09` (manual physical HID checks `M1–M3` harness implementation & attended execution; `WH_KEYBOARD_LL`/`WH_MOUSE_LL` retained) — **harness implemented; final safety review found `M1b` hook defects → remediated & built (`0` warnings, `0` errors); NOT executed; physical execution requires separate owner approval**.
+  - `P0-09` (manual physical HID checks `M1–M3` harness implementation & attended execution; `WH_KEYBOARD_LL`/`WH_MOUSE_LL` retained) — **DEFERRED for later review (not a blocker for `P0-07`)**.
 - **Confirmed owner decisions:**
   - `D-006`: **Confirmed (Yes)** — Voice must NEVER approve R3 actions.
+  - `D-007`: **Confirmed (Owner + Spike P0-06, 2026-12-31)** — **Tauri 2 + React + TypeScript** selected for the desktop UI shell (with Rust/Windows APIs where justified), **.NET 10** retained for Core and Policy Broker over local Windows Named Pipes, and the Native WPF prototype preserved in `experiments/P0-06/orbit-wpf-poc/` (with re-evaluation preserved if measured production behavior changes materially; shell-only numbers do not establish whole-application `PERF` gate acceptance).
   - `D-021`: **Confirmed (Yes)** — Gaming Mode disables wake word by default; Push-to-Talk remains available.
   - `P0-19`: Added to Phase 0 plan only (not approved to run yet).
   - `Q-01`: Resolved via `P0-01` read-only inspection (`Windows 11 Pro 26H2`, Build `26300.10253`, 64-bit).
-  - `Q-02`–`Q-10` & `D-007`: **Open** (recommended defaults are not treated as approved decisions).
+  - `Q-02`–`Q-10`: **Open** (recommended defaults are not treated as approved decisions).
 
 ## Approval log
 | Date | Gate or spikes | Spend cap | Notes |
@@ -22,6 +24,7 @@
 | 2026-12-26 | Phase 0: `P0-09` (`v2.1` targeted remediation & automated execution only; preserve `results/`, write to `results-v2.1/`, exclude manual `M1–M3`) | \$0 | Authorized writes to `experiments/P0-09/` and `STATUS.md` only; zero new dependencies |
 | 2026-12-26 | Phase 0: `P0-09` manual physical HID checks (`M1–M3` implementation in `ScratchWindow` harness & attended execution only; keep `WH_KEYBOARD_LL`/`WH_MOUSE_LL` retained) | \$0 | Authorized writes to `experiments/P0-09/` and `STATUS.md` only; zero new dependencies; results isolated in `results-manual/` |
 | 2026-12-30 | Phase 0: `P0-06` (`WPF .NET 10` vs `Tauri 2 + React + TypeScript` capsule comparison, visual/motion parity & `ABAB` benchmark on branch `feat/p0-06-wpf-tauri-comparison`) | \$0 | Mock-only UI & simulated `voice-envelope.json` motion; zero mic/ASR/Broker/hooks; `P0-05` & `P0-09` untouched; `D-007` remains `PROPOSED` |
+| 2026-12-31 | Phase 0: `P0-06` PR merge (`PR #1` → `main` @ `2204d55`), `D-007` finalization (Tauri 2 + React + TS UI shell + `.NET 10` Core/Broker), and `P0-07` persistent desktop shell lifecycle on `feat/p0-07-tauri-shell-lifecycle` | \$0 | Shell lifecycle, tray, global hotkey, `WS_EX_NOACTIVATE` focus preservation, Gaming Mode / hidden WebView2 lifecycle, Mission Control & Settings foundations, and `.NET 10` Named Pipe contract/stub; no mic/ASR/TTS/AI/R3/Broker policy bypass; `P0-05` & `P0-09` untouched |
 
 ## Last session
 - **Date:** 2026-12-30
