@@ -357,6 +357,18 @@ export function SettingsView() {
       const candidate = formatAcceleratorFromEvent(ev);
       if (!candidate) return;
 
+      // Never capture the protected Policy Broker Emergency Stop combination into the draft.
+      if (candidate.toLowerCase() === "ctrl+alt+backspace") {
+        setIsRecordingShortcut(false);
+        setDraftDirty(false);
+        if (snap) setShortcutDraft(snap.shortcut.configured_shortcut);
+        setStatusMsg({
+          kind: "error",
+          text: "Ctrl+Alt+Backspace is reserved exclusively for the Policy Broker Emergency Stop and cannot be assigned.",
+        });
+        return;
+      }
+
       setShortcutDraft(candidate);
       setDraftDirty(true);
       setIsRecordingShortcut(false);

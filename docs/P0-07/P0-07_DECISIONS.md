@@ -15,14 +15,14 @@
 
 ---
 
-## 2. Recorded Document Governance Discrepancy (`Part A2` Compliance)
+## 2. Reconciled Governance Decisions (`D-006`, `D-021`)
 
-During inspection of [STATUS.md](../../STATUS.md) and [FINAL_DECISIONS_AND_OPEN_QUESTIONS.md](../FINAL_DECISIONS_AND_OPEN_QUESTIONS.md), the following status-column discrepancy was identified and intentionally **not** silently rewritten (per `Part A2`):
+During initial `P0-07` drafting, [STATUS.md](../../STATUS.md) recorded `D-006` and `D-021` as confirmed while [FINAL_DECISIONS_AND_OPEN_QUESTIONS.md](../FINAL_DECISIONS_AND_OPEN_QUESTIONS.md) still displayed `Proposed — confirm`. Both documents are now reconciled (`2026-12-31`):
 
-| Decision ID | `STATUS.md` Record | `docs/FINAL_DECISIONS_AND_OPEN_QUESTIONS.md` Table Text | Enforced `P0-07` Behavior (Stricter Safety Rule) |
-|---|---|---|---|
-| **`D-006`** | **Confirmed (Yes)** — Voice must NEVER approve R3 actions | `Proposed — confirm` | **Strictly enforced (`D-006` = YES):** Voice never approves R3 actions; `P0-07` implements zero voice/R3 approval commands and explicitly rejects authoritative UI IPC messages. |
-| **`D-021`** | **Confirmed (Yes)** — Gaming Mode disables wake word by default; Push-to-Talk remains available | `Proposed — confirm` | **Strictly enforced (`D-021` = YES):** Gaming Mode is a real shell state that hides/suppresses the capsule overlay by default, installs zero global keyboard/mouse hooks, and documents wake-word-off / PTT-only target semantics without claiming audio engine connection. |
+| Decision ID | Reconciled Status | Final Wording & Enforced `P0-07` Behavior |
+|---|---|---|
+| **`D-006`** | **Owner (Confirmed)** | Voice must NEVER approve R3 actions. Authorization remains under the Policy Broker. `P0-07` implements zero voice/R3 approval commands and rejects authoritative UI IPC messages. |
+| **`D-021`** | **Owner (Confirmed)** | Gaming Mode disables the wake word by default. Push-to-Talk remains available. `P0-07` hides/suppresses the capsule overlay by default, installs zero global keyboard/mouse hooks, and documents wake-word-off / PTT-only semantics without claiming audio engine connection. |
 
 ---
 
@@ -38,5 +38,5 @@ During inspection of [STATUS.md](../../STATUS.md) and [FINAL_DECISIONS_AND_OPEN_
 | `P007-D06` | Focus preservation & Alt+Tab exclusion | Win32 `WS_EX_NOACTIVATE \| WS_EX_TOOLWINDOW` (no `WS_EX_APPWINDOW`), `WM_MOUSEACTIVATE -> MA_NOACTIVATE` subclass, `SW_SHOWNOACTIVATE` / `SWP_NOACTIVATE`, custom non-activating Rust drag, and React `onMouseDown` `preventDefault` | Prevents focus theft across show/hide, clicks, switches, and dragging while omitting the mini-capsule from Alt+Tab and taskbar. |
 | `P007-D07` | Transparent margin click-through | Rust `30 Hz` analytic rounded-pill + secondary-bar SDF hit-tester toggling `WS_EX_TRANSPARENT` (`set_ignore_cursor_events`), paused (`0 Hz`) when hidden | Preserves anti-aliased pill borders and soft shadows (unlike 1-bit `SetWindowRgn`) while passing outer transparent clicks directly to underlying apps. |
 | `P007-D08` | Hidden WebView2 lifecycle | `ICoreWebView2Controller::put_IsVisible(FALSE)` + `ICoreWebView2_3::TrySuspend` via `with_webview` (`webview2-com 0.39.1`), recording live callback `isSuccessful` & `IsSuspended` telemetry | Reuses `wry 0.58.3`'s exact `webview2-com` version with zero extra crates and records verified runtime outcome rather than assuming suspension succeeded. |
-| `P007-D09` | Local `.NET 10` IPC | `\\.\pipe\Orbit.Core.P007.v1.<UserSid>` with `CurrentUserOnly` + explicit current-user SID allow & `NetworkSid` deny `PipeSecurity`, `uint32` length-prefixed UTF-8 JSON (`≤ 64 KiB`, `2 s` timeout), intent allowlist only | Satisfies `D-010`, `Part M2`, and `Part M3`; proves UI cannot send authoritative commands (`ApproveR3`, `ForceAuthorizeAction`, `BypassBroker`, `OverridePolicy`). |
+| `P007-D09` | Local `.NET 10` IPC | `\\.\pipe\Orbit.Core.P007.v1.<UserSid>` with protected `PipeSecurity` DACL (current-user SID `FullControl` allow, explicit `NetworkSid` deny; `.NET` forbids combining `PipeOptions.CurrentUserOnly` with explicit `PipeSecurity`), `uint32` length-prefixed UTF-8 JSON (`≤ 64 KiB`, `2 s` timeout), intent allowlist only; `D-010` per-launch ephemeral secret tracked as a prerequisite before production Core integration | Enforces `Part M2`/`M3` and `D-006` on the contract stub; proves UI cannot send authoritative commands (`ApproveR3`, `ForceAuthorizeAction`, `BypassBroker`, `OverridePolicy`). |
 | `P007-D10` | Disconnected engine honesty | Mic switch persists `voice_input_requested` preference and explicitly displays `"Voice engine not connected yet (P0-07 shell only)"`; `"guardian"` orb state rejected unless source tag is authorized Core host | Satisfies `Part A3`, `Part A4`, and `Part E2`: every control works meaningfully without faking microphone capture, AI execution, or Guardian protection. |
