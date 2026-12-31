@@ -1,0 +1,56 @@
+{
+  "suite": "Orbit.P007.CoreIpcStub.SelfTests",
+  "executed_at_utc": "2026-12-31T00:05:58.3710418\u002B00:00",
+  "dotnet_version": "10.0.16",
+  "all_passed": true,
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "cases": [
+    {
+      "Id": "SR01_PipeAcl_CurrentUserAllowed_NetworkSidExplicitlyDenied",
+      "Passed": true,
+      "Detail": "userAllow=True, networkDeny=True, worldAllow=False, protectedDacl=True"
+    },
+    {
+      "Id": "SR02_ValidIntents_RoundTrip_AckAndStatus",
+      "Passed": true,
+      "Detail": "All 6 permitted UI intents round-tripped cleanly with versioned ack/status envelopes."
+    },
+    {
+      "Id": "SR03_D006_ForbiddenAuthorityCommands_DeterministicallyRejected",
+      "Passed": true,
+      "Detail": "All 4 forbidden authoritative commands (ApproveR3, ForceAuthorizeAction, BypassBroker, OverridePolicy) rejected with ERR_AUTHORITY_VIOLATION_DENIED."
+    },
+    {
+      "Id": "SR04_UnknownIntentAndNonIntentKind_Rejected",
+      "Passed": true,
+      "Detail": "unknownType=rejection:ERR_UNKNOWN_UI_INTENT, nonIntentKind=rejection:ERR_UI_KIND_FORBIDDEN"
+    },
+    {
+      "Id": "SR05_MalformedJsonPayload_FailClosed",
+      "Passed": true,
+      "Detail": "Response=rejection:ERR_MALFORMED_JSON"
+    },
+    {
+      "Id": "SR06_SchemaVersionMismatch_Rejected",
+      "Passed": true,
+      "Detail": "Response=rejection:ERR_SCHEMA_VERSION_MISMATCH"
+    },
+    {
+      "Id": "SR07_OversizedFrameAbove64KiB_DisconnectedFailClosed",
+      "Passed": true,
+      "Detail": "oversizedReadBytes=0, subsequentPing=ack:PingAck"
+    },
+    {
+      "Id": "SR08_ZeroLengthFrame_DisconnectedFailClosed",
+      "Passed": true,
+      "Detail": "zeroLenReadBytes=0, subsequentPing=ack:PingAck"
+    },
+    {
+      "Id": "SR09_ClientAbruptDisconnectAndReconnect_ServerRecoversCleanly",
+      "Passed": true,
+      "Detail": "postAbortReconnect=ack:PingAck"
+    }
+  ]
+}
