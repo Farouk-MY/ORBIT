@@ -593,8 +593,8 @@ pub fn open_or_focus_settings(app: &AppHandle) -> Result<ShellRuntimeSnapshot, S
                 WebviewUrl::App(PathBuf::from("index.html#settings")),
             )
             .title("ORBIT — Shell Settings")
-            .inner_size(640.0, 580.0)
-            .min_inner_size(560.0, 500.0)
+            .inner_size(740.0, 560.0)
+            .min_inner_size(640.0, 480.0)
             .center()
             .decorations(true)
             .transparent(false)

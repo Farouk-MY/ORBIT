@@ -52,7 +52,7 @@
 - `Start with Windows` is **`false` (unchecked) by default**, verified `true` in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` when explicitly enabled, verified removed (`false`) when disabled, and **left disabled (`false`)** after testing.
 
 ### AC-07 — `.NET 10` Named Pipe IPC & Security Audit (`Part M`, `Part N`)
-- `.NET 10` stub binds `\\.\pipe\Orbit.Core.P007.v1.<UserSid>` with `CurrentUserOnly` + explicit current-user SID allow and `NetworkSid` deny ACL.
+- `.NET 10` stub binds `\\.\pipe\Orbit.Core.P007.v1.<UserSid>` with a protected `PipeSecurity` DACL granting `FullControl` only to the current user SID and explicitly denying `NetworkSid` (`S-1-5-2`) — `.NET` `NamedPipeServerStreamAcl.Create` cannot combine `PipeOptions.CurrentUserOnly` with an explicit `PipeSecurity` instance, while `.NET` test clients also use `PipeOptions.CurrentUserOnly`. Per-launch ephemeral secret binding (`D-010`) remains a required follow-up before production Core integration.
 - Shell connects, exchanges versioned intents (`OpenMissionControl`, `SetGamingMode`, `SetCapsuleVisibility`, `VoiceInputRequested`, `Ping`), and survives stub offline/disconnect/restart without hanging.
 - Malformed JSON, oversized frames (`> 64 KiB`), wrong schema versions, and forbidden authoritative commands (`ApproveR3`, `ForceAuthorizeAction`, `BypassBroker`, `OverridePolicy`) are deterministically rejected and logged in automated tests.
 - Per-window Tauri capability audit (`docs/P0-07/P0-07_SECURITY_REVIEW.md`) confirms least privilege across `"main"`, `"mission-control"`, and `"settings"`.

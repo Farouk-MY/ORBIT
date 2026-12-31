@@ -59,3 +59,31 @@ When no fullscreen video is playing, the owner can launch `orbit-shell.exe` dire
 1. Right-click the System Tray icon (`ORBIT`) and verify `Show Capsule`, `Hide Capsule`, `Open Mission Control`, `Settings`, `Gaming Mode (D-021)`, `Start with Windows` (unchecked), and `Exit ORBIT`.
 2. Click the House icon to inspect Mission Control and press `Verify Guardian Authority Gate` (should reject cleanly).
 3. Click `Exit ORBIT` and confirm `orbit-shell.exe` disappears cleanly from Task Manager.
+
+---
+
+## 4. `v2` Reconciliation & Redesigned Settings Evidence (`2026-12-31`)
+
+Added without modifying historical `live_verification_report.json` or `raw-results.json`.
+
+- **Primary `v2` Report:** [live_verification_report_v2.json](../evidence/live_verification_report_v2.json)
+- **Clean `PrintWindow` Screenshots (`evidence/v2/` — zero desktop/media background):**
+  - [settings_general.png](../evidence/v2/settings_general.png)
+  - [settings_shortcuts.png](../evidence/v2/settings_shortcuts.png)
+  - [settings_gaming.png](../evidence/v2/settings_gaming.png)
+  - [settings_advanced.png](../evidence/v2/settings_advanced.png)
+  - [mission_control.png](../evidence/v2/mission_control.png)
+  - [capsule_printwindow.png](../evidence/v2/capsule_printwindow.png)
+- **`v2` Live Check Results (`8/10 PASS`, `2` affected solely by active owner fullscreen window):**
+  - `dotnet10_ipc_ping`: **`PASS`** (`4.645 ms`, `ack:PingAck`)
+  - `mission_control_focus`: **`PASS`** (`fg_hwnd == mission_control_hwnd`)
+  - `transparent_click_through`: **`PASS`** (`clicks: 0→1`, `focus_preserved = true`)
+  - `mic_preference_no_real_mic`: **`PASS`** (`true→false`, `focus_preserved = true`)
+  - `capsule_collapse_expand`: **`PASS`** (`collapsed_ok = true`, `expanded_ok = true`, `focus_preserved = true`)
+  - `gaming_mode_sync`: **`PASS`** (`focus_preserved = true`, `gaming_on_hidden = true`, `gaming_off_restored = true`)
+  - `hidden_webview2_resume`: **`PASS`** (`hidden_suspended = true`, `resume_latency_ms = 0.361 ms`, `resumed_visible = true`)
+  - `zero_orphans`: **`PASS`** (`0` remaining)
+  - `settings_focus`: **`BLOCKED` (environment)** — owner's fullscreen window remained active under Windows foreground-lock rules; all 4 tabs switched cleanly via UIA `InvokePattern` and captured via `PrintWindow`.
+  - `fullscreen_suppression_and_restoration`: **`PARTIAL` (environment)** — probe window triggered `borderless_fullscreen` suppression (`suppressed = true`), and `restored_kind` remained `borderless_fullscreen` after probe exit because the owner's fullscreen window remained active underneath.
+  - `300 s` hidden soak (`v2`, [raw-soak-v2.json](../benchmarks/raw-soak-v2.json)): **`PASS` with environment note** — `post_soak_resume_latency_ms = 0.311 ms`, **`post_soak_visible_at_350ms = true`**, then re-suppressed at `1250 ms` (`post_soak_fullscreen_suppressed_at_1250ms = true`, `borderless_fullscreen`), `0` orphans.
+  - System Tray native popup visual capture: **`NOT CAPTURED`** (requires attended right-click).
