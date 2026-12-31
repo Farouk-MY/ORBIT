@@ -1,0 +1,364 @@
+{
+  "ExecutedAtUtc": "2026-12-31T01:45:48.3903334\u002B00:00",
+  "Mode": "auto-verify",
+  "OsDescription": "Microsoft Windows 10.0.26300",
+  "OverlayExStyleHex": "0x080800A8",
+  "RawInputRunning": true,
+  "RawInputMouseRegistered": true,
+  "RawInputKeyboardRegistered": true,
+  "RawInputTouchpadRegistered": true,
+  "RawInputError": null,
+  "SupplementalMouseHookInstalled": true,
+  "SupplementalMouseHookError": null,
+  "EvidenceBoundaryNote": "Automated arbitration checks use explicit internal simulation (SIMULATED_INTERNAL_TEST), NOT real physical hardware evidence. Run --interactive-demo for attended physical mouse, touchpad, and keyboard verification.",
+  "TrajectoryBenchmarks": [
+    {
+      "TargetHz": 60,
+      "Frames": 27,
+      "ActualElapsedMs": 447.8,
+      "AchievedHz": 60.3,
+      "FrameIntervalP50Ms": 15.71,
+      "FrameIntervalP95Ms": 28.76,
+      "UserCursorDriftPx": 0
+    },
+    {
+      "TargetHz": 120,
+      "Frames": 48,
+      "ActualElapsedMs": 408.39,
+      "AchievedHz": 117.5,
+      "FrameIntervalP50Ms": 7.21,
+      "FrameIntervalP95Ms": 17.21,
+      "UserCursorDriftPx": 0
+    }
+  ],
+  "Steps": [
+    {
+      "StepName": "UIA_InvokePattern_Button",
+      "Category": "AUTOMATED",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1235,
+        "Y": 762
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1235,
+        "Y": 762
+      },
+      "AgentCursorBefore": {
+        "X": 533,
+        "Y": 291
+      },
+      "AgentCursorAfter": {
+        "X": 305,
+        "Y": 290
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "UIA_Invoke",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "ExternalTargetVerified",
+      "DurationMs": 90.312,
+      "DetectionLatencyMs": null,
+      "TransitionLatencyMs": null,
+      "QueueCancelLatencyMs": null,
+      "TotalTakeoverLatencyMs": null,
+      "Detail": "InvokePattern dispatched; externalVerified=True"
+    },
+    {
+      "StepName": "UIA_TogglePattern_CheckBox",
+      "Category": "AUTOMATED",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1235,
+        "Y": 762
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1235,
+        "Y": 762
+      },
+      "AgentCursorBefore": {
+        "X": 305,
+        "Y": 290
+      },
+      "AgentCursorAfter": {
+        "X": 533,
+        "Y": 291
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "UIA_Toggle",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "ExternalTargetVerified",
+      "DurationMs": 48.085,
+      "DetectionLatencyMs": null,
+      "TransitionLatencyMs": null,
+      "QueueCancelLatencyMs": null,
+      "TotalTakeoverLatencyMs": null,
+      "Detail": "Off -\u003E On; externalVerified=True"
+    },
+    {
+      "StepName": "UIA_ValuePattern_TextInput",
+      "Category": "AUTOMATED",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1235,
+        "Y": 762
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1235,
+        "Y": 762
+      },
+      "AgentCursorBefore": {
+        "X": 533,
+        "Y": 291
+      },
+      "AgentCursorAfter": {
+        "X": 425,
+        "Y": 360
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "UIA_Value",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "ExternalTargetVerified",
+      "DurationMs": 39.859,
+      "DetectionLatencyMs": null,
+      "TransitionLatencyMs": null,
+      "QueueCancelLatencyMs": null,
+      "TotalTakeoverLatencyMs": null,
+      "Detail": "readBackLen=33; externalVerified=True"
+    },
+    {
+      "StepName": "UIA_ScrollPattern_ListBox",
+      "Category": "AUTOMATED",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1235,
+        "Y": 762
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1235,
+        "Y": 762
+      },
+      "AgentCursorBefore": {
+        "X": 425,
+        "Y": 360
+      },
+      "AgentCursorAfter": {
+        "X": 739,
+        "Y": 378
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "UIA_Scroll",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "ExternalTargetVerified",
+      "DurationMs": 54.135,
+      "DetectionLatencyMs": null,
+      "TransitionLatencyMs": null,
+      "QueueCancelLatencyMs": null,
+      "TotalTakeoverLatencyMs": null,
+      "Detail": "pct 0,0 -\u003E 21,9; externalVerified=True"
+    },
+    {
+      "StepName": "Negative_CustomCanvas_FailClosed_GuideMode",
+      "Category": "AUTOMATED",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1235,
+        "Y": 762
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1235,
+        "Y": 762
+      },
+      "AgentCursorBefore": {
+        "X": 426,
+        "Y": 432
+      },
+      "AgentCursorAfter": {
+        "X": 426,
+        "Y": 432
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "GuideMode_NoSupportedPattern",
+      "UserInputSource": "NONE",
+      "TargetResponded": false,
+      "PostconditionState": "GuideMode_UnsupportedTarget",
+      "DurationMs": 50.48,
+      "DetectionLatencyMs": null,
+      "TransitionLatencyMs": null,
+      "QueueCancelLatencyMs": null,
+      "TotalTakeoverLatencyMs": null,
+      "Detail": "Target exposes no Invoke/Value/Toggle UIA pattern. Failing closed to Guide Mode / Copy Card (no SendInput fallback)."
+    },
+    {
+      "StepName": "Negative_StaleTarget_TargetMismatch",
+      "Category": "AUTOMATED",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1235,
+        "Y": 762
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1235,
+        "Y": 762
+      },
+      "AgentCursorBefore": {
+        "X": 0,
+        "Y": 0
+      },
+      "AgentCursorAfter": {
+        "X": 0,
+        "Y": 0
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "UIA_None",
+      "UserInputSource": "NONE",
+      "TargetResponded": false,
+      "PostconditionState": "TargetMismatch",
+      "DurationMs": 0.001,
+      "DetectionLatencyMs": null,
+      "TransitionLatencyMs": null,
+      "QueueCancelLatencyMs": null,
+      "TotalTakeoverLatencyMs": null,
+      "Detail": "Target HWND is invalid or closed."
+    },
+    {
+      "StepName": "Simulated_Takeover_QueueCancel_EpochRace",
+      "Category": "SIMULATED_ARBITRATION",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1235,
+        "Y": 762
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1235,
+        "Y": 762
+      },
+      "AgentCursorBefore": {
+        "X": 426,
+        "Y": 432
+      },
+      "AgentCursorAfter": {
+        "X": 426,
+        "Y": 432
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "AgentQueueAndEpoch",
+      "UserInputSource": "SIMULATED_INTERNAL_TEST (NOT physical hardware)",
+      "TargetResponded": true,
+      "PostconditionState": "AgentPaused",
+      "DurationMs": 0.4633,
+      "DetectionLatencyMs": 0.3666,
+      "TransitionLatencyMs": 0.3672,
+      "QueueCancelLatencyMs": 0.3717,
+      "TotalTakeoverLatencyMs": 0.4633,
+      "Detail": "staleDequeued=False; releaseNote=Logical agent-owned drag flag cleared (zero synthetic SendInput emitted)"
+    },
+    {
+      "StepName": "NoAutoResume_AfterTakeover",
+      "Category": "AUTOMATED",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1235,
+        "Y": 762
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1235,
+        "Y": 762
+      },
+      "AgentCursorBefore": {
+        "X": 0,
+        "Y": 0
+      },
+      "AgentCursorAfter": {
+        "X": 0,
+        "Y": 0
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "ArbitratorPolicy",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "AgentPaused",
+      "DurationMs": 250,
+      "DetectionLatencyMs": null,
+      "TransitionLatencyMs": null,
+      "QueueCancelLatencyMs": null,
+      "TotalTakeoverLatencyMs": null,
+      "Detail": "Blocked while AgentPaused"
+    },
+    {
+      "StepName": "GamingMode_SuspendsAndRequiresExplicitResume",
+      "Category": "AUTOMATED",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1235,
+        "Y": 762
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1235,
+        "Y": 762
+      },
+      "AgentCursorBefore": {
+        "X": 0,
+        "Y": 0
+      },
+      "AgentCursorAfter": {
+        "X": 0,
+        "Y": 0
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "ArbitratorPolicy",
+      "UserInputSource": "EXPLICIT_RESUME",
+      "TargetResponded": true,
+      "PostconditionState": "Idle",
+      "DurationMs": 0,
+      "DetectionLatencyMs": null,
+      "TransitionLatencyMs": null,
+      "QueueCancelLatencyMs": null,
+      "TotalTakeoverLatencyMs": null,
+      "Detail": "blockedWhileGaming=True, resumedAfterClear=True"
+    },
+    {
+      "StepName": "EmergencyStop_ReleasesFlagsAndStops",
+      "Category": "AUTOMATED",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1235,
+        "Y": 762
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1235,
+        "Y": 762
+      },
+      "AgentCursorBefore": {
+        "X": 0,
+        "Y": 0
+      },
+      "AgentCursorAfter": {
+        "X": 0,
+        "Y": 0
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "EmergencyStop",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "Stopped",
+      "DurationMs": 0,
+      "DetectionLatencyMs": null,
+      "TransitionLatencyMs": null,
+      "QueueCancelLatencyMs": null,
+      "TotalTakeoverLatencyMs": null,
+      "Detail": "Zero agent flags held; zero SendInput emitted"
+    }
+  ],
+  "AllAutomatedPassed": true,
+  "RawMouseEventsObserved": 0,
+  "RawKeyboardEventsObserved": 0,
+  "RawTouchpadEventsObserved": 0,
+  "RawZeroDeviceHandleEvents": 0,
+  "RawDroppedPackets": 0,
+  "HookUnflaggedEventsObserved": 0,
+  "HookInjectedEventsObserved": 0
+}
