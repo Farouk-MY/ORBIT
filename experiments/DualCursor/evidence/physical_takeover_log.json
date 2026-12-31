@@ -1,0 +1,99 @@
+{
+  "SavedAtUtc": "2026-12-31T13:21:35.7005769\u002B00:00",
+  "RawMouseEvents": 2696,
+  "RawKeyboardEvents": 4,
+  "RawTouchpadEvents": 681,
+  "RawZeroDeviceHandleEvents": 430,
+  "Samples": [
+    {
+      "TimestampUtc": "2026-12-31T13:20:36.3967136\u002B00:00",
+      "SourceTag": "RawInput_PrecisionTouchpad_DeviceHandlePresent",
+      "ConfidenceNote": "Unverified hardware handle (RAWINPUTHEADER lacks native injected flag)",
+      "DetectionLatencyMs": 0.0067,
+      "TransitionLatencyMs": 0.0135,
+      "QueueCancelLatencyMs": 0.021,
+      "TotalTakeoverLatencyMs": 0.1666,
+      "WasAgentOwnedFlagHeld": false
+    },
+    {
+      "TimestampUtc": "2026-12-31T13:20:45.4746935\u002B00:00",
+      "SourceTag": "RawInput_Keyboard_DeviceHandlePresent",
+      "ConfidenceNote": "Unverified hardware handle (RAWINPUTHEADER lacks native injected flag)",
+      "DetectionLatencyMs": 0.0031,
+      "TransitionLatencyMs": 0.0036,
+      "QueueCancelLatencyMs": 0.0043,
+      "TotalTakeoverLatencyMs": 0.005,
+      "WasAgentOwnedFlagHeld": false
+    },
+    {
+      "TimestampUtc": "2026-12-31T13:20:52.2975080\u002B00:00",
+      "SourceTag": "Derived_NotMarkedInjected_PossiblePhysical",
+      "ConfidenceNote": "Derived from MSLLHOOKSTRUCT.flags LLMHF_INJECTED==0 (not conclusive hardware proof)",
+      "DetectionLatencyMs": 0.0028,
+      "TransitionLatencyMs": 0.0035,
+      "QueueCancelLatencyMs": 0.0043,
+      "TotalTakeoverLatencyMs": 0.1063,
+      "WasAgentOwnedFlagHeld": false
+    },
+    {
+      "TimestampUtc": "2026-12-31T13:20:59.3823902\u002B00:00",
+      "SourceTag": "RawInput_Mouse_DeviceHandlePresent",
+      "ConfidenceNote": "Unverified hardware handle (RAWINPUTHEADER lacks native injected flag)",
+      "DetectionLatencyMs": 0.0039,
+      "TransitionLatencyMs": 0.0043,
+      "QueueCancelLatencyMs": 0.0055,
+      "TotalTakeoverLatencyMs": 0.0238,
+      "WasAgentOwnedFlagHeld": false
+    },
+    {
+      "TimestampUtc": "2026-12-31T13:21:02.9784940\u002B00:00",
+      "SourceTag": "Derived_NotMarkedInjected_PossiblePhysical",
+      "ConfidenceNote": "Derived from MSLLHOOKSTRUCT.flags LLMHF_INJECTED==0 (not conclusive hardware proof)",
+      "DetectionLatencyMs": 0.0034,
+      "TransitionLatencyMs": 0.0042,
+      "QueueCancelLatencyMs": 0.0051,
+      "TotalTakeoverLatencyMs": 0.0237,
+      "WasAgentOwnedFlagHeld": false
+    },
+    {
+      "TimestampUtc": "2026-12-31T13:21:07.9364974\u002B00:00",
+      "SourceTag": "RawInput_PrecisionTouchpad_DeviceHandlePresent",
+      "ConfidenceNote": "Unverified hardware handle (RAWINPUTHEADER lacks native injected flag)",
+      "DetectionLatencyMs": 0.0032,
+      "TransitionLatencyMs": 0.0038,
+      "QueueCancelLatencyMs": 0.0046,
+      "TotalTakeoverLatencyMs": 0.2774,
+      "WasAgentOwnedFlagHeld": false
+    },
+    {
+      "TimestampUtc": "2026-12-31T13:21:13.9965884\u002B00:00",
+      "SourceTag": "Derived_NotMarkedInjected_PossiblePhysical",
+      "ConfidenceNote": "Derived from MSLLHOOKSTRUCT.flags LLMHF_INJECTED==0 (not conclusive hardware proof)",
+      "DetectionLatencyMs": 0.0039,
+      "TransitionLatencyMs": 0.0049,
+      "QueueCancelLatencyMs": 0.0065,
+      "TotalTakeoverLatencyMs": 0.0639,
+      "WasAgentOwnedFlagHeld": false
+    },
+    {
+      "TimestampUtc": "2026-12-31T13:21:18.5554600\u002B00:00",
+      "SourceTag": "Derived_NotMarkedInjected_PossiblePhysical",
+      "ConfidenceNote": "Derived from MSLLHOOKSTRUCT.flags LLMHF_INJECTED==0 (not conclusive hardware proof)",
+      "DetectionLatencyMs": 0.0017,
+      "TransitionLatencyMs": 0.0021,
+      "QueueCancelLatencyMs": 0.0029,
+      "TotalTakeoverLatencyMs": 0.0108,
+      "WasAgentOwnedFlagHeld": false
+    },
+    {
+      "TimestampUtc": "2026-12-31T13:21:23.4374895\u002B00:00",
+      "SourceTag": "RawInput_Keyboard_DeviceHandlePresent",
+      "ConfidenceNote": "Unverified hardware handle (RAWINPUTHEADER lacks native injected flag)",
+      "DetectionLatencyMs": 0.004,
+      "TransitionLatencyMs": 0.0047,
+      "QueueCancelLatencyMs": 0.0055,
+      "TotalTakeoverLatencyMs": 0.322,
+      "WasAgentOwnedFlagHeld": false
+    }
+  ]
+}

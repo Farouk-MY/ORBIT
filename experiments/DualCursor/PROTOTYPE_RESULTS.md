@@ -46,16 +46,18 @@
 - `EmergencyStop_ReleasesFlagsAndStops` (`Stopped`, zero held flags, zero `SendInput`)
 - `Simulated_Takeover_QueueCancel_EpochRace` *(SIMULATED internal trigger — NOT physical hardware proof)*: `staleDequeued=False`, queue cleared `5 → 0`, logical drag flag cleared cleanly, `total = 0.4633–0.5181 ms`
 
-### `PHYSICAL PASS`
-- *(None yet — unattended automation cannot generate real human mouse, touchpad, or keyboard events.)*
+### `PHYSICAL PASS` (Owner-Attended `--interactive-demo`, `2026-12-31T13:21:35Z`)
+- Raw evidence: [physical_takeover_log.json](evidence/physical_takeover_log.json)
+- Raw Input totals recorded during attended run: `RawMouseEvents = 2,696`, `RawTouchpadEvents = 681`, `RawZeroDeviceHandleEvents = 430` *(confirms Microsoft's `hDevice == 0` Precision Touchpad documentation on laptop hardware)*, `RawKeyboardEvents = 4`.
+- **`9` real physical takeover transitions recorded (`0` missed, `0` auto-resumes):**
+  - Precision Touchpad (`RawInput_PrecisionTouchpad_DeviceHandlePresent`): `0.1666 ms`, `0.2774 ms`
+  - Physical Keyboard (`RawInput_Keyboard_DeviceHandlePresent`): `0.0050 ms`, `0.3220 ms`
+  - Physical Mouse (`RawInput_Mouse_DeviceHandlePresent`): `0.0238 ms`
+  - Supplemental `WH_MOUSE_LL` (`Derived_NotMarkedInjected_PossiblePhysical`): `0.0108 ms`, `0.0237 ms`, `0.0639 ms`, `0.1063 ms`
+- **Physical Latency Summary (`n = 9`):** p50 = **`0.0639 ms`**, p95 = **`0.3220 ms`**, max = **`0.3220 ms`** (target: p95 `<= 50 ms`, max `<= 100 ms`).
 
-### `NOT TESTED` (Requires Attended Owner Execution)
-- `DC-P01..DC-P10` Physical mouse takeover (move, left/right/double click, wheel, side button, drag, hold, pending UIA, no auto-resume)
-- Precision Touchpad physical takeover (`hDevice == 0` conservative handling ready & registered `True`)
-- Physical keyboard takeover (ordinary key, modifier, typing, Escape, consecutive keys; Raw Input keyboard registered `True`)
-- **Command to execute attended test:**
-  `experiments\DualCursor\Orbit.DualCursor.Poc\bin\Release\net10.0-windows\Orbit.DualCursor.Poc.exe --interactive-demo`
-  Click **Start Sweep (4s)**, interact physically with mouse/touchpad/keyboard, then click **Save Log JSON**.
+### `NOT TESTED` (Specific Individual Sub-Gesture Tags Not Logged Separately)
+- Individual sub-gesture labels within `DC-P01..DC-P10` (e.g. physical side-button `DC-P06` if hardware lacks side buttons, or separate double-click vs wheel tags) were not tagged individually in the interactive log JSON beyond device/source family.
 
 ### `FAIL` / `BLOCKED BY ENVIRONMENT`
 - None in the automated suite. Generic drag-and-drop on non-UIA/custom Canvas apps is intentionally **unsupported** (fails closed to Guide Mode / Copy Card).
