@@ -206,6 +206,8 @@ impl Default for ShellSettings {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ShellRuntimeSnapshot {
     pub pid: u32,
+    pub capsule_hwnd: isize,
+    pub ex_style_hex: String,
     pub process_entry_utc_ms: u128,
     pub snapshot_utc_ms: u128,
     pub startup_to_first_frame_ms: Option<f64>,

@@ -1,0 +1,193 @@
+{
+  "executed_at_utc": "2026-12-31T00:50:32.3708712+00:00",
+  "tests": {
+    "hotkey_conflict_detected_gracefully": {
+      "passed": true,
+      "external_holder_registered": true,
+      "shell_shortcut_status": "conflict_or_failed",
+      "shell_error_reported": true
+    },
+    "offscreen_bounds_clamped_on_startup": {
+      "passed": true,
+      "requested_x": 9500,
+      "requested_y": 4200,
+      "clamped_x": 1595,
+      "clamped_y": 955,
+      "dpi": 120
+    },
+    "dotnet10_named_pipe_live_connection": {
+      "passed": true,
+      "rtt_ms": 4.789,
+      "last_core_message": "ack:PingAck"
+    },
+    "emergency_stop_hotkey_unclaimed_by_shell": {
+      "passed": true,
+      "vk_back_available": true
+    },
+    "single_instance_second_launch_forwarding": {
+      "passed": true,
+      "orbit_shell_process_count": 1,
+      "activations_before": 1,
+      "activations_after": 2
+    },
+    "win32_noactivate_and_alttab_toolwindow_styles": {
+      "passed": true,
+      "hwnd": 3277538,
+      "ex_style_hex": "0x080801B8",
+      "ws_ex_noactivate": true,
+      "ws_ex_toolwindow": true,
+      "ws_ex_appwindow": false
+    },
+    "transparent_margin_click_through": {
+      "passed": false,
+      "clicks_before": 0,
+      "clicks_after": 0
+    },
+    "global_hotkey_toggle_and_webview2_trysuspend": {
+      "passed": true,
+      "hidden_lifecycle": "Suspended",
+      "trysuspend_attempts": 4,
+      "trysuspend_successes": 4,
+      "trysuspend_last_is_successful": true,
+      "resume_latency_ms": 0.369,
+      "focus_preserved": true
+    },
+    "close_button_hides_to_tray_and_recovers": {
+      "passed": true,
+      "focus_preserved": true
+    },
+    "mission_control_and_settings_activating_windows": {
+      "passed": true,
+      "mission_control_hwnd": 3409758,
+      "settings_hwnd": 1509198,
+      "mission_control_focused": false,
+      "settings_focused": false
+    },
+    "shortcut_reconfiguration": {
+      "passed": true,
+      "reconfigured_to": "Ctrl+Shift+O",
+      "restored_to": "Ctrl+Alt+O"
+    },
+    "windows_startup_opt_in_and_left_disabled": {
+      "passed": true,
+      "default_off": true,
+      "hkcu_run_present_when_enabled": true,
+      "hkcu_run_removed_when_disabled": true
+    },
+    "fullscreen_suppression_and_maximized_distinction": {
+      "passed": false,
+      "maximized_classification": "maximized_desktop_window",
+      "maximized_kept_visible": true,
+      "borderless_classification": "borderless_fullscreen",
+      "borderless_suppressed": true,
+      "auto_restored_after_fullscreen": false
+    },
+    "position_persistence_hotkey_unregister_and_zero_orphans": {
+      "passed": true,
+      "hotkey_unregistered_on_exit": true,
+      "persisted_x": 797,
+      "restored_x": 797,
+      "persisted_y": 10,
+      "restored_y": 10,
+      "orphan_orbit_shell_processes": 0
+    }
+  },
+  "focus_trials": [
+    {
+      "target": "transparent_outer_corner_(6,92)",
+      "fg_before": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "fg_after": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "focus_preserved": true,
+      "underlying_clicks_before": 0,
+      "underlying_clicks_after": 0,
+      "click_passed_through": false
+    },
+    {
+      "target": "orb_center",
+      "fg_before": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "fg_after": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "focus_preserved": true
+    },
+    {
+      "target": "waveform_area",
+      "fg_before": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "fg_after": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "focus_preserved": true
+    },
+    {
+      "target": "microphone_switch",
+      "fg_before": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "fg_after": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "focus_preserved": true,
+      "mic_pref_toggled": false
+    },
+    {
+      "target": "secondary_collapse_and_orb_expand",
+      "fg_before": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "fg_after": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "focus_preserved": true,
+      "collapsed_ok": false,
+      "expanded_ok": true
+    },
+    {
+      "target": "non_activating_capsule_drag",
+      "fg_before": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "fg_after": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "focus_preserved": true,
+      "moved_x_from": 797,
+      "moved_x_to": 797
+    },
+    {
+      "target": "gaming_mode_switch_on",
+      "fg_before": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "fg_after": {
+        "hwnd": 11599932,
+        "pid": 27596
+      },
+      "focus_preserved": true,
+      "gaming_mode_activated": false,
+      "capsule_hidden_in_gaming_mode": true,
+      "gaming_mode_restored": true
+    }
+  ],
+  "all_passed": false
+}

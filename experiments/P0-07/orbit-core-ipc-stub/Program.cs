@@ -63,7 +63,7 @@ public static class Program
 
         await using SecureNamedPipeHost host = new(pipeOverride, workerCount: 2);
         host.Start();
-        Console.WriteLine($"READY pipe={host.PipeFullPath} pid={Environment.ProcessId}");
+        Console.WriteLine($"READY pipe=\\\\.\\pipe\\Orbit.Core.P007.v1.<CURRENT_USER_SID> pid={Environment.ProcessId}");
 
         using CancellationTokenSource cts = new(TimeSpan.FromSeconds(durationSeconds));
         Console.CancelKeyPress += (_, e) =>

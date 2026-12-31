@@ -4,7 +4,9 @@ import { CapsuleShellApp } from "./CapsuleShellApp";
 import { MissionControlView } from "./MissionControlView";
 import { SettingsView } from "./SettingsView";
 
-const viewParam = new URLSearchParams(window.location.search).get("view");
+const hashView = window.location.hash.replace(/^#/, "");
+const queryView = new URLSearchParams(window.location.search).get("view");
+const viewParam = hashView || queryView;
 
 function RootRouter() {
   if (viewParam === "mission-control") {

@@ -63,6 +63,8 @@ export interface IpcRuntimeStatus {
 
 export interface ShellRuntimeSnapshot {
   pid: number;
+  capsule_hwnd: number;
+  ex_style_hex: string;
   process_entry_utc_ms: number;
   snapshot_utc_ms: number;
   startup_to_first_frame_ms: number | null;

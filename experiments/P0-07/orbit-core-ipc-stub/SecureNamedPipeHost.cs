@@ -215,6 +215,20 @@ public sealed class SecureNamedPipeHost : IAsyncDisposable
 
         await stream.WriteAsync(respFrame, ct).ConfigureAwait(false);
         await stream.FlushAsync(ct).ConfigureAwait(false);
+        // Wait for the client to drain the response bytes before Disconnect() tears down the buffer.
+        // Without WaitForPipeDrain, Windows Named Pipes discard unread server-written bytes on Disconnect().
+        try
+        {
+            await Task.Run(stream.WaitForPipeDrain, ct).ConfigureAwait(false);
+        }
+        catch (IOException)
+        {
+            // Client disconnected early before draining
+        }
+        catch (OperationCanceledException)
+        {
+            // Bounded turn timeout
+        }
     }
 
     private static async Task<bool> ReadExactOrEofAsync(Stream stream, byte[] buffer, CancellationToken ct)

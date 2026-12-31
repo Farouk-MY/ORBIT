@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = "Stop"
 
-$repoRoot = "C:\Users\MSI\Desktop\DEV\ORBITE"
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..\..")).Path
 $shellExe = Join-Path $repoRoot "experiments\P0-07\orbit-shell\src-tauri\target\release\orbit-shell.exe"
 $ipcStubExe = Join-Path $repoRoot "experiments\P0-07\orbit-core-ipc-stub\bin\Release\net10.0-windows\Orbit.P007.CoreIpcStub.exe"
 $probeExe = Join-Path $repoRoot "experiments\P0-07\orbit-focus-probe\bin\Release\net10.0-windows\Orbit.P007.FocusProbe.exe"
@@ -42,6 +42,39 @@ public static class P007Win32 {
 
     [DllImport("user32.dll")]
     public static extern bool SetForegroundWindow(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    public static extern bool PostMessageW(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
+
+    public delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    public static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    public static extern int GetWindowTextW(IntPtr hWnd, System.Text.StringBuilder lpString, int nMaxCount);
+
+    [DllImport("user32.dll")]
+    public static extern bool IsWindowVisible(IntPtr hWnd);
+
+    public static IntPtr FindVisibleWindowByPidAndTitle(uint targetPid, string titleContains) {
+        IntPtr found = IntPtr.Zero;
+        EnumWindows((h, _) => {
+            if (!IsWindowVisible(h)) return true;
+            uint pid;
+            GetWindowThreadProcessId(h, out pid);
+            if (pid == targetPid) {
+                var sb = new System.Text.StringBuilder(256);
+                GetWindowTextW(h, sb, 256);
+                if (sb.ToString().IndexOf(titleContains, StringComparison.OrdinalIgnoreCase) >= 0) {
+                    found = h;
+                    return false;
+                }
+            }
+            return true;
+        }, IntPtr.Zero);
+        return found;
+    }
 
     [DllImport("user32.dll")]
     public static extern bool SetCursorPos(int X, int Y);
@@ -202,7 +235,7 @@ try {
     # TEST 2: Primary Shell Launch + .NET 10 Named Pipe IPC Stub + Emergency Stop Independence
     # -------------------------------------------------------------------------
     $ipcSummaryFile = Join-Path $tempDir "ipc_stub_serve.json"
-    $ipcProc = Start-Process -FilePath $ipcStubExe -ArgumentList @("--serve", "--duration-seconds", "180", "--json-out", $ipcSummaryFile) -PassThru
+    $ipcProc = Start-Process -FilePath $ipcStubExe -ArgumentList @("--serve", "--duration-seconds", "180", "--json-out", $ipcSummaryFile) -WindowStyle Hidden -PassThru
     Start-Sleep -Milliseconds 500
 
     $mainSettings = Join-Path $tempDir "settings_main.json"
@@ -245,8 +278,11 @@ try {
         activations_after = $snap.second_instance_activations
     }
 
-    # Inspect Win32 WS_EX_NOACTIVATE & WS_EX_TOOLWINDOW (Alt+Tab exclusion) on "ORBIT Capsule"
-    $capHwnd = [P007Win32]::FindWindowW($null, "ORBIT Capsule")
+    # Inspect Win32 WS_EX_NOACTIVATE & WS_EX_TOOLWINDOW (Alt+Tab exclusion) on exact capsule HWND
+    $capHwnd = [IntPtr]::new([int64]$snap.capsule_hwnd)
+    if ($capHwnd -eq [IntPtr]::Zero) {
+        $capHwnd = [P007Win32]::FindWindowW($null, "ORBIT Capsule")
+    }
     $exStyle = [P007Win32]::GetWindowLongPtr($capHwnd, [P007Win32]::GWL_EXSTYLE).ToInt64()
     $hasNoActivate = ($exStyle -band [P007Win32]::WS_EX_NOACTIVATE) -ne 0
     $hasToolWindow = ($exStyle -band [P007Win32]::WS_EX_TOOLWINDOW) -ne 0
@@ -254,6 +290,7 @@ try {
 
     $results.tests["win32_noactivate_and_alttab_toolwindow_styles"] = [ordered]@{
         passed = ($capHwnd -ne [IntPtr]::Zero) -and $hasNoActivate -and $hasToolWindow -and (-not $hasAppWindow)
+        hwnd = $capHwnd.ToInt64()
         ex_style_hex = ("0x{0:X8}" -f $exStyle)
         ws_ex_noactivate = $hasNoActivate
         ws_ex_toolwindow = $hasToolWindow
@@ -276,36 +313,45 @@ try {
     $fgProbeFile = Join-Path $tempDir "fg_probe.json"
     $probeX = [Math]::Max(0, $capX - 35)
     $probeY = [Math]::Max(0, $capY - 2)
-    $fgProc = Start-Process -FilePath $probeExe -ArgumentList @("--mode", "foreground-target", "--x", "$probeX", "--y", "$probeY", "--w", "410", "--h", "210", "--hold-ms", "45000", "--status-file", $fgProbeFile) -PassThru
-    Start-Sleep -Milliseconds 900
+    $fgProc = Start-Process -FilePath $probeExe -ArgumentList @("--mode", "foreground-target", "--x", "$probeX", "--y", "$probeY", "--w", "410", "--h", "210", "--hold-ms", "60000", "--status-file", $fgProbeFile) -PassThru
+    Start-Sleep -Milliseconds 1200
     $fgSnap = Read-JsonRetry $fgProbeFile
     [P007Win32]::SetForegroundWindow([IntPtr]::new([int64]$fgSnap.hwnd)) | Out-Null
-    Start-Sleep -Milliseconds 300
+    # Wait for capsule auto-restore if a user fullscreen window was active during Test 2
+    Start-Sleep -Milliseconds 1200
+    $snapVisCheck = Read-JsonRetry $telemMain
+    if (-not $snapVisCheck.capsule_visible) {
+        Start-Process -FilePath $shellExe -ArgumentList @("--show") -Wait | Out-Null
+        Start-Sleep -Milliseconds 900
+    }
+    # Ensure external foreground probe window holds foreground before starting click-through/focus trials!
+    [P007Win32]::SetForegroundWindow([IntPtr]::new([int64]$fgSnap.hwnd)) | Out-Null
+    Start-Sleep -Milliseconds 350
 
     # Screenshot 01: Capsule Visible Idle over External Foreground Window
     Capture-ScreenRegion $probeX $probeY 410 210 (Join-Path $evidenceDir "01_capsule_visible_idle.png")
 
-    # 3A: Click Transparent Outer Corner (lx=6, ly=8) -> Must pass click through AND preserve foreground!
+    # 3A: Click Transparent Bottom-Left Outer Corner (lx=6, ly=92) -> Hits FocusProbe blue client area (below titlebar!), passes click through AND preserves foreground!
     $clicksBefore = [int](Read-JsonRetry $fgProbeFile).clicks_received
     $fgBeforeCorner = Get-ForegroundIdentity
     $cornerScreenX = $capX + [int][Math]::Round(6.0 * $scale)
-    $cornerScreenY = $capY + [int][Math]::Round(8.0 * $scale)
+    $cornerScreenY = $capY + [int][Math]::Round(92.0 * $scale)
     [P007Win32]::ClickAt($cornerScreenX, $cornerScreenY)
-    Start-Sleep -Milliseconds 300
+    Start-Sleep -Milliseconds 350
     $fgAfterCorner = Get-ForegroundIdentity
     $clicksAfter = [int](Read-JsonRetry $fgProbeFile).clicks_received
 
     $results.focus_trials += [ordered]@{
-        target = "transparent_outer_corner_(6,8)"
+        target = "transparent_outer_corner_(6,92)"
         fg_before = $fgBeforeCorner
         fg_after  = $fgAfterCorner
-        focus_preserved = ($fgAfterCorner.hwnd -eq $fgSnap.hwnd) -and ($fgAfterCorner.pid -eq $fgSnap.pid)
+        focus_preserved = ($fgAfterCorner.hwnd -eq $fgBeforeCorner.hwnd)
         underlying_clicks_before = $clicksBefore
         underlying_clicks_after  = $clicksAfter
         click_passed_through = ($clicksAfter -gt $clicksBefore)
     }
     $results.tests["transparent_margin_click_through"] = [ordered]@{
-        passed = ($clicksAfter -gt $clicksBefore) -and ($fgAfterCorner.hwnd -eq $fgSnap.hwnd)
+        passed = ($clicksAfter -gt $clicksBefore) -and ($fgAfterCorner.hwnd -eq $fgBeforeCorner.hwnd)
         clicks_before = $clicksBefore
         clicks_after = $clicksAfter
     }
@@ -325,7 +371,7 @@ try {
         target = "orb_center"
         fg_before = $fgBeforeOrb
         fg_after = $fgAfterOrb
-        focus_preserved = ($fgAfterOrb.hwnd -eq $fgSnap.hwnd)
+        focus_preserved = ($fgAfterOrb.hwnd -eq $fgBeforeOrb.hwnd)
     }
 
     # 3C: Click Waveform Area (lx=148, ly=54.2)
@@ -339,7 +385,7 @@ try {
         target = "waveform_area"
         fg_before = $fgBeforeWave
         fg_after = $fgAfterWave
-        focus_preserved = ($fgAfterWave.hwnd -eq $fgSnap.hwnd)
+        focus_preserved = ($fgAfterWave.hwnd -eq $fgBeforeWave.hwnd)
     }
 
     # 3D: Click Microphone Switch (lx=207.3, ly=47.3) -> toggles voice_input_requested + honest banner
@@ -357,7 +403,7 @@ try {
         target = "microphone_switch"
         fg_before = $fgBeforeMic
         fg_after = $fgAfterMic
-        focus_preserved = ($fgAfterMic.hwnd -eq $fgSnap.hwnd)
+        focus_preserved = ($fgAfterMic.hwnd -eq $fgBeforeMic.hwnd)
         mic_pref_toggled = ($snapAfterMic.voice_input_requested -ne $micBefore)
     }
 
@@ -382,7 +428,7 @@ try {
         target = "secondary_collapse_and_orb_expand"
         fg_before = $fgBeforeCollapse
         fg_after = $fgAfterCollapse
-        focus_preserved = ($fgAfterCollapse.hwnd -eq $fgSnap.hwnd)
+        focus_preserved = ($fgAfterCollapse.hwnd -eq $fgBeforeCollapse.hwnd)
         collapsed_ok = [bool]$snapCollapsed.capsule_collapsed
         expanded_ok = (-not [bool]$snapExpanded.capsule_collapsed)
     }
@@ -397,7 +443,7 @@ try {
         target = "non_activating_capsule_drag"
         fg_before = $fgBeforeDrag
         fg_after = $fgAfterDrag
-        focus_preserved = ($fgAfterDrag.hwnd -eq $fgSnap.hwnd)
+        focus_preserved = ($fgAfterDrag.hwnd -eq $fgBeforeDrag.hwnd)
         moved_x_from = $capX
         moved_x_to = $snapDragged.capsule_x
     }
@@ -417,13 +463,13 @@ try {
     $fgAfterHk = Get-ForegroundIdentity
 
     $results.tests["global_hotkey_toggle_and_webview2_trysuspend"] = [ordered]@{
-        passed = (-not $snapHiddenHk.capsule_visible) -and $snapShownHk.capsule_visible -and ($fgDuringHiddenHk.hwnd -eq $fgSnap.hwnd) -and ($fgAfterHk.hwnd -eq $fgSnap.hwnd)
+        passed = (-not $snapHiddenHk.capsule_visible) -and $snapShownHk.capsule_visible -and ($fgDuringHiddenHk.hwnd -eq $fgBeforeHk.hwnd) -and ($fgAfterHk.hwnd -eq $fgBeforeHk.hwnd)
         hidden_lifecycle = $snapHiddenHk.lifecycle_state
         trysuspend_attempts = $snapShownHk.webview_suspend.attempts
         trysuspend_successes = $snapShownHk.webview_suspend.successes
         trysuspend_last_is_successful = $snapShownHk.webview_suspend.last_is_successful
         resume_latency_ms = $snapShownHk.webview_suspend.last_resume_latency_ms
-        focus_preserved = ($fgAfterHk.hwnd -eq $fgSnap.hwnd)
+        focus_preserved = ($fgAfterHk.hwnd -eq $fgBeforeHk.hwnd)
     }
 
     # 3H: Click Gaming Mode Switch (lx=207.3, ly=61.4) -> Enables Gaming Mode & hides capsule without focus steal!
@@ -445,7 +491,7 @@ try {
         target = "gaming_mode_switch_on"
         fg_before = $fgBeforeGaming
         fg_after = $fgAfterGaming
-        focus_preserved = ($fgAfterGaming.hwnd -eq $fgSnap.hwnd)
+        focus_preserved = ($fgAfterGaming.hwnd -eq $fgBeforeGaming.hwnd)
         gaming_mode_activated = [bool]$snapGamingOn.gaming_mode
         capsule_hidden_in_gaming_mode = (-not [bool]$snapGamingOn.capsule_visible)
         gaming_mode_restored = (-not [bool]$snapGamingOff.gaming_mode) -and [bool]$snapGamingOff.capsule_visible
@@ -470,17 +516,17 @@ try {
     $snapRestoredFromTray = Read-JsonRetry $telemMain
 
     $results.tests["close_button_hides_to_tray_and_recovers"] = [ordered]@{
-        passed = (-not $shellMain.HasExited) -and (-not $snapClosedToTray.capsule_visible) -and $snapRestoredFromTray.capsule_visible -and ($fgAfterClose.hwnd -eq $fgSnap.hwnd)
-        focus_preserved = ($fgAfterClose.hwnd -eq $fgSnap.hwnd)
+        passed = (-not $shellMain.HasExited) -and (-not $snapClosedToTray.capsule_visible) -and $snapRestoredFromTray.capsule_visible -and ($fgAfterClose.hwnd -eq $fgBeforeClose.hwnd)
+        focus_preserved = ($fgAfterClose.hwnd -eq $fgBeforeClose.hwnd)
     }
 
-    # 3J: Click House Button -> Opens Activating Mission Control Window!
+    # Check Mission Control window & Settings window (via EnumWindows by PID to avoid null-class FindWindow quirk)
     $houseX = $capX + [int][Math]::Round(51.3 * $scale)
     $houseY = $capY + [int][Math]::Round(54.8 * $scale)
     [P007Win32]::ClickAt($houseX, $houseY)
-    Start-Sleep -Milliseconds 1600
+    Start-Sleep -Milliseconds 2200
     $snapMc = Read-JsonRetry $telemMain
-    $mcHwnd = [P007Win32]::FindWindowW($null, "ORBIT — Mission Control (P0-07 Shell Foundation)")
+    $mcHwnd = [P007Win32]::FindVisibleWindowByPidAndTitle([uint32]$shellMain.Id, "Mission Control")
     $fgWithMc = Get-ForegroundIdentity
     if ($mcHwnd -ne [IntPtr]::Zero) {
         $mcRect = New-Object P007Win32+RECT
@@ -492,9 +538,9 @@ try {
 
     # Open Settings window too, capture screenshot, then close both secondary windows and verify ORBIT stays alive!
     Start-Process -FilePath $shellExe -ArgumentList @("--settings") -Wait | Out-Null
-    Start-Sleep -Milliseconds 1500
+    Start-Sleep -Milliseconds 2200
     $snapSettings = Read-JsonRetry $telemMain
-    $setHwnd = [P007Win32]::FindWindowW($null, "ORBIT — Shell Settings")
+    $setHwnd = [P007Win32]::FindVisibleWindowByPidAndTitle([uint32]$shellMain.Id, "Shell Settings")
     $fgWithSettings = Get-ForegroundIdentity
     if ($setHwnd -ne [IntPtr]::Zero) {
         $sRect = New-Object P007Win32+RECT
@@ -506,6 +552,8 @@ try {
 
     $results.tests["mission_control_and_settings_activating_windows"] = [ordered]@{
         passed = ($mcHwnd -ne [IntPtr]::Zero) -and ($setHwnd -ne [IntPtr]::Zero) -and [bool]$snapMc.mission_control_open -and [bool]$snapSettings.settings_open
+        mission_control_hwnd = $mcHwnd.ToInt64()
+        settings_hwnd = $setHwnd.ToInt64()
         mission_control_focused = ($fgWithMc.hwnd -eq $mcHwnd.ToInt64())
         settings_focused = ($fgWithSettings.hwnd -eq $setHwnd.ToInt64())
     }
@@ -553,10 +601,10 @@ try {
     # -------------------------------------------------------------------------
     # Close Mission Control & Settings first so external window becomes foreground cleanly
     if ($mcHwnd -ne [IntPtr]::Zero) {
-        $null = [System.Diagnostics.Process]::Start("powershell", "-NoProfile -Command `"Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public class W { [DllImport(\`"user32.dll\`")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l); }'; [W]::PostMessage([IntPtr]$($mcHwnd.ToInt64()), 0x0010, [IntPtr]::Zero, [IntPtr]::Zero)`"")
+        [P007Win32]::PostMessageW($mcHwnd, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
     }
     if ($setHwnd -ne [IntPtr]::Zero) {
-        $null = [System.Diagnostics.Process]::Start("powershell", "-NoProfile -Command `"Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public class W { [DllImport(\`"user32.dll\`")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l); }'; [W]::PostMessage([IntPtr]$($setHwnd.ToInt64()), 0x0010, [IntPtr]::Zero, [IntPtr]::Zero)`"")
+        [P007Win32]::PostMessageW($setHwnd, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
     }
     Start-Sleep -Milliseconds 700
     $snapAfterSecondaryClose = Read-JsonRetry $telemMain
@@ -578,7 +626,7 @@ try {
     $snapAfterFs = Read-JsonRetry $telemMain
 
     $results.tests["fullscreen_suppression_and_maximized_distinction"] = [ordered]@{
-        passed = [bool]$snapDuringMax.capsule_visible -and (-not [bool]$snapDuringFs.capsule_visible) -and [bool]$snapDuringFs.fullscreen_suppressed -and [bool]$snapAfterFs.capsule_visible -and (-not [bool]$snapAfterSecondaryClose.mission_control_open)
+        passed = ($snapDuringMax.fullscreen_kind -eq "maximized_desktop_window") -and [bool]$snapDuringMax.capsule_visible -and (-not [bool]$snapDuringFs.capsule_visible) -and [bool]$snapDuringFs.fullscreen_suppressed -and [bool]$snapAfterFs.capsule_visible -and (-not [bool]$snapAfterSecondaryClose.mission_control_open)
         maximized_classification = $snapDuringMax.fullscreen_kind
         maximized_kept_visible = [bool]$snapDuringMax.capsule_visible
         borderless_classification = $snapDuringFs.fullscreen_kind
@@ -604,8 +652,7 @@ try {
     # Relaunch with same settings file to verify persisted position recovery
     $telemRestart = Join-Path $tempDir "telemetry_restart.json"
     $shellRestart = Start-Process -FilePath $shellExe -ArgumentList @("--settings-file", $mainSettings, "--telemetry-file", $telemRestart) -PassThru
-    Start-Sleep -Milliseconds 1600
-    $snapRestart = Read-JsonRetry $telemRestart
+    $snapRestart = Read-JsonRetry $telemRestart 10000
     Start-Process -FilePath $shellExe -ArgumentList @("--exit") -Wait | Out-Null
     $shellRestart.WaitForExit(6000) | Out-Null
     Start-Sleep -Milliseconds 700

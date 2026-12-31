@@ -1,10 +1,10 @@
-﻿param(
+param(
     [int]$HiddenSoakSeconds = 300
 )
 
 $ErrorActionPreference = "Stop"
 
-$repoRoot = "C:\Users\MSI\Desktop\DEV\ORBITE"
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..\..")).Path
 $shellExe = Join-Path $repoRoot "experiments\P0-07\orbit-shell\src-tauri\target\release\orbit-shell.exe"
 $ipcStubExe = Join-Path $repoRoot "experiments\P0-07\orbit-core-ipc-stub\bin\Release\net10.0-windows\Orbit.P007.CoreIpcStub.exe"
 $outJson = Join-Path $repoRoot "experiments\P0-07\benchmarks\raw-results.json"
@@ -353,18 +353,34 @@ try {
     Start-Sleep -Seconds 4
     $bench.resource_states["mission_control_open"] = Measure-CategoryState $shellProc.Id 0 10 1000
 
-    # Close Mission Control window via WM_CLOSE
+    # Close Mission Control window via WM_CLOSE (EnumWindows by PID to avoid null-class FindWindow quirk)
     Add-Type -TypeDefinition @"
     using System;
+    using System.Text;
     using System.Runtime.InteropServices;
     public static class BenchCloser {
-        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
-        public static extern IntPtr FindWindowW(string c, string w);
-        [DllImport("user32.dll")]
-        public static extern bool PostMessageW(IntPtr h, uint m, IntPtr w, IntPtr l);
+        public delegate bool EnumProc(IntPtr h, IntPtr l);
+        [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc p, IntPtr l);
+        [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowTextW(IntPtr h, StringBuilder sb, int n);
+        [DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr h, uint m, IntPtr w, IntPtr l);
+        public static IntPtr FindByPidAndTitle(uint targetPid, string substr) {
+            IntPtr found = IntPtr.Zero;
+            EnumWindows((h, _) => {
+                uint pid; GetWindowThreadProcessId(h, out pid);
+                if (pid == targetPid) {
+                    var sb = new StringBuilder(256); GetWindowTextW(h, sb, 256);
+                    if (sb.ToString().IndexOf(substr, StringComparison.OrdinalIgnoreCase) >= 0) {
+                        found = h; return false;
+                    }
+                }
+                return true;
+            }, IntPtr.Zero);
+            return found;
+        }
     }
 "@ -ErrorAction SilentlyContinue
-    $mcHwnd = [BenchCloser]::FindWindowW($null, "ORBIT — Mission Control (P0-07 Shell Foundation)")
+    $mcHwnd = [BenchCloser]::FindByPidAndTitle([uint32]$shellProc.Id, "Mission Control")
     if ($mcHwnd -ne [IntPtr]::Zero) { [BenchCloser]::PostMessageW($mcHwnd, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
     Write-Host "Measuring Mission Control Closed recovery..."
     Start-Sleep -Seconds 16
@@ -372,7 +388,7 @@ try {
 
     # 2G. Shell + .NET 10 Named Pipe IPC Stub Active
     Write-Host "Measuring Shell + .NET 10 Named Pipe IPC Stub..."
-    $stubProc = Start-Process -FilePath $ipcStubExe -ArgumentList @("--serve", "--duration-seconds", "40") -PassThru
+    $stubProc = Start-Process -FilePath $ipcStubExe -ArgumentList @("--serve", "--duration-seconds", "40") -WindowStyle Hidden -PassThru
     Start-Sleep -Seconds 2
     Start-Process -FilePath $shellExe -ArgumentList @("--ping-ipc") -Wait | Out-Null
     Start-Sleep -Seconds 2

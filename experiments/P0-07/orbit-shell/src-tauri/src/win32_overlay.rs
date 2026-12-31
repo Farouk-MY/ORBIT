@@ -337,10 +337,50 @@ pub fn apply_or_restore_capsule_position(
     }
 }
 
+/// Pure read-only cursor hit-test query safe to call from the background monitor thread.
+/// Returns `Some(should_ignore_cursor)` so callers can dispatch `set_click_through_style` on the UI thread.
+#[cfg(windows)]
+pub fn compute_cursor_should_ignore(
+    hwnd_raw: isize,
+    collapsed: bool,
+    secondary_revealed: bool,
+) -> Option<bool> {
+    let hwnd = HWND(hwnd_raw as *mut core::ffi::c_void);
+    unsafe {
+        let mut pt = POINT::default();
+        if GetCursorPos(&mut pt).is_err() {
+            return None;
+        }
+        let mut rect = RECT::default();
+        if GetWindowRect(hwnd, &mut rect).is_err() {
+            return None;
+        }
+        let cur_ex = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
+        let currently_ignoring = (cur_ex & (WS_EX_TRANSPARENT.0 as isize)) != 0;
+
+        let should_ignore = if pt.x < rect.left || pt.x > rect.right || pt.y < rect.top || pt.y > rect.bottom {
+            true
+        } else {
+            let dpi = GetDpiForWindow(hwnd).max(96);
+            let scale = (dpi as f64) / 96.0;
+            let lx = ((pt.x - rect.left) as f64) / scale;
+            let ly = ((pt.y - rect.top) as f64) / scale;
+            !is_point_in_interactive_capsule(lx, ly, collapsed, secondary_revealed || ly <= 34.0)
+        };
+
+        if should_ignore == currently_ignoring {
+            None
+        } else {
+            Some(should_ignore)
+        }
+    }
+}
+
 /// Evaluates current cursor position against the capsule's analytic rounded-pill + secondary-bar
 /// shape and toggles `WS_EX_TRANSPARENT` so outer margins pass clicks through cleanly.
 /// Returns `true` if the cursor is currently inside or near the interactive area.
 #[cfg(windows)]
+#[allow(dead_code)]
 pub fn step_cursor_hit_test(hwnd_raw: isize, collapsed: bool, secondary_revealed: bool) -> bool {
     let hwnd = HWND(hwnd_raw as *mut core::ffi::c_void);
     unsafe {
@@ -510,20 +550,23 @@ pub fn classify_foreground_fullscreen(capsule_hwnd_raw: isize) -> FullscreenClas
         }
 
         let style = GetWindowLongPtrW(fg, GWL_STYLE) as u32;
-        let is_maximized_with_caption =
-            (style & WS_MAXIMIZE.0) != 0 && (style & WS_CAPTION.0) != 0;
+        // Note: Modern Electron/custom-titlebar desktop apps (e.g. VS Code, Antigravity IDE, browsers)
+        // set WS_MAXIMIZE when maximized even when omitting WS_CAPTION, and on Windows 11 with auto-hide
+        // taskbar rcWork equals rcMonitor (1920x1080). Any window with WS_MAXIMIZE is a maximized desktop
+        // window, NOT a borderless fullscreen game.
+        let is_maximized_window = (style & WS_MAXIMIZE.0) != 0;
 
         let covers_full_monitor = fg_rect.left <= mi.rcMonitor.left
             && fg_rect.top <= mi.rcMonitor.top
             && fg_rect.right >= mi.rcMonitor.right
             && fg_rect.bottom >= mi.rcMonitor.bottom;
 
-        if covers_full_monitor && !is_maximized_with_caption {
-            return FullscreenClassification::BorderlessFullscreen;
+        if is_maximized_window {
+            return FullscreenClassification::MaximizedDesktopWindow;
         }
 
-        if is_maximized_with_caption {
-            return FullscreenClassification::MaximizedDesktopWindow;
+        if covers_full_monitor && (style & WS_CAPTION.0) == 0 {
+            return FullscreenClassification::BorderlessFullscreen;
         }
 
         FullscreenClassification::None

@@ -41,6 +41,7 @@ pub struct CliLaunchConfig {
 
 pub struct ShellCoreState {
     pub cli: CliLaunchConfig,
+    pub real_pipe_path: String,
     pub capsule_hwnd: AtomicIsize,
     pub shutting_down: AtomicBool,
     pub is_dragging: AtomicBool,
@@ -134,6 +135,8 @@ pub fn build_snapshot(state: &ShellCoreState) -> ShellRuntimeSnapshot {
     let g = state.inner.lock().unwrap();
     ShellRuntimeSnapshot {
         pid: std::process::id(),
+        capsule_hwnd: state.capsule_hwnd.load(Ordering::SeqCst),
+        ex_style_hex: format!("0x{:08X}", g.ex_style_bitmask),
         process_entry_utc_ms: state.cli.process_entry_utc_ms,
         snapshot_utc_ms: now_utc_ms(),
         startup_to_first_frame_ms: g.startup_to_first_frame_ms,
@@ -166,17 +169,31 @@ pub fn build_snapshot(state: &ShellCoreState) -> ShellRuntimeSnapshot {
 }
 
 pub fn broadcast_and_record(app: &AppHandle) -> ShellRuntimeSnapshot {
-    let state = app.state::<Arc<ShellCoreState>>();
+    let state = app.state::<Arc<ShellCoreState>>().inner().clone();
     let snap = build_snapshot(&state);
     let _ = write_telemetry_atomic(state.cli.telemetry_path.as_deref(), &snap);
-    let _ = app.emit("orbit://shell-snapshot", &snap);
 
-    if let Ok(tray_guard) = state.tray_handles.lock() {
-        if let Some(ref handles) = *tray_guard {
-            let _ = handles.gaming_check.set_checked(snap.gaming_mode);
-            let _ = handles.autostart_check.set_checked(snap.autostart_enabled);
+    let app_ui = app.clone();
+    let snap_ui = snap.clone();
+    let state_ui = state.clone();
+    let _ = app.run_on_main_thread(move || {
+        // Avoid pushing IPC events to the suspended capsule webview (Microsoft docs: IPC can wake/delay TrySuspend).
+        if snap_ui.capsule_visible {
+            let _ = app_ui.emit_to("main", "orbit://shell-snapshot", &snap_ui);
         }
-    }
+        if snap_ui.mission_control_open {
+            let _ = app_ui.emit_to("mission-control", "orbit://shell-snapshot", &snap_ui);
+        }
+        if snap_ui.settings_open {
+            let _ = app_ui.emit_to("settings", "orbit://shell-snapshot", &snap_ui);
+        }
+        if let Ok(tray_guard) = state_ui.tray_handles.lock() {
+            if let Some(ref handles) = *tray_guard {
+                let _ = handles.gaming_check.set_checked(snap_ui.gaming_mode);
+                let _ = handles.autostart_check.set_checked(snap_ui.autostart_enabled);
+            }
+        }
+    });
 
     let (lock, cvar) = &*state.worker_wake;
     if let Ok(mut active) = lock.lock() {
@@ -192,10 +209,7 @@ fn dispatch_ipc_intent_async(app: &AppHandle, intent: ShellUserIntent) {
     std::thread::spawn(move || {
         let state = app_clone.state::<Arc<ShellCoreState>>();
         let seq = state.ipc_seq.fetch_add(1, Ordering::SeqCst) + 1;
-        let pipe_path = {
-            let g = state.inner.lock().unwrap();
-            g.ipc.pipe_name.clone()
-        };
+        let pipe_path = state.real_pipe_path.clone();
 
         #[cfg(windows)]
         {
@@ -242,19 +256,23 @@ pub fn show_capsule_non_activating(app: &AppHandle, manual_override_gaming: bool
 
     #[cfg(windows)]
     {
-        let app_for_cb = app.clone();
-        let _ = webview_lifecycle::resume_capsule_webview(&win, move |resume_ms, detail| {
-            let st = app_for_cb.state::<Arc<ShellCoreState>>();
-            if let Ok(mut g) = st.inner.lock() {
-                g.webview_suspend.is_currently_suspended = false;
-                g.webview_suspend.last_resume_latency_ms = Some(resume_ms);
-                g.webview_suspend.last_detail = format!("Resumed ({})", detail);
+        let app_for_show = app.clone();
+        let win_for_show = win.clone();
+        let _ = app.run_on_main_thread(move || {
+            let app_for_cb = app_for_show.clone();
+            let _ = webview_lifecycle::resume_capsule_webview(&win_for_show, move |resume_ms, detail| {
+                let st = app_for_cb.state::<Arc<ShellCoreState>>();
+                if let Ok(mut g) = st.inner.lock() {
+                    g.webview_suspend.is_currently_suspended = false;
+                    g.webview_suspend.last_resume_latency_ms = Some(resume_ms);
+                    g.webview_suspend.last_detail = format!("Resumed ({})", detail);
+                }
+            });
+
+            if hwnd_raw != 0 {
+                let _ = win32_overlay::show_window_no_activate(hwnd_raw);
             }
         });
-
-        if hwnd_raw != 0 {
-            let _ = win32_overlay::show_window_no_activate(hwnd_raw);
-        }
     }
 
     let show_ms = (t0.elapsed().as_secs_f64() * 1000.0 * 1000.0).round() / 1000.0;
@@ -309,49 +327,55 @@ fn hide_capsule_internal(app: &AppHandle, from_fullscreen_suppression: bool) {
 
     #[cfg(windows)]
     {
-        if hwnd_raw != 0 {
-            let _ = win32_overlay::hide_window_no_activate(hwnd_raw);
-        }
+        let app_for_hide = app.clone();
+        let win_for_hide = win.clone();
+        let _ = app.run_on_main_thread(move || {
+            if hwnd_raw != 0 {
+                let _ = win32_overlay::hide_window_no_activate(hwnd_raw);
+            }
 
-        let hide_ms = (t0.elapsed().as_secs_f64() * 1000.0 * 1000.0).round() / 1000.0;
-        {
-            let mut g = state.inner.lock().unwrap();
-            g.webview_suspend.last_hide_latency_ms = Some(hide_ms);
-        }
+            let hide_ms = (t0.elapsed().as_secs_f64() * 1000.0 * 1000.0).round() / 1000.0;
+            {
+                let st = app_for_hide.state::<Arc<ShellCoreState>>();
+                let mut g = st.inner.lock().unwrap();
+                g.webview_suspend.last_hide_latency_ms = Some(hide_ms);
+            }
 
-        let app_for_cb = app.clone();
-        if let Err(dispatch_err) = webview_lifecycle::try_suspend_capsule_webview(
-            &win,
-            move |hr_ok, is_successful, is_suspended_now, detail| {
-                let st = app_for_cb.state::<Arc<ShellCoreState>>();
-                {
-                    let mut g = st.inner.lock().unwrap();
-                    g.webview_suspend.last_hresult_ok = Some(hr_ok);
-                    g.webview_suspend.last_is_successful = Some(is_successful);
-                    g.webview_suspend.is_currently_suspended = is_suspended_now;
-                    g.webview_suspend.last_detail = detail;
+            let app_for_cb = app_for_hide.clone();
+            if let Err(dispatch_err) = webview_lifecycle::try_suspend_capsule_webview(
+                &win_for_hide,
+                move |hr_ok, is_successful, is_suspended_now, detail| {
+                    let st = app_for_cb.state::<Arc<ShellCoreState>>();
+                    {
+                        let mut g = st.inner.lock().unwrap();
+                        g.webview_suspend.last_hresult_ok = Some(hr_ok);
+                        g.webview_suspend.last_is_successful = Some(is_successful);
+                        g.webview_suspend.is_currently_suspended = is_suspended_now;
+                        g.webview_suspend.last_detail = detail;
 
-                    // Only mark Suspended if the capsule was not re-shown while TrySuspend was in flight.
-                    if !g.capsule_visible {
-                        if hr_ok && is_successful {
-                            g.webview_suspend.successes += 1;
-                            g.lifecycle = ShellLifecycleState::Suspended;
-                        } else {
-                            g.webview_suspend.failures += 1;
-                            g.lifecycle = ShellLifecycleState::RunningHidden;
+                        // Only mark Suspended if the capsule was not re-shown while TrySuspend was in flight.
+                        if !g.capsule_visible {
+                            if hr_ok && is_successful {
+                                g.webview_suspend.successes += 1;
+                                g.lifecycle = ShellLifecycleState::Suspended;
+                            } else {
+                                g.webview_suspend.failures += 1;
+                                g.lifecycle = ShellLifecycleState::RunningHidden;
+                            }
                         }
                     }
-                }
-                let _ = broadcast_and_record(&app_for_cb);
-            },
-        ) {
-            let mut g = state.inner.lock().unwrap();
-            g.webview_suspend.failures += 1;
-            g.webview_suspend.last_detail = dispatch_err;
-            g.lifecycle = ShellLifecycleState::RunningHidden;
-            drop(g);
-            let _ = broadcast_and_record(app);
-        }
+                    let _ = broadcast_and_record(&app_for_cb);
+                },
+            ) {
+                let st = app_for_hide.state::<Arc<ShellCoreState>>();
+                let mut g = st.inner.lock().unwrap();
+                g.webview_suspend.failures += 1;
+                g.webview_suspend.last_detail = dispatch_err;
+                g.lifecycle = ShellLifecycleState::RunningHidden;
+                drop(g);
+                let _ = broadcast_and_record(&app_for_hide);
+            }
+        });
     }
 
     dispatch_ipc_intent_async(
@@ -495,94 +519,126 @@ pub fn register_or_replace_shortcut(
 }
 
 pub fn open_or_focus_mission_control(app: &AppHandle) -> Result<ShellRuntimeSnapshot, String> {
-    if let Some(existing) = app.get_webview_window("mission-control") {
-        let _ = existing.unminimize();
-        let _ = existing.show();
-        let _ = existing.set_focus();
-    } else {
-        let win = WebviewWindowBuilder::new(
-            app,
-            "mission-control",
-            WebviewUrl::App(PathBuf::from("index.html?view=mission-control")),
-        )
-        .title("ORBIT — Mission Control (P0-07 Shell Foundation)")
-        .inner_size(900.0, 610.0)
-        .min_inner_size(760.0, 520.0)
-        .center()
-        .decorations(true)
-        .transparent(false)
-        .always_on_top(false)
-        .skip_taskbar(false)
-        .focused(true)
-        .build()
-        .map_err(|e| format!("Failed to create Mission Control window: {}", e))?;
+    let app_clone = app.clone();
+    std::thread::spawn(move || {
+        let res = if let Some(existing) = app_clone.get_webview_window("mission-control") {
+            let _ = existing.unminimize();
+            let _ = existing.show();
+            let _ = existing.set_focus();
+            Ok(())
+        } else {
+            WebviewWindowBuilder::new(
+                &app_clone,
+                "mission-control",
+                WebviewUrl::App(PathBuf::from("index.html#mission-control")),
+            )
+            .title("ORBIT — Mission Control (P0-07 Shell Foundation)")
+            .inner_size(900.0, 610.0)
+            .min_inner_size(760.0, 520.0)
+            .center()
+            .decorations(true)
+            .transparent(false)
+            .always_on_top(false)
+            .skip_taskbar(false)
+            .focused(true)
+            .build()
+            .map(|win| {
+                let app_for_ev = app_clone.clone();
+                win.on_window_event(move |ev| {
+                    if matches!(ev, WindowEvent::Destroyed) {
+                        let st = app_for_ev.state::<Arc<ShellCoreState>>();
+                        if let Ok(mut g) = st.inner.lock() {
+                            g.mission_control_open = false;
+                        }
+                        let _ = broadcast_and_record(&app_for_ev);
+                    }
+                });
+            })
+            .map_err(|e| format!("Failed to create Mission Control window: {}", e))
+        };
 
-        let app_for_ev = app.clone();
-        win.on_window_event(move |ev| {
-            if matches!(ev, WindowEvent::Destroyed) {
-                let st = app_for_ev.state::<Arc<ShellCoreState>>();
+        let st = app_clone.state::<Arc<ShellCoreState>>();
+        match res {
+            Ok(()) => {
                 if let Ok(mut g) = st.inner.lock() {
-                    g.mission_control_open = false;
+                    g.mission_control_open = true;
                 }
-                let _ = broadcast_and_record(&app_for_ev);
+                dispatch_ipc_intent_async(&app_clone, ShellUserIntent::OpenMissionControl);
             }
-        });
-    }
+            Err(err) => {
+                if let Ok(mut g) = st.inner.lock() {
+                    g.status_banner = Some(err);
+                }
+            }
+        }
+        let _ = broadcast_and_record(&app_clone);
+    });
 
     let state = app.state::<Arc<ShellCoreState>>();
-    {
-        let mut g = state.inner.lock().unwrap();
-        g.mission_control_open = true;
-    }
-    dispatch_ipc_intent_async(app, ShellUserIntent::OpenMissionControl);
-    Ok(broadcast_and_record(app))
+    Ok(build_snapshot(&state))
 }
 
 pub fn open_or_focus_settings(app: &AppHandle) -> Result<ShellRuntimeSnapshot, String> {
-    if let Some(existing) = app.get_webview_window("settings") {
-        let _ = existing.unminimize();
-        let _ = existing.show();
-        let _ = existing.set_focus();
-    } else {
-        let win = WebviewWindowBuilder::new(
-            app,
-            "settings",
-            WebviewUrl::App(PathBuf::from("index.html?view=settings")),
-        )
-        .title("ORBIT — Shell Settings")
-        .inner_size(640.0, 580.0)
-        .min_inner_size(560.0, 500.0)
-        .center()
-        .decorations(true)
-        .transparent(false)
-        .always_on_top(false)
-        .skip_taskbar(false)
-        .focused(true)
-        .build()
-        .map_err(|e| format!("Failed to create Settings window: {}", e))?;
+    let app_clone = app.clone();
+    std::thread::spawn(move || {
+        let res = if let Some(existing) = app_clone.get_webview_window("settings") {
+            let _ = existing.unminimize();
+            let _ = existing.show();
+            let _ = existing.set_focus();
+            Ok(())
+        } else {
+            WebviewWindowBuilder::new(
+                &app_clone,
+                "settings",
+                WebviewUrl::App(PathBuf::from("index.html#settings")),
+            )
+            .title("ORBIT — Shell Settings")
+            .inner_size(640.0, 580.0)
+            .min_inner_size(560.0, 500.0)
+            .center()
+            .decorations(true)
+            .transparent(false)
+            .always_on_top(false)
+            .skip_taskbar(false)
+            .focused(true)
+            .build()
+            .map(|win| {
+                let app_for_ev = app_clone.clone();
+                win.on_window_event(move |ev| {
+                    if matches!(ev, WindowEvent::Destroyed) {
+                        let st = app_for_ev.state::<Arc<ShellCoreState>>();
+                        if let Ok(mut g) = st.inner.lock() {
+                            g.settings_open = false;
+                        }
+                        let _ = broadcast_and_record(&app_for_ev);
+                    }
+                });
+            })
+            .map_err(|e| format!("Failed to create Settings window: {}", e))
+        };
 
-        let app_for_ev = app.clone();
-        win.on_window_event(move |ev| {
-            if matches!(ev, WindowEvent::Destroyed) {
-                let st = app_for_ev.state::<Arc<ShellCoreState>>();
+        let st = app_clone.state::<Arc<ShellCoreState>>();
+        match res {
+            Ok(()) => {
                 if let Ok(mut g) = st.inner.lock() {
-                    g.settings_open = false;
+                    g.settings_open = true;
                 }
-                let _ = broadcast_and_record(&app_for_ev);
             }
-        });
-    }
+            Err(err) => {
+                if let Ok(mut g) = st.inner.lock() {
+                    g.status_banner = Some(err);
+                }
+            }
+        }
+        let _ = broadcast_and_record(&app_clone);
+    });
 
     let state = app.state::<Arc<ShellCoreState>>();
-    {
-        let mut g = state.inner.lock().unwrap();
-        g.settings_open = true;
-    }
-    Ok(broadcast_and_record(app))
+    Ok(build_snapshot(&state))
 }
 
 pub fn initiate_graceful_shutdown(app: &AppHandle) {
-    let state = app.state::<Arc<ShellCoreState>>();
+    let state = app.state::<Arc<ShellCoreState>>().inner().clone();
     if state.shutting_down.swap(true, Ordering::SeqCst) {
         return;
     }
@@ -600,17 +656,19 @@ pub fn initiate_graceful_shutdown(app: &AppHandle) {
         cvar.notify_all();
     }
 
-    let _ = app.global_shortcut().unregister_all();
     let snap = build_snapshot(&state);
     let _ = write_telemetry_atomic(state.cli.telemetry_path.as_deref(), &snap);
 
-    for label in ["settings", "mission-control", "main"] {
-        if let Some(w) = app.get_webview_window(label) {
-            let _ = w.destroy();
-        }
-    }
-
-    app.exit(0);
+    // Unwind any incoming single-instance WM_COPYDATA callback first, then unregister shortcuts
+    // and exit the Tauri event loop cleanly on a dedicated shutdown thread.
+    let app_for_exit = app.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_millis(25));
+        let _ = app_for_exit.global_shortcut().unregister_all();
+        app_for_exit.exit(0);
+        std::thread::sleep(Duration::from_millis(1200));
+        std::process::exit(0);
+    });
 }
 
 fn spawn_background_overlay_monitor(app: AppHandle, state: Arc<ShellCoreState>) {
@@ -664,7 +722,13 @@ fn spawn_background_overlay_monitor(app: AppHandle, state: Arc<ShellCoreState>) 
 
                 if visible && !state.is_dragging.load(Ordering::SeqCst) {
                     let sec = state.secondary_revealed.load(Ordering::SeqCst);
-                    win32_overlay::step_cursor_hit_test(hwnd_raw, collapsed, sec);
+                    if let Some(should_ignore) =
+                        win32_overlay::compute_cursor_should_ignore(hwnd_raw, collapsed, sec)
+                    {
+                        let _ = app.run_on_main_thread(move || {
+                            win32_overlay::set_click_through_style(hwnd_raw, should_ignore);
+                        });
+                    }
                 }
 
                 fullscreen_tick = fullscreen_tick.wrapping_add(1);
@@ -672,15 +736,22 @@ fn spawn_background_overlay_monitor(app: AppHandle, state: Arc<ShellCoreState>) 
                 if suppress_enabled && (!visible || fullscreen_tick % 22 == 0) {
                     let cls = win32_overlay::classify_foreground_fullscreen(hwnd_raw);
                     let cls_label = String::from(cls.as_label());
-                    {
+                    let kind_changed = {
                         let mut g = state.inner.lock().unwrap();
-                        g.fullscreen_kind = cls_label;
-                    }
+                        if g.fullscreen_kind != cls_label {
+                            g.fullscreen_kind = cls_label;
+                            true
+                        } else {
+                            false
+                        }
+                    };
 
                     if cls.should_suppress() && visible {
                         hide_capsule_internal(&app, true);
                     } else if !cls.should_suppress() && currently_suppressed && !gaming_mode {
                         show_capsule_non_activating(&app, false);
+                    } else if kind_changed {
+                        let _ = broadcast_and_record(&app);
                     }
                 }
             }
@@ -1039,7 +1110,7 @@ fn request_demo_visual_state(
 fn ping_core_ipc(app: AppHandle) -> Result<ShellRuntimeSnapshot, String> {
     let state = app.state::<Arc<ShellCoreState>>();
     let seq = state.ipc_seq.fetch_add(1, Ordering::SeqCst) + 1;
-    let pipe_path = state.inner.lock().unwrap().ipc.pipe_name.clone();
+    let pipe_path = state.real_pipe_path.clone();
 
     #[cfg(windows)]
     {
@@ -1098,12 +1169,18 @@ pub fn run() {
     let initial_settings = load_settings_from_disk(&cli.settings_path);
 
     #[cfg(windows)]
-    let pipe_name = cli
+    let real_pipe_path = cli
         .pipe_override
         .clone()
         .unwrap_or_else(ipc_client::default_pipe_full_path);
     #[cfg(not(windows))]
-    let pipe_name = String::from("unix-unsupported");
+    let real_pipe_path = String::from("unix-unsupported");
+
+    let display_pipe_name = if cli.pipe_override.is_some() {
+        real_pipe_path.clone()
+    } else {
+        String::from(r"\\.\pipe\Orbit.Core.P007.v1.<CURRENT_USER_SID>")
+    };
 
     let initial_collapsed = initial_settings.start_collapsed;
     let initial_shortcut = initial_settings.global_shortcut.clone();
@@ -1112,6 +1189,7 @@ pub fn run() {
 
     let core_state = Arc::new(ShellCoreState {
         cli,
+        real_pipe_path,
         capsule_hwnd: AtomicIsize::new(0),
         shutting_down: AtomicBool::new(false),
         is_dragging: AtomicBool::new(false),
@@ -1146,7 +1224,7 @@ pub fn run() {
             },
             webview_suspend: WebViewSuspendSnapshot::default(),
             ipc: IpcRuntimeStatus {
-                pipe_name,
+                pipe_name: display_pipe_name,
                 connected: false,
                 last_ping_rtt_ms: None,
                 messages_sent: 0,

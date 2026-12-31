@@ -124,6 +124,11 @@ export function CapsuleShellApp() {
     if (!snap.capsule_visible) {
       eng.completeHideImmediate();
       stopRenderLoopImmediate();
+      setToastText(null);
+      if (bannerTimerRef.current !== null) {
+        window.clearTimeout(bannerTimerRef.current);
+        bannerTimerRef.current = null;
+      }
       return;
     }
 
