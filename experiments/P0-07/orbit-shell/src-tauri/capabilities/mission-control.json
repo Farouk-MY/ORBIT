@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "mission-control",
+  "description": "Least-privilege capability for the on-demand ORBIT Mission Control window. Read/intent surface only; no policy authority, fs, or shell access.",
+  "windows": ["mission-control"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-close"
+  ]
+}

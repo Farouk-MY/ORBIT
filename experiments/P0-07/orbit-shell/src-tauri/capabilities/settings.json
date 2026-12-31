@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "settings",
+  "description": "Least-privilege capability for the on-demand ORBIT Settings window. Uses validated Rust commands for shortcut/autostart/position settings rather than raw plugin wildcard permissions.",
+  "windows": ["settings"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-close"
+  ]
+}

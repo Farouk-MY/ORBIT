@@ -1,0 +1,238 @@
+html.orbit-panel-mode,
+html.orbit-panel-mode body,
+html.orbit-panel-mode #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #120b14;
+  color: #f8fafc;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.orbit-win-shell {
+  min-height: 100vh;
+  padding: 22px 26px 28px;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.13), transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(168, 85, 247, 0.15), transparent 44%),
+    linear-gradient(180deg, #1b0f1d 0%, #120a14 100%);
+}
+
+.orbit-win-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  margin-bottom: 18px;
+}
+
+.orbit-win-title-group h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: #f8fafc;
+}
+
+.orbit-win-subtitle {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.orbit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.orbit-badge.ok {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+}
+
+.orbit-badge.warn {
+  border-color: rgba(251, 191, 36, 0.48);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+}
+
+.orbit-badge.err {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+.orbit-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.orbit-card {
+  padding: 15px 17px;
+  border-radius: 14px;
+  background: rgba(36, 18, 30, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.orbit-card h2 {
+  margin: 0 0 11px;
+  font-size: 13.5px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #93c5fd;
+}
+
+.orbit-kv-list {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  row-gap: 7px;
+  column-gap: 10px;
+  font-size: 12.5px;
+}
+
+.orbit-kv-key {
+  color: #94a3b8;
+}
+
+.orbit-kv-val {
+  color: #f1f5f9;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.orbit-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.orbit-btn {
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.09);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.orbit-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(125, 211, 252, 0.55);
+}
+
+.orbit-btn:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.orbit-btn.primary {
+  background: rgba(14, 165, 233, 0.26);
+  border-color: rgba(56, 189, 248, 0.62);
+}
+
+.orbit-btn.active {
+  background: rgba(139, 92, 246, 0.32);
+  border-color: rgba(192, 132, 252, 0.75);
+}
+
+.orbit-alert {
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+.orbit-alert.info {
+  background: rgba(14, 116, 144, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #e0f2fe;
+}
+
+.orbit-alert.error {
+  background: rgba(153, 27, 27, 0.28);
+  border: 1px solid rgba(248, 113, 113, 0.52);
+  color: #fee2e2;
+}
+
+.orbit-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.orbit-setting-row:last-child {
+  border-bottom: none;
+}
+
+.orbit-setting-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.orbit-setting-desc {
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.orbit-input {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.75);
+  color: #f8fafc;
+  font-size: 13px;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  width: 200px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.orbit-input:focus {
+  outline: 2px solid #7dd3fc;
+  border-color: transparent;
+}
+
+.orbit-engine-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.orbit-engine-table th,
+.orbit-engine-table td {
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.orbit-engine-table th {
+  color: #94a3b8;
+  font-weight: 600;
+}

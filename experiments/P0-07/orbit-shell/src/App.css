@@ -1,0 +1,82 @@
+:root {
+  --orbit-capsule-w: 220px;
+  --orbit-capsule-h: 68px;
+  --orbit-win-w: 260px;
+  --orbit-win-h: 100px;
+  --orbit-focus-ring: #7dd3fc;
+  --orbit-font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html.orbit-capsule-mode,
+html.orbit-capsule-mode body,
+html.orbit-capsule-mode #root {
+  width: var(--orbit-win-w);
+  height: var(--orbit-win-h);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: var(--orbit-font-family);
+}
+
+.orbit-stage {
+  position: relative;
+  width: var(--orbit-win-w);
+  height: var(--orbit-win-h);
+  background: transparent;
+}
+
+.orbit-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--orbit-win-w);
+  height: var(--orbit-win-h);
+  pointer-events: none;
+}
+
+.orbit-hit-btn {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: rgba(0, 0, 0, 0.004);
+  border-radius: 11px;
+  cursor: pointer;
+  outline: none;
+}
+
+.orbit-hit-btn:focus-visible {
+  outline: 2px solid var(--orbit-focus-ring);
+  outline-offset: 1px;
+}
+
+.orbit-status-pill {
+  position: absolute;
+  left: 12px;
+  top: 1px;
+  max-width: 152px;
+  height: 17px;
+  padding: 0 7px;
+  border-radius: 8.5px;
+  background: rgba(28, 14, 24, 0.94);
+  border: 1px solid rgba(125, 211, 252, 0.48);
+  color: #f1f5f9;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
