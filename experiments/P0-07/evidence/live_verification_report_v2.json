@@ -1,0 +1,71 @@
+﻿{
+    "run_id":  "p0-07-v2-reconciliation",
+    "executed_at_utc":  "2026-12-31T01:25:14.7608333+00:00",
+    "tests":  {
+                  "dotnet10_ipc_ping":  {
+                                            "passed":  true,
+                                            "rtt_ms":  4.645,
+                                            "last_core_message":  "ack:PingAck"
+                                        },
+                  "settings_focus":  {
+                                         "passed":  false,
+                                         "settings_hwnd":  5834566,
+                                         "fg_hwnd":  11599932
+                                     },
+                  "mission_control_focus":  {
+                                                "passed":  true,
+                                                "mission_control_hwnd":  3016802,
+                                                "fg_hwnd":  3016802
+                                            },
+                  "transparent_click_through":  {
+                                                    "passed":  true,
+                                                    "clicks_before":  0,
+                                                    "clicks_after":  1,
+                                                    "focus_preserved":  true
+                                                },
+                  "mic_preference_no_real_mic":  {
+                                                     "passed":  true,
+                                                     "before":  true,
+                                                     "after":  false,
+                                                     "focus_preserved":  true
+                                                 },
+                  "capsule_collapse_expand":  {
+                                                  "passed":  true,
+                                                  "collapsed_ok":  true,
+                                                  "expanded_ok":  true,
+                                                  "focus_preserved":  true
+                                              },
+                  "gaming_mode_sync":  {
+                                           "passed":  true,
+                                           "focus_preserved":  true,
+                                           "gaming_on_hidden":  true,
+                                           "gaming_off_restored":  true
+                                       },
+                  "hidden_webview2_resume":  {
+                                                 "passed":  true,
+                                                 "hidden_suspended":  true,
+                                                 "resume_latency_ms":  0.361,
+                                                 "resumed_visible":  true
+                                             },
+                  "fullscreen_suppression_and_restoration":  {
+                                                                 "passed":  false,
+                                                                 "fs_kind":  "borderless_fullscreen",
+                                                                 "suppressed":  true,
+                                                                 "restored_visible":  false,
+                                                                 "restored_kind":  "borderless_fullscreen"
+                                                             },
+                  "zero_orphans":  {
+                                       "passed":  true,
+                                       "remaining_processes":  0
+                                   }
+              },
+    "screenshots":  {
+                        "settings_general":  true,
+                        "settings_shortcuts":  true,
+                        "settings_gaming":  true,
+                        "settings_advanced":  true,
+                        "mission_control":  true,
+                        "capsule":  true
+                    },
+    "all_passed":  false
+}

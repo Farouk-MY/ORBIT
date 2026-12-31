@@ -1,0 +1,621 @@
+{
+  "executed_at_utc": "2026-12-31T00:40:40.1435716+00:00",
+  "machine_logical_cpus": 12,
+  "warm_startup_runs": [
+    {
+      "run": 1,
+      "first_frame_ms": 380.192,
+      "interactive_ms": 393.796
+    },
+    {
+      "run": 2,
+      "first_frame_ms": 415.031,
+      "interactive_ms": 429.928
+    },
+    {
+      "run": 3,
+      "first_frame_ms": 366.016,
+      "interactive_ms": 371.083
+    },
+    {
+      "run": 4,
+      "first_frame_ms": 363.742,
+      "interactive_ms": 370.785
+    },
+    {
+      "run": 5,
+      "first_frame_ms": 374.487,
+      "interactive_ms": 387.398
+    }
+  ],
+  "transition_latencies_20_cycles": {
+    "cycles": 20,
+    "trysuspend_reported_successes": 20,
+    "hide_ms": {
+      "count": 20,
+      "min": 1.258,
+      "p50": 1.795,
+      "p95": 2.622,
+      "max": 2.622
+    },
+    "resume_ms": {
+      "count": 20,
+      "min": 0.143,
+      "p50": 0.235,
+      "p95": 0.429,
+      "max": 0.429
+    },
+    "show_ms": {
+      "count": 20,
+      "min": 1.102,
+      "p50": 1.412,
+      "p95": 1.675,
+      "max": 1.675
+    }
+  },
+  "resource_states": {
+    "visible_idle": {
+      "shell_tree_process_count": 7,
+      "shell_host_only": {
+        "scope": "Shell process only (orbit-shell.exe)",
+        "private_working_set_mb": {
+          "count": 12,
+          "min": 3.422,
+          "p50": 3.422,
+          "p95": 3.422,
+          "max": 3.422
+        },
+        "private_bytes_mb": {
+          "count": 12,
+          "min": 5.359,
+          "p50": 5.359,
+          "p95": 5.359,
+          "max": 5.359
+        },
+        "cpu_percent": {
+          "count": 12,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      },
+      "complete_shell_process_tree": {
+        "scope": "Complete shell process tree (orbit-shell.exe + WebView2 children)",
+        "process_count": 7,
+        "private_working_set_mb": {
+          "count": 12,
+          "min": 14.766,
+          "p50": 15.531,
+          "p95": 15.578,
+          "max": 15.578
+        },
+        "private_bytes_mb": {
+          "count": 12,
+          "min": 152.066,
+          "p50": 152.074,
+          "p95": 152.18,
+          "max": 152.18
+        },
+        "cpu_percent": {
+          "count": 12,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "hidden_after_trysuspend": {
+      "shell_tree_process_count": 7,
+      "shell_host_only": {
+        "scope": "Shell process only (orbit-shell.exe)",
+        "private_working_set_mb": {
+          "count": 12,
+          "min": 3.406,
+          "p50": 3.422,
+          "p95": 3.422,
+          "max": 3.422
+        },
+        "private_bytes_mb": {
+          "count": 12,
+          "min": 5.328,
+          "p50": 5.359,
+          "p95": 5.359,
+          "max": 5.359
+        },
+        "cpu_percent": {
+          "count": 12,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      },
+      "complete_shell_process_tree": {
+        "scope": "Complete shell process tree (orbit-shell.exe + WebView2 children)",
+        "process_count": 7,
+        "private_working_set_mb": {
+          "count": 12,
+          "min": 15.57,
+          "p50": 15.57,
+          "p95": 19.707,
+          "max": 19.707
+        },
+        "private_bytes_mb": {
+          "count": 12,
+          "min": 151.418,
+          "p50": 152.09,
+          "p95": 152.09,
+          "max": 152.09
+        },
+        "cpu_percent": {
+          "count": 12,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      },
+      "webview_trysuspend_telemetry": {
+        "lifecycle_state": "Suspended",
+        "is_currently_suspended": true,
+        "last_is_successful": true,
+        "last_detail": "TrySuspend completed: hr=S_OK, isSuccessful=true, IsSuspended=true"
+      }
+    },
+    "gaming_mode": {
+      "shell_tree_process_count": 7,
+      "shell_host_only": {
+        "scope": "Shell process only (orbit-shell.exe)",
+        "private_working_set_mb": {
+          "count": 12,
+          "min": 3.391,
+          "p50": 3.391,
+          "p95": 3.391,
+          "max": 3.391
+        },
+        "private_bytes_mb": {
+          "count": 12,
+          "min": 5.301,
+          "p50": 5.301,
+          "p95": 5.301,
+          "max": 5.301
+        },
+        "cpu_percent": {
+          "count": 12,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.128,
+          "max": 0.128
+        }
+      },
+      "complete_shell_process_tree": {
+        "scope": "Complete shell process tree (orbit-shell.exe + WebView2 children)",
+        "process_count": 7,
+        "private_working_set_mb": {
+          "count": 12,
+          "min": 20.234,
+          "p50": 20.543,
+          "p95": 20.543,
+          "max": 20.543
+        },
+        "private_bytes_mb": {
+          "count": 12,
+          "min": 151.379,
+          "p50": 151.379,
+          "p95": 151.379,
+          "max": 151.379
+        },
+        "cpu_percent": {
+          "count": 12,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.128,
+          "max": 0.128
+        }
+      }
+    },
+    "resumed_visible_idle": {
+      "shell_tree_process_count": 7,
+      "shell_host_only": {
+        "scope": "Shell process only (orbit-shell.exe)",
+        "private_working_set_mb": {
+          "count": 10,
+          "min": 3.398,
+          "p50": 3.398,
+          "p95": 3.398,
+          "max": 3.398
+        },
+        "private_bytes_mb": {
+          "count": 10,
+          "min": 5.301,
+          "p50": 5.301,
+          "p95": 5.301,
+          "max": 5.301
+        },
+        "cpu_percent": {
+          "count": 10,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      },
+      "complete_shell_process_tree": {
+        "scope": "Complete shell process tree (orbit-shell.exe + WebView2 children)",
+        "process_count": 7,
+        "private_working_set_mb": {
+          "count": 10,
+          "min": 33.16,
+          "p50": 42.836,
+          "p95": 43.191,
+          "max": 43.191
+        },
+        "private_bytes_mb": {
+          "count": 10,
+          "min": 151.727,
+          "p50": 152.117,
+          "p95": 153.398,
+          "max": 153.398
+        },
+        "cpu_percent": {
+          "count": 10,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.129,
+          "max": 0.129
+        }
+      }
+    },
+    "mission_control_open": {
+      "shell_tree_process_count": 8,
+      "shell_host_only": {
+        "scope": "Shell process only (orbit-shell.exe)",
+        "private_working_set_mb": {
+          "count": 10,
+          "min": 3.902,
+          "p50": 3.902,
+          "p95": 3.902,
+          "max": 3.902
+        },
+        "private_bytes_mb": {
+          "count": 10,
+          "min": 5.262,
+          "p50": 5.262,
+          "p95": 5.262,
+          "max": 5.262
+        },
+        "cpu_percent": {
+          "count": 10,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.129,
+          "max": 0.129
+        }
+      },
+      "complete_shell_process_tree": {
+        "scope": "Complete shell process tree (orbit-shell.exe + WebView2 children)",
+        "process_count": 8,
+        "private_working_set_mb": {
+          "count": 10,
+          "min": 83.305,
+          "p50": 83.441,
+          "p95": 103.246,
+          "max": 103.246
+        },
+        "private_bytes_mb": {
+          "count": 10,
+          "min": 203.906,
+          "p50": 204.082,
+          "p95": 225.184,
+          "max": 225.184
+        },
+        "cpu_percent": {
+          "count": 10,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.129,
+          "max": 0.129
+        }
+      }
+    },
+    "mission_control_closed": {
+      "shell_tree_process_count": 7,
+      "shell_host_only": {
+        "scope": "Shell process only (orbit-shell.exe)",
+        "private_working_set_mb": {
+          "count": 10,
+          "min": 3.852,
+          "p50": 3.852,
+          "p95": 3.852,
+          "max": 3.852
+        },
+        "private_bytes_mb": {
+          "count": 10,
+          "min": 5.406,
+          "p50": 5.406,
+          "p95": 5.406,
+          "max": 5.406
+        },
+        "cpu_percent": {
+          "count": 10,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.128,
+          "max": 0.128
+        }
+      },
+      "complete_shell_process_tree": {
+        "scope": "Complete shell process tree (orbit-shell.exe + WebView2 children)",
+        "process_count": 7,
+        "private_working_set_mb": {
+          "count": 10,
+          "min": 67.156,
+          "p50": 69.168,
+          "p95": 69.684,
+          "max": 69.684
+        },
+        "private_bytes_mb": {
+          "count": 10,
+          "min": 175.234,
+          "p50": 177.035,
+          "p95": 177.629,
+          "max": 177.629
+        },
+        "cpu_percent": {
+          "count": 10,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.258,
+          "max": 0.258
+        }
+      }
+    },
+    "visible_with_dotnet10_ipc_stub": {
+      "shell_tree_process_count": 7,
+      "shell_host_only": {
+        "scope": "Shell process only (orbit-shell.exe)",
+        "private_working_set_mb": {
+          "count": 10,
+          "min": 3.84,
+          "p50": 3.84,
+          "p95": 3.84,
+          "max": 3.84
+        },
+        "private_bytes_mb": {
+          "count": 10,
+          "min": 5.379,
+          "p50": 5.379,
+          "p95": 5.379,
+          "max": 5.379
+        },
+        "cpu_percent": {
+          "count": 10,
+          "min": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      },
+      "complete_shell_process_tree": {
+        "scope": "Complete shell process tree (orbit-shell.exe + WebView2 children)",
+        "process_count": 7,
+        "private_working_set_mb": {
+          "count": 10,
+          "min": 76.832,
+          "p50": 79.324,
+          "p95": 84.254,
+          "max": 84.254
+        },
+        "private_bytes_mb": {
+          "count": 10,
+          "min": 176.18,
+          "p50": 177.637,
+          "p95": 184.238,
+          "max": 184.238
+        },
+        "cpu_percent": {
+          "count": 10,
+          "min": 1.028,
+          "p50": 1.537,
+          "p95": 1.786,
+          "max": 1.786
+        }
+      },
+      "shell_tree_plus_dotnet_ipc_stub": {
+        "scope": "Shell process tree plus .NET 10 IPC host stub",
+        "process_count": 8,
+        "private_working_set_mb": {
+          "count": 10,
+          "min": 83.762,
+          "p50": 86.195,
+          "p95": 91.184,
+          "max": 91.184
+        },
+        "private_bytes_mb": {
+          "count": 10,
+          "min": 186.062,
+          "p50": 187.52,
+          "p95": 194.199,
+          "max": 194.199
+        },
+        "cpu_percent": {
+          "count": 10,
+          "min": 1.028,
+          "p50": 1.537,
+          "p95": 1.786,
+          "max": 1.786
+        }
+      }
+    }
+  },
+  "hidden_soak": {
+    "duration_seconds": 300,
+    "post_soak_resume_latency_ms": 0.237,
+    "post_soak_visible": false,
+    "checkpoints": [
+      {
+        "elapsed_sec": 15,
+        "host_ws_mb": 3.84,
+        "tree_ws_mb": 66.176,
+        "tree_cpu_pct": 0.017,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 30,
+        "host_ws_mb": 3.84,
+        "tree_ws_mb": 7.91,
+        "tree_cpu_pct": 0.009,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 45,
+        "host_ws_mb": 3.84,
+        "tree_ws_mb": 8.316,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 60,
+        "host_ws_mb": 3.84,
+        "tree_ws_mb": 8.582,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 75,
+        "host_ws_mb": 3.84,
+        "tree_ws_mb": 8.793,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 90,
+        "host_ws_mb": 3.84,
+        "tree_ws_mb": 9.293,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 105,
+        "host_ws_mb": 3.824,
+        "tree_ws_mb": 11.746,
+        "tree_cpu_pct": 0.009,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 120,
+        "host_ws_mb": 3.824,
+        "tree_ws_mb": 11.746,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 135,
+        "host_ws_mb": 3.863,
+        "tree_ws_mb": 14.812,
+        "tree_cpu_pct": 0.009,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 150,
+        "host_ws_mb": 3.863,
+        "tree_ws_mb": 15.035,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 165,
+        "host_ws_mb": 3.863,
+        "tree_ws_mb": 15.086,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 180,
+        "host_ws_mb": 3.863,
+        "tree_ws_mb": 15.129,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 195,
+        "host_ws_mb": 3.863,
+        "tree_ws_mb": 15.117,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 210,
+        "host_ws_mb": 3.863,
+        "tree_ws_mb": 15.121,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 225,
+        "host_ws_mb": 3.863,
+        "tree_ws_mb": 15.156,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 240,
+        "host_ws_mb": 3.879,
+        "tree_ws_mb": 16.547,
+        "tree_cpu_pct": 0.009,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 255,
+        "host_ws_mb": 3.879,
+        "tree_ws_mb": 16.641,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 270,
+        "host_ws_mb": 3.879,
+        "tree_ws_mb": 16.641,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 285,
+        "host_ws_mb": 3.879,
+        "tree_ws_mb": 16.637,
+        "tree_cpu_pct": 0.0,
+        "tree_procs": 7
+      },
+      {
+        "elapsed_sec": 300,
+        "host_ws_mb": 3.824,
+        "tree_ws_mb": 16.59,
+        "tree_cpu_pct": 0.009,
+        "tree_procs": 7
+      }
+    ]
+  },
+  "orphan_verification": {
+    "orbit_shell_remaining": 0,
+    "dotnet_stub_remaining": 0,
+    "zero_orphans": true
+  },
+  "warm_startup_summary_ms": {
+    "first_frame": {
+      "count": 5,
+      "min": 363.742,
+      "p50": 374.487,
+      "p95": 415.031,
+      "max": 415.031
+    },
+    "interactive": {
+      "count": 5,
+      "min": 370.785,
+      "p50": 387.398,
+      "p95": 429.928,
+      "max": 429.928
+    }
+  }
+}

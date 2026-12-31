@@ -1,0 +1,672 @@
+html.orbit-panel-mode,
+html.orbit-panel-mode body,
+html.orbit-panel-mode #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #120b14;
+  color: #f8fafc;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+html.orbit-panel-mode *,
+html.orbit-panel-mode *::before,
+html.orbit-panel-mode *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Shared Window Shell (Mission Control) ---------- */
+
+.orbit-win-shell {
+  min-height: 100vh;
+  padding: 22px 26px 28px;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.12), transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(168, 85, 247, 0.14), transparent 44%),
+    linear-gradient(180deg, #1a0f1d 0%, #100913 100%);
+}
+
+.orbit-win-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  margin-bottom: 18px;
+}
+
+.orbit-win-title-group h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: #f8fafc;
+}
+
+.orbit-win-subtitle {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+/* ---------- Two-Pane Settings Layout ---------- */
+
+.orbit-settings-layout {
+  display: grid;
+  grid-template-columns: 188px 1fr;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 16% 6%, rgba(56, 189, 248, 0.09), transparent 36%),
+    radial-gradient(circle at 92% 18%, rgba(168, 85, 247, 0.12), transparent 40%),
+    linear-gradient(180deg, #180e1c 0%, #0f0912 100%);
+}
+
+.orbit-settings-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px 14px;
+  background: rgba(15, 9, 19, 0.72);
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.orbit-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 18px;
+}
+
+.orbit-nav-logo {
+  flex-shrink: 0;
+}
+
+.orbit-nav-brand-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f8fafc;
+  line-height: 1.15;
+}
+
+.orbit-nav-brand-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.2;
+}
+
+.orbit-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.orbit-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.orbit-nav-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+}
+
+.orbit-nav-item:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 1px;
+}
+
+.orbit-nav-item.is-active {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.orbit-nav-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 7px;
+  bottom: 7px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #38bdf8, #a78bfa);
+}
+
+.orbit-nav-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.orbit-nav-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.orbit-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.orbit-status-dot.ok {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+}
+
+.orbit-status-dot.warn {
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.55);
+}
+
+.orbit-status-dot.idle {
+  background: #94a3b8;
+}
+
+.orbit-settings-main {
+  padding: 24px 28px 28px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+.orbit-settings-header {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.orbit-settings-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: #f8fafc;
+}
+
+.orbit-settings-header p {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.orbit-settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Badges, Cards & Tables ---------- */
+
+.orbit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+}
+
+.orbit-badge.ok {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+}
+
+.orbit-badge.warn {
+  border-color: rgba(251, 191, 36, 0.48);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+}
+
+.orbit-badge.err {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+
+.orbit-badge.info {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(14, 165, 233, 0.16);
+  color: #bae6fd;
+}
+
+.orbit-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.orbit-card {
+  padding: 16px 18px;
+  border-radius: 13px;
+  background: rgba(34, 19, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+}
+
+.orbit-card-subtle {
+  background: rgba(26, 15, 28, 0.55);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.orbit-card h2 {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: #7dd3fc;
+}
+
+.orbit-card-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.orbit-card-head-row h2 {
+  margin: 0;
+}
+
+.orbit-kv-list {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  row-gap: 8px;
+  column-gap: 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.orbit-kv-key {
+  color: #94a3b8;
+}
+
+.orbit-kv-val {
+  color: #f1f5f9;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.orbit-kv-val code,
+.orbit-setting-desc code {
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 11.5px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+}
+
+/* ---------- Settings Rows & Accessible Switches ---------- */
+
+.orbit-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+.orbit-setting-row:first-of-type {
+  padding-top: 4px;
+}
+
+.orbit-setting-row:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.orbit-setting-copy {
+  min-width: 0;
+}
+
+.orbit-setting-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.orbit-setting-desc {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.orbit-inline-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.orbit-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+.orbit-switch:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.orbit-switch:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+.orbit-switch-state {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  width: 24px;
+  text-align: right;
+  color: #94a3b8;
+}
+
+.orbit-switch.is-on .orbit-switch-state {
+  color: #7dd3fc;
+}
+
+.orbit-switch-track {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.orbit-switch.is-on .orbit-switch-track {
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.85), rgba(139, 92, 246, 0.88));
+  border-color: rgba(125, 211, 252, 0.72);
+}
+
+.orbit-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #f8fafc;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 140ms ease;
+}
+
+.orbit-switch.is-on .orbit-switch-thumb {
+  transform: translateX(18px);
+}
+
+/* ---------- Shortcut Recorder & Keycaps ---------- */
+
+.orbit-recorder-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 11px;
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.orbit-recorder-box.is-recording {
+  border-color: rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+  background: rgba(14, 30, 52, 0.68);
+}
+
+.orbit-recorder-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.orbit-recorder-value {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+}
+
+.orbit-recording-hint {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: #7dd3fc;
+}
+
+.orbit-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.orbit-kbd-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.orbit-kbd-plus {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.orbit-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.38);
+}
+
+.orbit-kbd-empty {
+  font-size: 12.5px;
+  color: #94a3b8;
+}
+
+.orbit-manual-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* ---------- Buttons, Inputs, Alerts & Tables ---------- */
+
+.orbit-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.orbit-btn {
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.orbit-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(125, 211, 252, 0.55);
+}
+
+.orbit-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.orbit-btn:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}
+
+.orbit-btn.primary {
+  background: rgba(14, 165, 233, 0.26);
+  border-color: rgba(56, 189, 248, 0.62);
+}
+
+.orbit-btn.active {
+  background: rgba(139, 92, 246, 0.32);
+  border-color: rgba(192, 132, 252, 0.75);
+}
+
+.orbit-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: #94a3b8;
+}
+
+.orbit-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: transparent;
+  color: #f8fafc;
+}
+
+.orbit-btn-block {
+  width: 100%;
+}
+
+.orbit-alert {
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+.orbit-alert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.orbit-alert.info {
+  background: rgba(14, 116, 144, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #e0f2fe;
+}
+
+.orbit-alert.error {
+  background: rgba(153, 27, 27, 0.28);
+  border: 1px solid rgba(248, 113, 113, 0.52);
+  color: #fee2e2;
+}
+
+.orbit-input {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+  font-size: 13px;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  width: 190px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.orbit-input:focus {
+  outline: 2px solid #7dd3fc;
+  border-color: transparent;
+}
+
+.orbit-engine-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.orbit-engine-table th,
+.orbit-engine-table td {
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.orbit-engine-table th {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-nav-item,
+  .orbit-switch-track,
+  .orbit-switch-thumb,
+  .orbit-recorder-box,
+  .orbit-btn {
+    transition: none;
+  }
+}

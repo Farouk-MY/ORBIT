@@ -1,0 +1,75 @@
+{
+  "run_id": "p0-07-v2-300s-hidden-soak",
+  "executed_at_utc": "2026-12-31T01:31:52.5192688+00:00",
+  "duration_seconds": 300,
+  "memory_metric_note": "Uses WorkingSet64 / PrivateMemorySize64 process-tree sum (total WS, not Private WS); see raw-results.json for index-paired PDH Private WS.",
+  "initial_hidden_suspended": true,
+  "checkpoints": [
+    {
+      "elapsed_sec": 30,
+      "tree_procs": 7,
+      "total_ws_mb": 48.8,
+      "private_bytes_mb": 152.62
+    },
+    {
+      "elapsed_sec": 60,
+      "tree_procs": 7,
+      "total_ws_mb": 49.05,
+      "private_bytes_mb": 151.91
+    },
+    {
+      "elapsed_sec": 90,
+      "tree_procs": 7,
+      "total_ws_mb": 183.99,
+      "private_bytes_mb": 168.39
+    },
+    {
+      "elapsed_sec": 120,
+      "tree_procs": 7,
+      "total_ws_mb": 204.77,
+      "private_bytes_mb": 155.36
+    },
+    {
+      "elapsed_sec": 150,
+      "tree_procs": 7,
+      "total_ws_mb": 39.5,
+      "private_bytes_mb": 155.14
+    },
+    {
+      "elapsed_sec": 180,
+      "tree_procs": 7,
+      "total_ws_mb": 41.11,
+      "private_bytes_mb": 155.18
+    },
+    {
+      "elapsed_sec": 210,
+      "tree_procs": 7,
+      "total_ws_mb": 43.21,
+      "private_bytes_mb": 155.11
+    },
+    {
+      "elapsed_sec": 240,
+      "tree_procs": 7,
+      "total_ws_mb": 43.29,
+      "private_bytes_mb": 155.07
+    },
+    {
+      "elapsed_sec": 270,
+      "tree_procs": 7,
+      "total_ws_mb": 46.21,
+      "private_bytes_mb": 155.09
+    },
+    {
+      "elapsed_sec": 300,
+      "tree_procs": 7,
+      "total_ws_mb": 58.13,
+      "private_bytes_mb": 155.78
+    }
+  ],
+  "post_soak_resume_latency_ms": 0.311,
+  "post_soak_visible_at_350ms": true,
+  "post_soak_visible_at_1250ms": false,
+  "post_soak_fullscreen_suppressed_at_1250ms": true,
+  "post_soak_fullscreen_kind_at_1250ms": "borderless_fullscreen",
+  "orphan_orbit_shell_processes": 0
+}
