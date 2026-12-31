@@ -1,0 +1,273 @@
+{
+  "ExecutedAtUtc": "2026-12-31T01:24:24.8517831\u002B00:00",
+  "Mode": "auto-verify",
+  "OsDescription": "Microsoft Windows 10.0.26300",
+  "OverlayExStyleHex": "0x080800A8",
+  "PassiveHookInstalled": true,
+  "PhysicalVerificationNote": "Automated takeover test uses an explicit internal simulated event (SIMULATED_USER_INPUT_INTERNAL_TEST), NOT real physical mouse evidence. Use --interactive-demo for attended physical mouse verification.",
+  "TrajectoryBenchmarks": [
+    {
+      "TargetHz": 60,
+      "Frames": 27,
+      "ActualElapsedMs": 454.41,
+      "AchievedHz": 59.4,
+      "FrameIntervalP50Ms": 16.79,
+      "FrameIntervalP95Ms": 24.06,
+      "UserCursorDriftPx": 0
+    },
+    {
+      "TargetHz": 120,
+      "Frames": 48,
+      "ActualElapsedMs": 408.28,
+      "AchievedHz": 117.6,
+      "FrameIntervalP50Ms": 7.38,
+      "FrameIntervalP95Ms": 15.96,
+      "UserCursorDriftPx": 0
+    }
+  ],
+  "Steps": [
+    {
+      "StepName": "UIA_InvokePattern_Button",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1422,
+        "Y": 592
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1422,
+        "Y": 592
+      },
+      "AgentCursorBefore": {
+        "X": 533,
+        "Y": 291
+      },
+      "AgentCursorAfter": {
+        "X": 305,
+        "Y": 290
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "UIA_Invoke",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "ExternalTargetVerified",
+      "DurationMs": 80.555,
+      "UserInterruptionLatencyMs": null,
+      "AgentInputCancelLatencyMs": null,
+      "HeldButtonReleaseLatencyMs": null,
+      "Detail": "InvokePattern dispatched; externalVerified=True"
+    },
+    {
+      "StepName": "UIA_TogglePattern_CheckBox",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1422,
+        "Y": 592
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1422,
+        "Y": 592
+      },
+      "AgentCursorBefore": {
+        "X": 305,
+        "Y": 290
+      },
+      "AgentCursorAfter": {
+        "X": 533,
+        "Y": 291
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "UIA_Toggle",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "ExternalTargetVerified",
+      "DurationMs": 38.092,
+      "UserInterruptionLatencyMs": null,
+      "AgentInputCancelLatencyMs": null,
+      "HeldButtonReleaseLatencyMs": null,
+      "Detail": "Off -\u003E On; externalVerified=True"
+    },
+    {
+      "StepName": "UIA_ValuePattern_TextInput",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1422,
+        "Y": 592
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1422,
+        "Y": 592
+      },
+      "AgentCursorBefore": {
+        "X": 533,
+        "Y": 291
+      },
+      "AgentCursorAfter": {
+        "X": 425,
+        "Y": 360
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "UIA_Value",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "ExternalTargetVerified",
+      "DurationMs": 44.665,
+      "UserInterruptionLatencyMs": null,
+      "AgentInputCancelLatencyMs": null,
+      "HeldButtonReleaseLatencyMs": null,
+      "Detail": "readBackLen=33; externalVerified=True"
+    },
+    {
+      "StepName": "UIA_ScrollPattern_ListBox",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1422,
+        "Y": 592
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1422,
+        "Y": 592
+      },
+      "AgentCursorBefore": {
+        "X": 425,
+        "Y": 360
+      },
+      "AgentCursorAfter": {
+        "X": 739,
+        "Y": 378
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "UIA_Scroll",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "ExternalTargetVerified",
+      "DurationMs": 52.15,
+      "UserInterruptionLatencyMs": null,
+      "AgentInputCancelLatencyMs": null,
+      "HeldButtonReleaseLatencyMs": null,
+      "Detail": "pct 0,0 -\u003E 21,9; externalVerified=True"
+    },
+    {
+      "StepName": "Simulated_UserTakeover_HeldButtonRelease",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1422,
+        "Y": 592
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1422,
+        "Y": 592
+      },
+      "AgentCursorBefore": {
+        "X": 739,
+        "Y": 378
+      },
+      "AgentCursorAfter": {
+        "X": 739,
+        "Y": 378
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "AgentSimulatedDrag",
+      "UserInputSource": "SIMULATED_USER_INPUT_INTERNAL_TEST (NOT physical hardware)",
+      "TargetResponded": true,
+      "PostconditionState": "AgentPaused",
+      "DurationMs": 61.494,
+      "UserInterruptionLatencyMs": 0.346,
+      "AgentInputCancelLatencyMs": 0.4678,
+      "HeldButtonReleaseLatencyMs": 0.3464,
+      "Detail": "wasHeld=True, nowHeld=False"
+    },
+    {
+      "StepName": "NoAutoResume_AfterTakeover",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1422,
+        "Y": 592
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1422,
+        "Y": 592
+      },
+      "AgentCursorBefore": {
+        "X": 739,
+        "Y": 378
+      },
+      "AgentCursorAfter": {
+        "X": 739,
+        "Y": 378
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "ArbitratorPolicy",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "AgentPaused",
+      "DurationMs": 250,
+      "UserInterruptionLatencyMs": null,
+      "AgentInputCancelLatencyMs": null,
+      "HeldButtonReleaseLatencyMs": null,
+      "Detail": "TryBeginAction must return false while AgentPaused"
+    },
+    {
+      "StepName": "ExplicitResume_TransitionsToIdle",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1422,
+        "Y": 592
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1422,
+        "Y": 592
+      },
+      "AgentCursorBefore": {
+        "X": 739,
+        "Y": 378
+      },
+      "AgentCursorAfter": {
+        "X": 739,
+        "Y": 378
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "ArbitratorPolicy",
+      "UserInputSource": "EXPLICIT_RESUME",
+      "TargetResponded": true,
+      "PostconditionState": "Idle",
+      "DurationMs": 0,
+      "UserInterruptionLatencyMs": null,
+      "AgentInputCancelLatencyMs": null,
+      "HeldButtonReleaseLatencyMs": null,
+      "Detail": "Explicit Resume restored Idle cleanly"
+    },
+    {
+      "StepName": "EmergencyStop_ReleasesAndStops",
+      "Passed": true,
+      "UserCursorBefore": {
+        "X": 1422,
+        "Y": 592
+      },
+      "UserCursorDuringAgentMotion": {
+        "X": 1422,
+        "Y": 592
+      },
+      "AgentCursorBefore": {
+        "X": 739,
+        "Y": 378
+      },
+      "AgentCursorAfter": {
+        "X": 739,
+        "Y": 378
+      },
+      "UserCursorDriftPx": 0,
+      "AgentInputSource": "EmergencyStop",
+      "UserInputSource": "NONE",
+      "TargetResponded": true,
+      "PostconditionState": "Stopped",
+      "DurationMs": 0,
+      "UserInterruptionLatencyMs": null,
+      "AgentInputCancelLatencyMs": null,
+      "HeldButtonReleaseLatencyMs": null,
+      "Detail": "Stopped state verified with zero held buttons"
+    }
+  ],
+  "AllAutomatedPassed": true,
+  "HookPhysicalEventsObserved": 0,
+  "HookInjectedEventsObserved": 0
+}
